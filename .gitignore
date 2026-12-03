@@ -46,3 +46,4 @@ build/
 .qtcreator/
 build-test/
 commlib-install-test/
+build*/
