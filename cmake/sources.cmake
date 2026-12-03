@@ -5,6 +5,9 @@ set(LIB_SOURCES_RELATIVE
     src/commandcoder.cpp
     src/framemanager.cpp
     src/messagedispatcher.cpp
+    src/devicedb/applydevicedescription.cpp
+    src/devicedb/coderfactory.cpp
+    src/devicedb/devicedescription.cpp
     src/devices/emcropalkellydevice.cpp
     src/devices/emcrudbdevice.cpp
     src/devices/emcrftdidevice.cpp

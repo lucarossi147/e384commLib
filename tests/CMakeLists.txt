@@ -71,6 +71,7 @@ target_include_directories(e384commlib_testable
     ${E384COMMLIB_ROOT}/include
     ${ftdi_utils_SOURCE_DIR}/src
     ${tomlplusplus_SOURCE_DIR}
+    ${E384COMMLIB_ROOT}/src/devicedb
 )
 
 target_compile_definitions(e384commlib_testable
@@ -87,6 +88,9 @@ target_compile_options(e384commlib_testable PUBLIC
     "$<$<COMPILE_LANG_AND_ID:CXX,GNU,Clang>:SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/stubs/test_compat.h>"
 )
 
+include(${E384COMMLIB_ROOT}/cmake/devicedb.cmake)
+e384commlib_add_device_db(e384commlib_testable ${E384COMMLIB_ROOT})
+
 find_package(Threads REQUIRED)
 target_link_libraries(e384commlib_testable PUBLIC Threads::Threads ${CMAKE_DL_LIBS})
 
@@ -100,6 +104,7 @@ endif()
 add_executable(e384commlib_tests
     deviceinspector.cpp
     test_device_snapshot.cpp
+    test_devicedb.cpp
 )
 
 target_link_libraries(e384commlib_tests PRIVATE e384commlib_testable GTest::gtest_main)

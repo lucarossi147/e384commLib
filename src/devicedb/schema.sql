@@ -1,5 +1,5 @@
 -- =============================================================================
---  e384commLib device model — SQLite schema (>= 3.37 for STRICT tables)
+--  e384commLib device model - SQLite schema (>= 3.37 for STRICT tables)
 --
 --  Design rules
 --  * Every table is STRICT; every relation is a declared FOREIGN KEY, so a

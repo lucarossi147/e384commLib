@@ -403,3 +403,13 @@ def test_detects_missing_double_params(db):
 def test_detects_range_set_of_another_device(db):
     db.execute("UPDATE coder_double SET range_set_id = 7 WHERE coder_id = 6")
     assert (1, "calibCcVoltageOffset", "range set of another device") in violations(db, "check_double_coder_params")
+
+
+# --- the SQL is embedded in C++ string literals -----------------------------------
+
+@pytest.mark.parametrize("path", sorted([DEVICEDB / "schema.sql", *(DEVICEDB / "devices").glob("*.sql")]),
+                         ids=lambda p: p.name)
+def test_sql_files_are_ascii(path):
+    """MSVC re-encodes non-ASCII characters in narrow string literals, so the embedded SQL stays ASCII."""
+    text = path.read_bytes()
+    assert text.isascii(), f"non-ASCII byte at offset {next(i for i, b in enumerate(text) if b > 127)}"

@@ -50,6 +50,11 @@ else()
 
 endif()
 
+# Device database (embedded SQL + SQLite)
+
+include(cmake/devicedb.cmake)
+e384commlib_add_device_db(${TARGET_NAME} ${CMAKE_CURRENT_SOURCE_DIR})
+
 # C standard
 
 set_target_properties(${TARGET_NAME} PROPERTIES
