@@ -26,12 +26,6 @@ protected:
     const double clockRatio = actualClock / nominalClock;
     std::vector <double> membraneCapValueInjCapacitance;
 
-    enum ClampingModalities {
-        VoltageClamp,
-        CurrentClamp,
-        ClampingModalitiesNum
-    };
-
     enum ChannelSourcesIdxs {
         ChannelSourceVoltageFromVoltageClamp = 0,
         ChannelSourceVoltageFromCurrentClamp = 1,
@@ -41,76 +35,6 @@ protected:
         ChannelSourceCurrentFromCurrentClamp = 1/*,
         ChannelSourceCurrentFromDynamicClamp = 2,
         ChannelSourceCurrentFromCurrentPlusDynamicClamp = 3*/
-    };
-
-    enum VCCurrentRanges {
-        VCCurrentRange10nA,
-        VCCurrentRange40nALbw,
-        VCCurrentRange40nAHbw,
-        VCCurrentRange400nA,
-        VCCurrentRangesNum
-    };
-
-    enum VCVoltageRanges {
-        VCVoltageRange500mV,
-        VCVoltageRangesNum
-    };
-
-    enum CCCurrentRanges {
-        CCCurrentRange8nA,
-        CCCurrentRangesNum
-    };
-
-    enum CCVoltageRanges {
-        CCVoltageRange1000mV,
-        CCVoltageRangesNum
-    };
-
-    enum VCCurrentFilters {
-        VCCurrentFilter3kHz,
-        VCCurrentFilter3_6kHz,
-        VCCurrentFilter10kHz,
-        VCCurrentFilter12kHz,
-        VCCurrentFilter25kHz,
-        VCCurrentFilter30kHz,
-        VCCurrentFilter100kHz,
-        VCCurrentFilter120kHz,
-        VCCurrentFiltersNum
-    };
-
-    enum VCVoltageFilters {
-        VCVoltageFilter1kHz,
-        VCVoltageFilter10kHz,
-        VCVoltageFilter35kHz,
-        VCVoltageFiltersNum
-    };
-
-    enum CCCurrentFilters {
-        CCCurrentFilter1kHz,
-        CCCurrentFilter10kHz,
-        CCCurrentFilter35kHz,
-        CCCurrentFiltersNum
-    };
-
-    enum CCVoltageFilters {
-        CCVoltageFilter3kHz,
-        CCVoltageFilter3_6kHz,
-        CCVoltageFilter10kHz,
-        CCVoltageFilter12kHz,
-        CCVoltageFilter25kHz,
-        CCVoltageFilter30kHz,
-        CCVoltageFilter100kHz,
-        CCVoltageFilter120kHz,
-        CCVoltageFiltersNum
-    };
-
-    enum SamplingRates {
-        SamplingRate5kHz,
-        SamplingRate10kHz,
-        SamplingRate20kHz,
-        SamplingRate40kHz,
-        SamplingRate80kHz,
-        SamplingRatesNum
     };
 
     enum CompensationAsicParams {
