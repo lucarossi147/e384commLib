@@ -29,7 +29,12 @@ function(e384commlib_add_device_db target root)
         set_source_files_properties("${amalgamation}" TARGET_DIRECTORY ${target} PROPERTIES
             COMPILE_DEFINITIONS "SQLITE_OMIT_LOAD_EXTENSION;SQLITE_DQS=0;SQLITE_DEFAULT_FOREIGN_KEYS=1")
     else()
-        find_package(SQLite3 3.37 REQUIRED)
+        find_package(SQLite3 3.37)
+        if(NOT SQLite3_FOUND)
+            message(FATAL_ERROR "The device database needs SQLite >= 3.37: copy the official amalgamation "
+                                "(sqlite3.c and sqlite3.h from https://sqlite.org/download.html) into "
+                                "${root}/third_party/sqlite3, or install the system SQLite development package.")
+        endif()
         target_link_libraries(${target} PRIVATE SQLite::SQLite3)
     endif()
 endfunction()
