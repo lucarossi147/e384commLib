@@ -13,7 +13,10 @@
 #include <gtest/gtest.h>
 
 #include "deviceinspector.h"
+#include "emcr384patchclamp_prot_v04_fw_v03.h"
 #include "emcr384patchclamp_prot_v04_fw_v04.h"
+#include "emcr384patchclamp_prot_v04_fw_v05.h"
+#include "emcr384patchclamp_prot_v05_fw_v06.h"
 
 namespace {
 
@@ -74,12 +77,19 @@ void expectMatchesGolden(const std::string &name) {
 
 }
 
-TEST(DeviceSnapshot, Emcr384PatchClamp_prot_v04_fw_v04_MatchesGolden) {
-    expectMatchesGolden <Emcr384PatchClamp_prot_v04_fw_v04> ("Emcr384PatchClamp_prot_v04_fw_v04");
-}
+/*! One golden test and one initialization test per device class */
+#define DEVICE_SNAPSHOT_TESTS(Device) \
+    TEST(DeviceSnapshot, Device##_MatchesGolden) { \
+        expectMatchesGolden <Device> (#Device); \
+    } \
+    TEST(DeviceSnapshot, Device##_SnapshotOnlyReadsInitializedState) { \
+        const auto zeros = snapshotOnMemoryFilledWith <Device> (0x00); \
+        const auto ones = snapshotOnMemoryFilledWith <Device> (0xFF); \
+        EXPECT_TRUE(zeros == ones) << firstDifference(zeros, ones); \
+    }
 
-TEST(DeviceSnapshot, Emcr384PatchClamp_prot_v04_fw_v04_SnapshotOnlyReadsInitializedState) {
-    const auto zeros = snapshotOnMemoryFilledWith <Emcr384PatchClamp_prot_v04_fw_v04> (0x00);
-    const auto ones = snapshotOnMemoryFilledWith <Emcr384PatchClamp_prot_v04_fw_v04> (0xFF);
-    EXPECT_TRUE(zeros == ones) << firstDifference(zeros, ones);
-}
+/*! Emcr384PatchClamp_prot_v04_fw_v04 and the classes that inherit its constructor */
+DEVICE_SNAPSHOT_TESTS(Emcr384PatchClamp_prot_v04_fw_v04)
+DEVICE_SNAPSHOT_TESTS(Emcr384PatchClamp_prot_v04_fw_v03)
+DEVICE_SNAPSHOT_TESTS(Emcr384PatchClamp_prot_v04_fw_v05)
+DEVICE_SNAPSHOT_TESTS(Emcr384PatchClamp_prot_v05_fw_v06)
