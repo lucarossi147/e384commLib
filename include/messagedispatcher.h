@@ -77,6 +77,8 @@ using namespace e384CommLib;
 #endif
 
 class E384COMMLIBSHARED_EXPORT MessageDispatcher {
+    friend class DeviceInspector; /*!< Test-only read access to the device state (tests/deviceinspector.h) */
+
     friend class FrameManager;
 
 public:
@@ -2336,6 +2338,13 @@ public:
     ErrorCodes_t getCustomDoubles(std::vector <std::string> &customDoubles, std::vector <RangedMeasurement_t> &customDoublesRanges, std::vector <double> &customDoublesDefault);
 
 protected:
+    /*! \brief Sets everything the device database (src/devicedb) describes for the device class \p cppClass:
+     *  name, channels and boards, clamping modalities with their ranges, filters and defaults, parameter ranges,
+     *  sampling rates and every coder. Constructors call it first and keep only what the database does not
+     *  describe yet. Throws std::runtime_error if the embedded data is inconsistent.
+     */
+    void applyDeviceDescription(const std::string &cppClass);
+
     typedef struct MsgResume {
         uint16_t typeId;
         uint16_t heartbeat;

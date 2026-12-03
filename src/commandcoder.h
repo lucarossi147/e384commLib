@@ -44,6 +44,8 @@ typedef struct CommandStatus {
 } CommandStatus_t;
 
 class CommandCoder {
+    friend class DeviceInspector; /*!< Test-only read access (tests/deviceinspector.h) */
+
 public:
     CommandCoder(uint16_t initialWord, uint16_t initialBit, uint16_t bitsNum);
     virtual ~CommandCoder() {}
@@ -92,6 +94,8 @@ public:
 };
 
 class BoolRandomArrayCoder : public BoolArrayCoder {
+    friend class DeviceInspector; /*!< Test-only read access (tests/deviceinspector.h) */
+
 public:
     BoolRandomArrayCoder(CoderConfig_t config);
     virtual ~BoolRandomArrayCoder() {}
@@ -115,6 +119,8 @@ public:
 };
 
 class DoubleCoder : public CommandCoder {
+    friend class DeviceInspector; /*!< Test-only read access (tests/deviceinspector.h) */
+
 public:
     typedef struct CoderConfig {
         uint16_t initialWord = 0;
