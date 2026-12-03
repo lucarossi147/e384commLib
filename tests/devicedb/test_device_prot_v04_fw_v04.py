@@ -151,69 +151,69 @@ class CoderReplay:
             if bit > wrap:
                 bit, word = 0, word + 1
 
-    def protocol_items(self, role, word_offset, bit, bits):
+    def protocol_items(self, role, word_offset, bit, bits, prefix=""):
         for item in range(PROTOCOL_ITEMS):
-            self.add(role, f"protocol_item={item}",
+            self.add(role, f"{prefix}protocol_item={item}",
                      PROTOCOL_WORD_OFFSET + word_offset + PROTOCOL_ITEM_WORDS * item, bit, bits)
 
 
 def cpp_coders():
     c = CoderReplay()
-    c.single("asicReset", 0, 0, 1)
-    c.single("fpgaReset", 0, 1, 1)
-    c.single("samplingRate", 0, 3, 4)
-    c.single("clampingMode", 0, 7, 2)
-    c.single("sourceForVoltageChannel", 3, 0, 4)
-    c.single("sourceForCurrentChannel", 3, 4, 4)
-    for role, bit in (("vcCurrentRange", 0), ("vcVoltageRange", 4), ("ccCurrentRange", 8), ("ccVoltageRange", 12)):
-        c.single(role, 10, bit, 4)
-    for role, bit in (("vcCurrentFilter", 0), ("vcVoltageFilter", 4), ("ccCurrentFilter", 8), ("ccVoltageFilter", 12)):
+    c.single("asicResetCoder", 0, 0, 1)
+    c.single("fpgaResetCoder", 0, 1, 1)
+    c.single("samplingRateCoder", 0, 3, 4)
+    c.single("clampingModeCoder", 0, 7, 2)
+    c.single("sourceForVoltageChannelCoder", 3, 0, 4)
+    c.single("sourceForCurrentChannelCoder", 3, 4, 4)
+    for role, bit in (("vcCurrentRangeCoders", 0), ("vcVoltageRangeCoders", 4), ("ccCurrentRangeCoders", 8), ("ccVoltageRangeCoders", 12)):
+        c.add(role, "item=0", 10, bit, 4)    # one-element vectors
+    for role, bit in (("vcCurrentFilterCoder", 0), ("vcVoltageFilterCoder", 4), ("ccCurrentFilterCoder", 8), ("ccVoltageFilterCoder", 12)):
         c.single(role, 11, bit, 4)
-    for role, word in (("liquidJunctionCompensation", 12), ("enableStimulus", 36), ("turnChannelsOn", 60),
-                       ("calSw", 84), ("vcSw", 108), ("ccSw", 132), ("vcCcSel", 156), ("ccStimEn", 180)):
+    for role, word in (("liquidJunctionCompensationCoders", 12), ("enableStimulusCoders", 36), ("turnChannelsOnCoders", 60),
+                       ("calSwCoders", 84), ("vcSwCoders", 108), ("ccSwCoders", 132), ("vcCcSelCoders", 156), ("ccStimEnCoders", 180)):
         c.packed(role, word, 0)
-    c.single("protocolId", PROTOCOL_WORD_OFFSET, 0, 16)
-    c.single("protocolItemsNumber", PROTOCOL_WORD_OFFSET + 1, 0, 16)
-    c.single("protocolSweepsNumber", PROTOCOL_WORD_OFFSET + 2, 0, 16)
-    c.single("voltageProtocolRest", PROTOCOL_WORD_OFFSET + 3, 0, 16)
-    c.single("currentProtocolRest", PROTOCOL_WORD_OFFSET + 3, 0, 16)
+    c.single("protocolIdCoder", PROTOCOL_WORD_OFFSET, 0, 16)
+    c.single("protocolItemsNumberCoder", PROTOCOL_WORD_OFFSET + 1, 0, 16)
+    c.single("protocolSweepsNumberCoder", PROTOCOL_WORD_OFFSET + 2, 0, 16)
+    c.add("voltageProtocolRestCoders", "item=0", PROTOCOL_WORD_OFFSET + 3, 0, 16)
+    c.add("currentProtocolRestCoders", "item=0", PROTOCOL_WORD_OFFSET + 3, 0, 16)
     for kind in ("voltage", "current"):
         for name, offset in (("Stim0", 4), ("Stim0Step", 6), ("Stim1", 8), ("Stim1Step", 10)):
-            c.protocol_items(f"{kind}Protocol{name}", offset, 0, 32)
-    c.protocol_items("protocolTime0", 12, 0, 32)
-    c.protocol_items("protocolTime0Step", 14, 0, 32)
-    c.protocol_items("protocolItemIdx", 16, 0, 16)
-    c.protocol_items("protocolNextItemIdx", 17, 0, 16)
-    c.protocol_items("protocolLoopRepetitions", 18, 0, 16)
-    c.protocol_items("protocolApplySteps", 19, 0, 1)
-    c.protocol_items("protocolStimHalf", 19, 1, 1)
-    c.protocol_items("protocolItemType", 19, 2, 4)
-    for role, word in (("vHoldTuner", 448), ("cHoldTuner", 448), ("vHalfTuner", 832), ("cHalfTuner", 832),
-                       ("liquidJunctionVoltage", 4504)):
+            c.protocol_items(f"{kind}Protocol{name}Coders", offset, 0, 32, prefix="item=0,")
+    c.protocol_items("protocolTime0Coders", 12, 0, 32)
+    c.protocol_items("protocolTime0StepCoders", 14, 0, 32)
+    c.protocol_items("protocolItemIdxCoders", 16, 0, 16)
+    c.protocol_items("protocolNextItemIdxCoders", 17, 0, 16)
+    c.protocol_items("protocolLoopRepetitionsCoders", 18, 0, 16)
+    c.protocol_items("protocolApplyStepsCoders", 19, 0, 1)
+    c.protocol_items("protocolStimHalfCoders", 19, 1, 1)
+    c.protocol_items("protocolItemTypeCoders", 19, 2, 4)
+    for role, word in (("vHoldTunerCoders", 448), ("cHoldTunerCoders", 448), ("vHalfTunerCoders", 832), ("cHalfTunerCoders", 832),
+                       ("liquidJunctionVoltageCoders", 4504)):
         c.per_word(role, word, ranges=1)
-    c.per_word("calibRShuntConductance", 1216, ranges=4)
-    c.per_word("calibVcVoltageGain", 1600)
-    c.per_word("calibVcVoltageOffset", 1984, ranges=1)
-    c.per_word("calibCcCurrentGain", 1600)
-    c.per_word("calibCcCurrentOffset", 1984, ranges=1)
-    c.per_word("calibVcCurrentGain", 2368)
-    c.per_word("calibVcCurrentOffset", 2752, ranges=4)
-    c.per_word("calibCcVoltageGain", 2368)
-    c.per_word("calibCcVoltageOffset", 2752, ranges=1)
-    c.packed("pipetteCapEnCompensation", 3136, 0)
-    c.multi("pipetteCapValCompensation", 3160, 6, 2, 8, 14, 6, 3160, 0, 6, ranges=4)
-    c.packed("membraneCapEnCompensation", 3352, 0)
-    c.multi("membraneCapValCompensation", 3376, 6, 2, 8, 14, 6, 3376, 0, 6, ranges=4)
+    c.per_word("calibRShuntConductanceCoders", 1216, ranges=4)
+    c.per_word("calibVcVoltageGainCoders", 1600)
+    c.per_word("calibVcVoltageOffsetCoders", 1984, ranges=1)
+    c.per_word("calibCcCurrentGainCoders", 1600)
+    c.per_word("calibCcCurrentOffsetCoders", 1984, ranges=1)
+    c.per_word("calibVcCurrentGainCoders", 2368)
+    c.per_word("calibVcCurrentOffsetCoders", 2752, ranges=4)
+    c.per_word("calibCcVoltageGainCoders", 2368)
+    c.per_word("calibCcVoltageOffsetCoders", 2752, ranges=1)
+    c.packed("pipetteCapEnCompensationCoders", 3136, 0)
+    c.multi("pipetteCapValCompensationMultiCoders", 3160, 6, 2, 8, 14, 6, 3160, 0, 6, ranges=4)
+    c.packed("membraneCapEnCompensationCoders", 3352, 0)
+    c.multi("membraneCapValCompensationMultiCoders", 3376, 6, 2, 8, 14, 6, 3376, 0, 6, ranges=4)
     # tau: 1 selector bit per channel, wrapping at 16 (the '== CMC_BITS_PER_WORD' rule)
-    c.multi("membraneCapTauValCompensation", 3760, 0, 1, 1, 15, 0, 3568, 0, 8, ranges=2)
-    c.packed("rsCorrEnCompensation", 3784, 0)
-    c.stepped("rsCorrValCompensation", 3808, 6, 8, 8)
-    c.stepped("rsCorrBwCompensation", 4000, 3, 4, 12)
-    c.packed("rsPredEnCompensation", 4096, 0)
-    c.stepped("rsPredGainCompensation", 4120, 6, 8, 8)
-    c.stepped("rsPredTauCompensation", 4312, 8, 8, 8)
-    c.packed("pipetteCapCcEnCompensation", 3136, 0)
-    c.multi("pipetteCapCcValCompensation", 3160, 6, 2, 8, 14, 6, 3160, 0, 6, ranges=4)
+    c.multi("membraneCapTauValCompensationMultiCoders", 3760, 0, 1, 1, 15, 0, 3568, 0, 8, ranges=2)
+    c.packed("rsCorrEnCompensationCoders", 3784, 0)
+    c.stepped("rsCorrValCompensationCoders", 3808, 6, 8, 8)
+    c.stepped("rsCorrBwCompensationCoders", 4000, 3, 4, 12)
+    c.packed("rsPredEnCompensationCoders", 4096, 0)
+    c.stepped("rsPredGainCompensationCoders", 4120, 6, 8, 8)
+    c.stepped("rsPredTauCompensationCoders", 4312, 8, 8, 8)
+    c.packed("pipetteCapCcEnCompensationCoders", 3136, 0)
+    c.multi("pipetteCapCcValCompensationMultiCoders", 3160, 6, 2, 8, 14, 6, 3160, 0, 6, ranges=4)
     return c
 
 
@@ -323,7 +323,7 @@ def test_coder_object_count_matches_the_constructor(db, replay):
 def test_random_coder_maps(db):
     assert rows(db, """SELECT c.role_id, group_concat(m.to_value) FROM coder_map_item AS m
                        JOIN coder AS c ON c.id = m.coder_id GROUP BY c.role_id ORDER BY 1""") == [
-        ("ccCurrentFilter", "0,2,3"), ("vcVoltageFilter", "0,2,3")]
+        ("ccCurrentFilterCoder", "0,2,3"), ("vcVoltageFilterCoder", "0,2,3")]
 
 
 def test_protocol_coder_literals(db):
@@ -337,10 +337,10 @@ def test_multi_coder_thresholds(db):
     ranges = cpp_ranges()
     mean = lambda rs: [0.5 * (rs[k][1] + rs[k + 1][0]) for k in range(len(rs) - 1)]
     expected = {
-        "pipetteCapValCompensation": mean(ranges["pipetteCapacitanceRange"]),
-        "membraneCapValCompensation": mean(ranges["membraneCapValueRange"]),
-        "membraneCapTauValCompensation": [ranges["membraneCapTauValueRange"][0][1] + ranges["membraneCapTauValueRange"][0][2]],
-        "pipetteCapCcValCompensation": mean(ranges["pipetteCapacitanceRange"]),
+        "pipetteCapValCompensationMultiCoders": mean(ranges["pipetteCapacitanceRange"]),
+        "membraneCapValCompensationMultiCoders": mean(ranges["membraneCapValueRange"]),
+        "membraneCapTauValCompensationMultiCoders": [ranges["membraneCapTauValueRange"][0][1] + ranges["membraneCapTauValueRange"][0][2]],
+        "pipetteCapCcValCompensationMultiCoders": mean(ranges["pipetteCapacitanceRange"]),
     }
     actual = {}
     for role, threshold in rows(db, """SELECT c.role_id, t.threshold FROM multi_coder_threshold AS t
@@ -365,13 +365,15 @@ def test_only_vc_cc_pairs_share_registers(db):
     pairs until the coder model can express 'active in modality'."""
     pairs = {roles for (roles,) in rows(db, "SELECT DISTINCT roles FROM check_coder_overlap")}
     assert pairs == {
-        "calibCcVoltageOffset,calibVcCurrentOffset", "calibCcVoltageGain,calibVcCurrentGain",
-        "calibCcCurrentOffset,calibVcVoltageOffset", "calibCcCurrentGain,calibVcVoltageGain",
-        "cHoldTuner,vHoldTuner", "cHalfTuner,vHalfTuner",
-        "pipetteCapCcValCompensation.value,pipetteCapValCompensation.value",
-        "pipetteCapCcValCompensation.range,pipetteCapValCompensation.range",
-        "pipetteCapCcEnCompensation,pipetteCapEnCompensation",
-        "currentProtocolRest,voltageProtocolRest",
-        "currentProtocolStim0,voltageProtocolStim0", "currentProtocolStim0Step,voltageProtocolStim0Step",
-        "currentProtocolStim1,voltageProtocolStim1", "currentProtocolStim1Step,voltageProtocolStim1Step",
+        "calibCcVoltageOffsetCoders,calibVcCurrentOffsetCoders", "calibCcVoltageGainCoders,calibVcCurrentGainCoders",
+        "calibCcCurrentOffsetCoders,calibVcVoltageOffsetCoders", "calibCcCurrentGainCoders,calibVcVoltageGainCoders",
+        "cHoldTunerCoders,vHoldTunerCoders", "cHalfTunerCoders,vHalfTunerCoders",
+        "pipetteCapCcValCompensationMultiCoders.value,pipetteCapValCompensationMultiCoders.value",
+        "pipetteCapCcValCompensationMultiCoders.range,pipetteCapValCompensationMultiCoders.range",
+        "pipetteCapCcEnCompensationCoders,pipetteCapEnCompensationCoders",
+        "currentProtocolRestCoders,voltageProtocolRestCoders",
+        "currentProtocolStim0Coders,voltageProtocolStim0Coders",
+        "currentProtocolStim0StepCoders,voltageProtocolStim0StepCoders",
+        "currentProtocolStim1Coders,voltageProtocolStim1Coders",
+        "currentProtocolStim1StepCoders,voltageProtocolStim1StepCoders",
     }
