@@ -112,5 +112,6 @@ target_compile_definitions(e384commlib_tests PRIVATE
     E384COMMLIB_GOLDEN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/golden"
 )
 
+enable_testing()
 include(GoogleTest)
 gtest_discover_tests(e384commlib_tests DISCOVERY_TIMEOUT 60)
