@@ -77,6 +77,8 @@ using namespace e384CommLib;
 #endif
 
 class E384COMMLIBSHARED_EXPORT MessageDispatcher {
+    friend class DeviceInspector; /*!< Test-only read access (tests/deviceinspector.h) */
+
     friend class FrameManager;
 
 public:
