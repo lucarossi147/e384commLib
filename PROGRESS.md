@@ -4,3 +4,8 @@ One line per event, newest at the bottom: `YYYY-MM-DD unit: what happened (commi
 Declined review nits go here with the reason.
 
 - 2026-12-11 setup: agent kit added (CLAUDE.md, PLAN.md, .claude agents and hooks). Branch from `development` (cbac39a). Next: 0.1.
+- 2026-12-11 0.1: harness builds all 92 factory devices on Linux with SDK stubs; fixed a clashing include guard in emcr10mhzsb.h (cd71f9c..08c59f1).
+- 2026-12-11 0.2: construction snapshots + factory tables committed; unset members recorded as <uninitialized> (a781a81).
+- 2026-12-11 0.3: 13 scenarios x 92 devices; each case in a fresh process, sleeps instant, ASLR off; findings in docs/quirks.md (74495f9).
+- 2026-12-11 0.4: scripts/check (~40 s), coverage 83 % of src/, 44 % of messagedispatcher.cpp; docs/baseline.md (326cb3a).
+- 2026-12-11 0.5: an attempt to skip trace comparison for the 4 devices with undefined behaviour was blocked (it is Luca's call, see 0.6); test-skeptic review running.

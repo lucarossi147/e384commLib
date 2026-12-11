@@ -10,21 +10,26 @@ Human gates (stop and wait for Luca): **G1** after Phase 1 (schema approval),
 
 The original C++ is the reference. Every later step must reproduce its output exactly.
 
-- [ ] 0.1 Test harness builds **every** device class on Linux with no vendor SDKs.
+- [x] 0.1 Test harness builds **every** device class on Linux with no vendor SDKs.
       Reuse `tests/stubs/*` and `tests/deviceinspector.*` from branch `device-db`
       (`git show origin/device-db:<path>`). Fake transport that records every outgoing
       message instead of sending it.
-- [ ] 0.2 **Construction snapshot** per device: every member the constructor sets
+- [x] 0.2 **Construction snapshot** per device: every member the constructor sets
       (identity, layout, ranges, filters, sampling rates, protocol params, compensation
       config) and every coder's layout and scale, one fact per line, fixed order.
       Files: `tests/golden/snapshot/<Class>.txt`.
-- [ ] 0.3 **Command traces** per device: run the scenario corpus below through the public
+- [x] 0.3 **Command traces** per device: run the scenario corpus below through the public
       API and record the exact command words sent (word index, value, trigger, order).
       Files: `tests/golden/trace/<Class>/<scenario>.txt`. Deterministic, no wall clock.
-- [ ] 0.4 `scripts/check` (configure + build + ctest, short failure output) and a
+- [x] 0.4 `scripts/check` (configure + build + ctest, short failure output) and a
       coverage report (`gcovr`). Record baseline coverage and baseline LOC of `src/devices`.
 - [ ] 0.5 Commit the goldens. Create an empty `tests/golden/ALLOWED_DIFFS.md`.
       Ask the `test-skeptic` agent whether the corpus can miss a regression; extend it.
+
+- [ ] 0.6 **Decision needed (Luca)**: 4 devices have undefined behaviour in the original code (docs/quirks.md);
+      their traces change with the build. Keep, exclude from comparison, or fix as an allowed diff.
+- [ ] 0.7 RX traces (synthetic frames in, decoded data out) before the "communication and packet params" units.
+- [ ] 0.8 Transport framing traces (Opal Kelly registers, FTDI and UDB packets), same reason.
 
 ### Scenario corpus (per device, skip what the device does not implement)
 
