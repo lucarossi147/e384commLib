@@ -1,0 +1,204 @@
+class OpalKelly 0 Device192Blm_el03c_mb02_mez03_fw_v01 -> Emcr192Blm_EL03c_Mb02_Mez03_fw_v01
+class OpalKelly 1 Device192Blm_el03c_mb02_mez03_fw_v02 -> Emcr192Blm_EL03c_Mb02_Mez03_fw_v02
+class OpalKelly 2 Device192Blm_el03c_mb02_mez03_fw_v03 -> Emcr192Blm_EL03c_Mb02_Mez03_fw_v03
+class OpalKelly 3 Device192Blm_el03c_mb02_mez03_fw_v04 -> Emcr192Blm_EL03c_Mb02_Mez03_fw_v04
+class OpalKelly 4 Device192Blm_el03c_mb02_mez03_fw_v05 -> Emcr192Blm_EL03c_Mb02_Mez03_fw_v05
+class OpalKelly 5 Device192Blm_el03c_mb03_mez04_fw_v01 -> Emcr192Blm_EL03c_Mb03_Mez04_fw_v01
+class OpalKelly 6 Device192Blm_el03c_mb03_mez04_fw_v02 -> Emcr192Blm_EL03c_Mb03_Mez04_fw_v02
+class OpalKelly 7 Device192Blm_el03c_mb03_mez04_fw_v03 -> Emcr192Blm_EL03c_Mb03_Mez04_fw_v03
+class OpalKelly 8 Device192Blm_el03c_mb03_mez04_fw_v04 -> Emcr192Blm_EL03c_Mb03_Mez04_fw_v04
+class OpalKelly 9 Device192Blm_el03c_mb03_mez04_fw_v05 -> Emcr192Blm_EL03c_Mb03_Mez04_fw_v05
+class OpalKelly 10 Device192Blm_el03c_mb03_mez04_fw_v06 -> Emcr192Blm_EL03c_Mb03_Mez04_fw_v06
+class OpalKelly 11 Device192Blm_el03c_mb03_mez04_fw_v08 -> Emcr192Blm_EL03c_Mb03_Mez04_fw_v08
+class OpalKelly 12 Device192Blm_el03c_mb03_mez04_fw_v09 -> Emcr192Blm_EL03c_Mb03_Mez04_fw_v09
+class OpalKelly 13 Device192Blm_el03c_mb03_mez05_fw_v07 -> Emcr192Blm_EL03c_Mb03_Mez05_fw_v07
+class OpalKelly 14 Device192Blm_el03c_mb03_mez05_fw_v09 -> Emcr192Blm_EL03c_Mb03_Mez05_fw_v09
+class OpalKelly 15 Device192Blm_el08b_mb02_mez03_fw_v05 -> Emcr192Blm_EL08b_Mb02_Mez03_fw_v05
+class OpalKelly 16 Device8Blm_el03c_digitalTester_fw_v01 -> Emcr8Blm_EL03c_DigBrd_fw_v01
+class OpalKelly 17 Device8Blm_el08b_digitalTester_fw_v01 -> Emcr8Blm_EL08b_DigBrd_fw_v01
+class OpalKelly 18 Device384Nanopores -> Emcr384NanoPores_V01
+class OpalKelly 19 Device384Nanopores_SR7p5kHz -> Emcr384NanoPores_SR7p5kHz_V01
+class OpalKelly 20 Device384PatchClamp_prot_v01_fw_v02 -> Emcr384PatchClamp_prot_v01_fw_v02
+class OpalKelly 21 Device384PatchClamp_prot_v04_fw_v03 -> Emcr384PatchClamp_prot_v04_fw_v03
+class OpalKelly 22 Device384PatchClamp_prot_v04_fw_v04 -> Emcr384PatchClamp_prot_v04_fw_v04
+class OpalKelly 23 Device384PatchClamp_prot_v04_fw_v05 -> Emcr384PatchClamp_prot_v04_fw_v05
+class OpalKelly 24 Device384PatchClamp_prot_v05_fw_v06 -> Emcr384PatchClamp_prot_v05_fw_v06
+class OpalKelly 25 Device384PatchClamp_prot_el07c_v06_fw_v02 -> Emcr384PatchClamp_EL07c_prot_v06_fw_v02
+class OpalKelly 26 Device384PatchClamp_prot_el07c_v07_fw_v03 -> Emcr384PatchClamp_EL07c_prot_v07_fw_v03
+class OpalKelly 27 Device384PatchClamp_prot_el07c_v08_fw_v04 -> Emcr384PatchClamp_EL07c_prot_v08_fw_v04
+class OpalKelly 28 Device384PatchClamp_el07e_fw_v04 -> Emcr384PatchClamp_EL07e_fw_v04
+class OpalKelly 29 Device384PatchClamp_el07e_fw_v05 -> Emcr384PatchClamp_EL07e_fw_v05
+class OpalKelly 30 Device384PatchClamp_el07e_fw_v06 -> Emcr384PatchClamp_EL07e_fw_v06
+class OpalKelly 31 Device384PatchClamp_el07e_fw_v07 -> Emcr384PatchClamp_EL07e_fw_v07
+class OpalKelly 32 Device16PatchClamp_el07e_digitalTesterfw_v01 -> Emcr16PatchClamp_EL07e_DigBrd_fw_v01
+class OpalKelly 33 Device384VoltageClamp_prot_v04_fw_v03 -> Emcr384VoltageClamp_prot_v04_fw_v03
+class OpalKelly 34 DeviceTestBoardEL07ab -> EmcrTestBoardEl07ab
+class OpalKelly 35 DeviceTestBoardEL07ce -> EmcrTestBoardEl07c
+class OpalKelly 40 DeviceTestBoardEL05c5TransSe -> EmcrTestBoardEl05c5TransistorFeSingleEndedOut
+class OpalKelly 41 DeviceTestBoardEL05c5ResSe -> EmcrTestBoardEl05c5ResistiveFeSingleEndedOut
+class OpalKelly 42 DeviceTestBoardEL05c5TransDiff -> EmcrTestBoardEl05c5TransistorFeDifferentialOut
+class OpalKelly 43 DeviceTestBoardEL05c5ResDiff -> EmcrTestBoardEl05c5ResistiveFeDifferentialOut
+class OpalKelly 36 DeviceTestBoardEL07d -> EmcrTestBoardEl07d
+class OpalKelly 44 Device10MHz_SB_V01 -> Emcr10MHzSB_V01
+class OpalKelly 45 Device2x10MHz_PCBV01 -> Emcr2x10MHz_PCBV01_V06
+class OpalKelly 46 Device2x10MHz_PCBV02_FWV06 -> Emcr2x10MHz_PCBV02_V06
+class OpalKelly 47 Device4x10MHz_PCBV01 -> Emcr4x10MHz_PCBV01_V03
+class OpalKelly 48 Device4x10MHz_PCBV03 -> Emcr4x10MHz_PCBV03_V04
+class OpalKelly 49 Device4x10MHz_SB_PCBV01_FWV01 -> Emcr4x10MHz_SB_PCBV01_V05
+class OpalKelly 50 Device4x10MHz_SB_PCBV01_FWV02 -> Emcr4x10MHz_SB_PCBV01_V06
+class OpalKelly 51 Device2x10MHz_SB_PCBV02_FWV01_FEStim -> Emcr2x10MHz_SB_PCBV02_FEStim_V01
+class OpalKelly 52 Device24x10MHz_Only8Ch_PCBV01_EL05c1 -> Emcr24x10MHz_Only8Ch_EL05c1_PCBV01
+class OpalKelly 53 Device24x10MHz_Only8Ch_PCBV01_EL05c2 -> Emcr24x10MHz_Only8Ch_EL05c2_PCBV01
+class OpalKelly 54 Device24x10MHz_Only8Ch_PCBV01_EL05c3 -> Emcr24x10MHz_Only8Ch_EL05c3_PCBV01
+class OpalKelly 55 Device24x10MHz_Only8Ch_PCBV01_EL05c4 -> Emcr24x10MHz_Only8Ch_EL05c4_PCBV01
+class OpalKelly 56 Device24x10MHz_PCBV01_EL05c12 -> Emcr24x10MHz_EL05c12_PCBV01
+class OpalKelly 58 Device32x10MHz_PCBV01_EL05c2 -> Emcr32x10MHz_EL05c2_PCBV01
+class OpalKelly 59 Device24x10MHz_PCBV02_EL05c1 -> Emcr24x10MHz_EL05c1_PCBV02
+class OpalKelly 60 Device24x10MHz_PCBV02_EL05c2 -> Emcr24x10MHz_EL05c2_PCBV02
+class OpalKelly 61 Device24x10MHz_PCBV02_EL05c3 -> Emcr24x10MHz_EL05c3_PCBV02
+class OpalKelly 62 Device24x10MHz_PCBV02_EL05c4 -> Emcr24x10MHz_EL05c4_PCBV02
+class OpalKelly 57 Device24x10MHz_PCBV01_EL05c34 -> Emcr24x10MHz_EL05c34_PCBV01
+class OpalKelly 63 Device24x10MHz_PCBV02_EL05c1_FWV05 -> Emcr24x10MHz_EL05c1_PCBV02_FWV05
+class OpalKelly 64 Device24x10MHz_PCBV02_EL05c2_FWV05 -> Emcr24x10MHz_EL05c2_PCBV02_FWV05
+class OpalKelly 65 Device24x10MHz_PCBV02_EL05c3_FWV05 -> Emcr24x10MHz_EL05c3_PCBV02_FWV05
+class OpalKelly 66 Device24x10MHz_PCBV02_EL05c4_FWV05 -> Emcr24x10MHz_EL05c4_PCBV02_FWV05
+class OpalKelly 67 Device4x10MHz_QuadAnalog_PCBV01 -> Emcr4x10MHz_QuadAnalog_PCBV01_V05
+class OpalKelly 68 Device4x10MHz_QuadAnalog_PCBV01_DIGV01 -> Emcr4x10MHz_QuadAnalog_PCBV01_DIGV01_V05
+class OpalKelly 37 DeviceTestBoardQC01a -> EmcrQc01aTB_V01
+class OpalKelly 38 DeviceTestBoardQC01aExtVcm -> EmcrQc01aTB_ExtVcm_V01
+class OpalKelly 69 Device2x10MHz_FET -> Emcr2x10MHz_FET_SB_PCBV01_V01
+class OpalKelly 70 Device4x10MHz_PCBV02_FEStim_CH12 -> Emcr4x10MHz_SB_PCBV02_FEStim_Ch12_V01
+class OpalKelly 119 Device384Fake -> Emcr384FakeNanopores
+class OpalKelly 120 Device384FakePatchClamp -> Emcr384FakePatchClamp
+class OpalKelly 121 DeviceTbEl07cdFake -> EmcrTestBoardEl07cdFake
+class OpalKelly 122 Device4x10MHzFake -> Emcr4x10MHzFake
+class OpalKelly 123 Device2x10MHzFake -> Emcr2x10MHzFake
+class OpalKelly 129 DeviceOkLibLoadTestFake -> EmcrOkLibLoadTestFake
+class Ftdi 116 DeviceE8nPatchEL07C_artix7_EL07e_PCBV02_FW1 -> Emcr8nPatchClamp_EL07e_artix7_PCBV02_fw_v01
+class Ftdi 117 DeviceE8nPatchEL07C_artix7_EL07e_PCBV02_FW2 -> Emcr8nPatchClamp_EL07e_artix7_PCBV02_fw_v02
+class Ftdi 115 DeviceE8nPatchEL07C_artix7_PCBV01_FW1 -> Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01
+class Ftdi 113 DeviceE8PPatchEL07CD_artix7_PCBV01_FW3 -> Emcr8PatchClamp_EL07c_artix7_PCBV01_fw_v03
+class Ftdi 114 DeviceE8PPatchEL07E_artix7_PCBV03_FW1 -> Emcr8PatchClamp_EL07e_artix7_PCBV03_fw_v01
+class Ftdi 112 DeviceE8PPatchEL07CD_artix7_PCBV01_FW2 -> Emcr8PatchClamp_EL07c_artix7_PCBV01_fw_v02
+class Ftdi 108 DeviceE8PPatchEL07CD_artix7_PCBV00_2 -> Emcr8PatchClamp_EL07c_artix7_PCBV00_2_fw_v01
+class Ftdi 109 DeviceE8PPatchEL07CD_artix7_PCBV00_1 -> Emcr8PatchClamp_EL07c_artix7_PCBV00_1_fw_v01
+class Ftdi 110 DeviceE4PPatchEL07CD_artix7_PCBV00_1 -> Emcr4PatchClamp_EL07c_artix7_PCBV00_1_fw_v01
+class Ftdi 111 DeviceE4PPatchEL07CD_artix7_PCBV00_2 -> Emcr4PatchClamp_EL07c_artix7_PCBV00_2_fw_v01
+class Ftdi 39 DeviceTestBoardQC02a_PCBV02 -> EmcrQc01aTB_PCBV02
+class Ftdi 73 DeviceSuperDuck_PCBV012 -> EmcrSuperDuck_PCBV01
+class Ftdi 127 DeviceFtdiLibLoadTestFake -> EmcrFtdiLibLoadTestFake
+class Udb 72 Device10MHzV01 -> Emcr10MHz_V01
+class Udb 124 Device10MHzFake -> Emcr10MHzFake
+class Udb 128 DeviceCyUsbLibLoadTestFake -> EmcrCyUsbLibLoadTestFake
+tuple OpalKelly 11 3 1 -> 44 Device10MHz_SB_V01
+tuple OpalKelly 11 15 1 -> 44 Device10MHz_SB_V01
+tuple OpalKelly 11 4 6 -> 46 Device2x10MHz_PCBV02_FWV06
+tuple OpalKelly 11 9 1 -> 49 Device4x10MHz_SB_PCBV01_FWV01
+tuple OpalKelly 11 9 2 -> 50 Device4x10MHz_SB_PCBV01_FWV02
+tuple OpalKelly 11 11 1 -> 50 Device4x10MHz_SB_PCBV01_FWV02
+tuple OpalKelly 11 12 1 -> 51 Device2x10MHz_SB_PCBV02_FWV01_FEStim
+tuple OpalKelly 11 13 1 -> 55 Device24x10MHz_Only8Ch_PCBV01_EL05c4
+tuple OpalKelly 11 13 2 -> 54 Device24x10MHz_Only8Ch_PCBV01_EL05c3
+tuple OpalKelly 11 13 3 -> 55 Device24x10MHz_Only8Ch_PCBV01_EL05c4
+tuple OpalKelly 11 13 4 -> 57 Device24x10MHz_PCBV01_EL05c34
+tuple OpalKelly 11 14 1 -> 52 Device24x10MHz_Only8Ch_PCBV01_EL05c1
+tuple OpalKelly 11 14 2 -> 52 Device24x10MHz_Only8Ch_PCBV01_EL05c1
+tuple OpalKelly 11 14 3 -> 53 Device24x10MHz_Only8Ch_PCBV01_EL05c2
+tuple OpalKelly 11 14 4 -> 56 Device24x10MHz_PCBV01_EL05c12
+tuple OpalKelly 11 16 1 -> 58 Device32x10MHz_PCBV01_EL05c2
+tuple OpalKelly 11 17 4 -> 59 Device24x10MHz_PCBV02_EL05c1
+tuple OpalKelly 11 20 4 -> 60 Device24x10MHz_PCBV02_EL05c2
+tuple OpalKelly 11 18 4 -> 61 Device24x10MHz_PCBV02_EL05c3
+tuple OpalKelly 11 19 4 -> 62 Device24x10MHz_PCBV02_EL05c4
+tuple OpalKelly 11 17 5 -> 63 Device24x10MHz_PCBV02_EL05c1_FWV05
+tuple OpalKelly 11 20 5 -> 64 Device24x10MHz_PCBV02_EL05c2_FWV05
+tuple OpalKelly 11 18 5 -> 65 Device24x10MHz_PCBV02_EL05c3_FWV05
+tuple OpalKelly 11 19 5 -> 66 Device24x10MHz_PCBV02_EL05c4_FWV05
+tuple OpalKelly 13 1 1 -> 0 Device192Blm_el03c_mb02_mez03_fw_v01
+tuple OpalKelly 13 1 2 -> 1 Device192Blm_el03c_mb02_mez03_fw_v02
+tuple OpalKelly 13 1 3 -> 2 Device192Blm_el03c_mb02_mez03_fw_v03
+tuple OpalKelly 13 1 4 -> 3 Device192Blm_el03c_mb02_mez03_fw_v04
+tuple OpalKelly 13 1 5 -> 4 Device192Blm_el03c_mb02_mez03_fw_v05
+tuple OpalKelly 13 2 1 -> 5 Device192Blm_el03c_mb03_mez04_fw_v01
+tuple OpalKelly 13 2 2 -> 6 Device192Blm_el03c_mb03_mez04_fw_v02
+tuple OpalKelly 13 2 3 -> 7 Device192Blm_el03c_mb03_mez04_fw_v03
+tuple OpalKelly 13 2 4 -> 8 Device192Blm_el03c_mb03_mez04_fw_v04
+tuple OpalKelly 13 2 5 -> 9 Device192Blm_el03c_mb03_mez04_fw_v05
+tuple OpalKelly 13 2 6 -> 10 Device192Blm_el03c_mb03_mez04_fw_v06
+tuple OpalKelly 13 2 8 -> 11 Device192Blm_el03c_mb03_mez04_fw_v08
+tuple OpalKelly 13 2 9 -> 12 Device192Blm_el03c_mb03_mez04_fw_v09
+tuple OpalKelly 13 5 7 -> 13 Device192Blm_el03c_mb03_mez05_fw_v07
+tuple OpalKelly 13 5 9 -> 14 Device192Blm_el03c_mb03_mez05_fw_v09
+tuple OpalKelly 13 9 5 -> 15 Device192Blm_el08b_mb02_mez03_fw_v05
+tuple OpalKelly 13 3 1 -> 16 Device8Blm_el03c_digitalTester_fw_v01
+tuple OpalKelly 13 4 1 -> 16 Device8Blm_el03c_digitalTester_fw_v01
+tuple OpalKelly 13 7 1 -> 17 Device8Blm_el08b_digitalTester_fw_v01
+tuple OpalKelly 15 1 2 -> 25 Device384PatchClamp_prot_el07c_v06_fw_v02
+tuple OpalKelly 15 2 3 -> 26 Device384PatchClamp_prot_el07c_v07_fw_v03
+tuple OpalKelly 15 2 4 -> 27 Device384PatchClamp_prot_el07c_v08_fw_v04
+tuple OpalKelly 15 3 1 -> 28 Device384PatchClamp_el07e_fw_v04
+tuple OpalKelly 15 3 4 -> 28 Device384PatchClamp_el07e_fw_v04
+tuple OpalKelly 15 3 5 -> 29 Device384PatchClamp_el07e_fw_v05
+tuple OpalKelly 15 3 6 -> 30 Device384PatchClamp_el07e_fw_v06
+tuple OpalKelly 15 3 7 -> 31 Device384PatchClamp_el07e_fw_v07
+tuple OpalKelly 15 4 5 -> 29 Device384PatchClamp_el07e_fw_v05
+tuple OpalKelly 15 4 6 -> 30 Device384PatchClamp_el07e_fw_v06
+tuple OpalKelly 15 5 1 -> 32 Device16PatchClamp_el07e_digitalTesterfw_v01
+tuple OpalKelly 15 6 1 -> 32 Device16PatchClamp_el07e_digitalTesterfw_v01
+tuple OpalKelly 15 7 5 -> 29 Device384PatchClamp_el07e_fw_v05
+tuple OpalKelly 15 7 6 -> 30 Device384PatchClamp_el07e_fw_v06
+tuple OpalKelly 15 7 7 -> 31 Device384PatchClamp_el07e_fw_v07
+tuple OpalKelly 6 13 0 -> 37 DeviceTestBoardQC01a
+tuple OpalKelly 6 14 0 -> 38 DeviceTestBoardQC01aExtVcm
+tuple OpalKelly 6 17 1 -> 34 DeviceTestBoardEL07ab
+tuple OpalKelly 6 18 1 -> 34 DeviceTestBoardEL07ab
+tuple OpalKelly 6 19 1 -> 35 DeviceTestBoardEL07ce
+tuple OpalKelly 6 20 1 -> 36 DeviceTestBoardEL07d
+tuple OpalKelly 6 21 1 -> 35 DeviceTestBoardEL07ce
+tuple OpalKelly 6 23 1 -> 40 DeviceTestBoardEL05c5TransSe
+tuple OpalKelly 6 24 1 -> 41 DeviceTestBoardEL05c5ResSe
+tuple OpalKelly 6 25 1 -> 42 DeviceTestBoardEL05c5TransDiff
+tuple OpalKelly 6 26 1 -> 43 DeviceTestBoardEL05c5ResDiff
+tuple OpalKelly 254 25 1 -> 69 Device2x10MHz_FET
+tuple OpalKelly 254 26 1 -> 69 Device2x10MHz_FET
+tuple OpalKelly 254 29 1 -> 70 Device4x10MHz_PCBV02_FEStim_CH12
+tuple Ftdi 10 14 4 -> 108 DeviceE8PPatchEL07CD_artix7_PCBV00_2
+tuple Ftdi 10 14 5 -> 108 DeviceE8PPatchEL07CD_artix7_PCBV00_2
+tuple Ftdi 10 14 6 -> 108 DeviceE8PPatchEL07CD_artix7_PCBV00_2
+tuple Ftdi 10 12 4 -> 109 DeviceE8PPatchEL07CD_artix7_PCBV00_1
+tuple Ftdi 10 16 1 -> 110 DeviceE4PPatchEL07CD_artix7_PCBV00_1
+tuple Ftdi 10 17 1 -> 111 DeviceE4PPatchEL07CD_artix7_PCBV00_2
+tuple Ftdi 10 18 1 -> 111 DeviceE4PPatchEL07CD_artix7_PCBV00_2
+tuple Ftdi 10 19 1 -> 108 DeviceE8PPatchEL07CD_artix7_PCBV00_2
+tuple Ftdi 10 19 2 -> 112 DeviceE8PPatchEL07CD_artix7_PCBV01_FW2
+tuple Ftdi 10 19 3 -> 113 DeviceE8PPatchEL07CD_artix7_PCBV01_FW3
+tuple Ftdi 10 21 1 -> 111 DeviceE4PPatchEL07CD_artix7_PCBV00_2
+tuple Ftdi 10 22 1 -> 113 DeviceE8PPatchEL07CD_artix7_PCBV01_FW3
+tuple Ftdi 10 24 1 -> 114 DeviceE8PPatchEL07E_artix7_PCBV03_FW1
+tuple Ftdi 16 1 1 -> 115 DeviceE8nPatchEL07C_artix7_PCBV01_FW1
+tuple Ftdi 16 2 1 -> 115 DeviceE8nPatchEL07C_artix7_PCBV01_FW1
+tuple Ftdi 16 3 1 -> 116 DeviceE8nPatchEL07C_artix7_EL07e_PCBV02_FW1
+tuple Ftdi 16 3 2 -> 117 DeviceE8nPatchEL07C_artix7_EL07e_PCBV02_FW2
+tuple Ftdi 6 15 1 -> 39 DeviceTestBoardQC02a_PCBV02
+tuple Ftdi 17 1 1 -> 73 DeviceSuperDuck_PCBV012
+tuple Ftdi 17 1 4 -> 73 DeviceSuperDuck_PCBV012
+tuple Ftdi 17 2 4 -> 73 DeviceSuperDuck_PCBV012
+tuple Udb 11 1 0 -> 71 Device10MHzOld
+tuple Udb 11 1 1 -> 71 Device10MHzOld
+tuple Udb 11 1 2 -> 71 Device10MHzOld
+tuple Udb 11 1 3 -> 71 Device10MHzOld
+tuple Udb 11 1 4 -> 71 Device10MHzOld
+tuple Udb 11 1 5 -> 71 Device10MHzOld
+tuple Udb 11 1 6 -> 71 Device10MHzOld
+tuple Udb 11 1 7 -> 71 Device10MHzOld
+tuple Udb 11 1 8 -> 71 Device10MHzOld
+tuple Udb 11 1 9 -> 72 Device10MHzV01
+tuple Udb 11 1 11 -> 72 Device10MHzV01
+tuple Udb 11 254 254 -> 124 Device10MHzFake
+id OpalKelly 233600161X -> 48 Device4x10MHz_PCBV03
+id OpalKelly 224800130X -> 67 Device4x10MHz_QuadAnalog_PCBV01
+id OpalKelly DEMO_384_SSN -> 119 Device384Fake
+id OpalKelly DEMO_384_Patch -> 120 Device384FakePatchClamp
+id OpalKelly DEMO_TB_EL07cd -> 121 DeviceTbEl07cdFake
+id OpalKelly DEMO_4x10MHz -> 122 Device4x10MHzFake
+id OpalKelly DEMO_2x10MHz -> 123 Device2x10MHzFake
