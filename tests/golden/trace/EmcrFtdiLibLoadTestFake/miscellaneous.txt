@@ -1,0 +1,20 @@
+resetAsic(true) -> 0x00050000
+resetFpga(true) -> 0x00050000
+resetAsic(false) -> 0x00050000
+resetFpga(false) -> 0x00050000
+[isolated] setDebugBit(0, 3, true) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=001C 1=4000
+[isolated] setDebugBit(1, 15, false) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=001C 1=4000
+[isolated] setDebugWord(2, 0xA5A5) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 0:
+[isolated] setCustomFlag(0, true) -> 0x00040003
+[isolated] setCustomOption(0, 0) -> 0x00040003
+[isolated] setCustomOption(0, 1) -> 0x00040003
+[isolated] setCustomDouble(0, 0) -> 0x00040003
+[isolated] setCustomDouble(0, 0) -> 0x00040003
+[isolated] setCustomDouble(0, 0) -> 0x00040003
+setVoltageReference(10 mV) -> 0x00050000
+setCoolingFansSpeed(1000 rpm) -> 0x00050000
+sendCommands() -> 0x00000000
+  msg trigger 0 reset 0 words 2: 0=001C 1=4000

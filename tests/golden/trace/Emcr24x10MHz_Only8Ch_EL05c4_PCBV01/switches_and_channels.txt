@@ -1,0 +1,80 @@
+turnChannelsOn({0}, true) -> 0x00050000
+turnChannelsOn({0}, false) -> 0x00050000
+turnChannelsOn({3}, true) -> 0x00050000
+turnChannelsOn({3}, false) -> 0x00050000
+turnChannelsOn({0,1,2,3}, true) -> 0x00050000
+turnChannelsOn({0,1,2,3}, false) -> 0x00050000
+[isolated] turnChannelsOn({4}, true) -> 0x00050000
+[isolated] turnChannelsOn({4}, false) -> 0x00050000
+enableStimulus({0}, true) -> 0x00050000
+enableStimulus({0}, false) -> 0x00050000
+enableStimulus({3}, true) -> 0x00050000
+enableStimulus({3}, false) -> 0x00050000
+enableStimulus({0,1,2,3}, true) -> 0x00050000
+enableStimulus({0,1,2,3}, false) -> 0x00050000
+[isolated] enableStimulus({4}, true) -> 0x00050000
+[isolated] enableStimulus({4}, false) -> 0x00050000
+turnCalSwOn({0}, true) -> 0x00050000
+turnCalSwOn({0}, false) -> 0x00050000
+turnCalSwOn({3}, true) -> 0x00050000
+turnCalSwOn({3}, false) -> 0x00050000
+turnCalSwOn({0,1,2,3}, true) -> 0x00050000
+turnCalSwOn({0,1,2,3}, false) -> 0x00050000
+[isolated] turnCalSwOn({4}, true) -> 0x00050000
+[isolated] turnCalSwOn({4}, false) -> 0x00050000
+turnVcSwOn({0}, true) -> 0x00050000
+turnVcSwOn({0}, false) -> 0x00050000
+turnVcSwOn({3}, true) -> 0x00050000
+turnVcSwOn({3}, false) -> 0x00050000
+turnVcSwOn({0,1,2,3}, true) -> 0x00050000
+turnVcSwOn({0,1,2,3}, false) -> 0x00050000
+[isolated] turnVcSwOn({4}, true) -> 0x00050000
+[isolated] turnVcSwOn({4}, false) -> 0x00050000
+turnCcSwOn({0}, true) -> 0x00050000
+turnCcSwOn({0}, false) -> 0x00050000
+turnCcSwOn({3}, true) -> 0x00050000
+turnCcSwOn({3}, false) -> 0x00050000
+turnCcSwOn({0,1,2,3}, true) -> 0x00050000
+turnCcSwOn({0,1,2,3}, false) -> 0x00050000
+[isolated] turnCcSwOn({4}, true) -> 0x00050000
+[isolated] turnCcSwOn({4}, false) -> 0x00050000
+enableCcStimulus({0}, true) -> 0x00050000
+enableCcStimulus({0}, false) -> 0x00050000
+enableCcStimulus({3}, true) -> 0x00050000
+enableCcStimulus({3}, false) -> 0x00050000
+enableCcStimulus({0,1,2,3}, true) -> 0x00050000
+enableCcStimulus({0,1,2,3}, false) -> 0x00050000
+[isolated] enableCcStimulus({4}, true) -> 0x00050000
+[isolated] enableCcStimulus({4}, false) -> 0x00050000
+turnVoltageStimulusOn(true) -> 0x00050000
+turnCurrentStimulusOn(true) -> 0x00050000
+turnVoltageReaderOn(true) -> 0x00050000
+turnCurrentReaderOn(true) -> 0x00050000
+turnVoltageStimulusOn(false) -> 0x00050000
+turnCurrentStimulusOn(false) -> 0x00050000
+turnVoltageReaderOn(false) -> 0x00050000
+turnCurrentReaderOn(false) -> 0x00050000
+[isolated] setSourceForVoltageChannel(0) -> 0x00050000
+[isolated] setSourceForCurrentChannel(0) -> 0x00050000
+[isolated] setSourceForVoltageChannel(1) -> 0x00050000
+[isolated] setSourceForCurrentChannel(1) -> 0x00050000
+[isolated] setSourceForVoltageChannel(2) -> 0x00050000
+[isolated] setSourceForCurrentChannel(2) -> 0x00050000
+[isolated] setSourceForVoltageChannel(3) -> 0x00050000
+[isolated] setSourceForCurrentChannel(3) -> 0x00050000
+[isolated] setSourceForVoltageChannel(4) -> 0x00050000
+[isolated] setSourceForCurrentChannel(4) -> 0x00050000
+[isolated] setSourceForVoltageChannel(5) -> 0x00050000
+[isolated] setSourceForCurrentChannel(5) -> 0x00050000
+[isolated] setSourceForVoltageChannel(6) -> 0x00050000
+[isolated] setSourceForCurrentChannel(6) -> 0x00050000
+[isolated] setSourceForVoltageChannel(7) -> 0x00050000
+[isolated] setSourceForCurrentChannel(7) -> 0x00050000
+[isolated] setSourceForVoltageChannel(8) -> 0x00050000
+[isolated] setSourceForCurrentChannel(8) -> 0x00050000
+[isolated] setSourceForVoltageChannel(9) -> 0x00050000
+[isolated] setSourceForCurrentChannel(9) -> 0x00050000
+zap({0}, max) -> 0x00050000
+zap({3}, max) -> 0x00050000
+zap({0,1,2,3}, max) -> 0x00050000
+[isolated] zap({4}, max) -> 0x00050000

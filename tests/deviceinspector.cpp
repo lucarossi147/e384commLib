@@ -375,3 +375,38 @@ std::string DeviceInspector::snapshot(const MessageDispatcher &d) {
     }
     return text;
 }
+
+std::vector <std::string> DeviceInspector::bringUp(MessageDispatcher &d) {
+    const auto step = [](const std::string &name, ErrorCodes_t ret) {
+        return "bringUp " + name + " -> " + std::to_string(static_cast <long long> (ret));
+    };
+    std::vector <std::string> lines;
+    lines.push_back(step("initializeMemory", d.initializeMemory()));
+    d.initializeVariables();
+    lines.push_back(step("deviceConfiguration", d.deviceConfiguration()));
+    lines.push_back(step("initializeHW", d.initializeHW()));
+    return lines;
+}
+
+std::vector <std::string> DeviceInspector::drainMessages(MessageDispatcher &d) {
+    std::vector <std::string> lines;
+    if (d.txMsgBuffer == nullptr) {
+        return lines;
+    }
+    const uint32_t first = (d.txMsgBufferWriteOffset - d.txMsgBufferReadLength) & TX_MSG_BUFFER_MASK;
+    for (uint32_t n = 0; n < d.txMsgBufferReadLength; n++) {
+        const uint32_t i = (first + n) & TX_MSG_BUFFER_MASK;
+        char head[64];
+        std::snprintf(head, sizeof(head), "msg trigger %d reset %d words %zu:", static_cast <int> (d.txMsgOption[i].triggerType),
+                      static_cast <int> (d.txMsgOption[i].resetControl), d.txMsgToBeSentWords[i].size());
+        std::string line = head;
+        for (size_t w = 0; w < d.txMsgToBeSentWords[i].size(); w++) {
+            char pair[24];
+            std::snprintf(pair, sizeof(pair), " %u=%04X", d.txMsgToBeSentWords[i][w], d.txMsgBuffer[i][w]);
+            line += pair;
+        }
+        lines.push_back(line);
+    }
+    d.txMsgBufferReadLength = 0;
+    return lines;
+}

@@ -1,0 +1,12 @@
+setSamplingRate(0, true) -> 0x00000000
+[isolated] setSamplingRate(1, true) -> 0x00040003
+[isolated] setClockDiv(0, true) -> 0x00050000
+[isolated] setVoltageStimulusLpf(0, true) -> 0x00050000
+[isolated] setCurrentStimulusLpf(0, true) -> 0x00050000
+[isolated] setVoltageStimulusLpf(1, true) -> 0x00050000
+[isolated] setCurrentStimulusLpf(1, true) -> 0x00050000
+[isolated] setVoltageStimulusLpf(2, true) -> 0x00050000
+[isolated] setCurrentStimulusLpf(2, true) -> 0x00050000
+[isolated] setVoltageStimulusLpf(3, true) -> 0x00050000
+[isolated] setCurrentStimulusLpf(3, true) -> 0x00050000
+setAdcFilter(true) -> 0x00000000

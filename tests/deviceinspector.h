@@ -19,6 +19,15 @@ class DeviceInspector {
 public:
     static std::string snapshot(const MessageDispatcher &device);
 
+    /*! Runs the connection sequence of MessageDispatcher::initialize without a transport and without
+     *  communication threads: memory, variables, device configuration, hardware initialization.
+     *  Returns one line per step with its error code. */
+    static std::vector <std::string> bringUp(MessageDispatcher &device);
+
+    /*! Removes the messages queued for the device since the last drain and renders them, one line per message:
+     *  trigger, reset control and every (word index = value) pair, in the order they would be sent. */
+    static std::vector <std::string> drainMessages(MessageDispatcher &device);
+
 private:
     using Lines = std::vector <std::string>;
 

@@ -1,0 +1,24 @@
+setClampingModality(VOLTAGE_CLAMP) -> 0x00000000
+setVCVoltageRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 10=0000 11=0009 258=6720 259=6720 274=0000 275=0400 278=0000 279=0000
+setVoltageProtocolStructure(7, 1, 3, max) -> 0x00000000
+  msg trigger 1 reset 0 words 2: 0=0128 1=0004
+setVoltageProtocolStep(0, loop, steps, min, step, time, digital {0,2}) -> 0x00000000
+setVoltageProtocolRamp(0, max to min) -> 0x00000000
+setVoltageProtocolSin(0, offset 0, amplitude max/2, frequency max) -> 0x00000000
+setVoltageProtocolStructure(7, 20, 3, max) -> 0x00000000
+  msg trigger 1 reset 0 words 18: 0=0128 1=0004 14=0007 15=0001 16=0003 17=1F40 18=0000 19=0000 20=0FA0 21=0001 22=FFFF 23=007F 24=0000 25=0000 26=0000 27=0001 28=0001 29=0008
+setVoltageProtocolStep(19, loop, steps, min, step, time, digital {0,2}) -> 0x00000000
+setVoltageProtocolRamp(19, max to min) -> 0x00000000
+setVoltageProtocolSin(19, offset 0, amplitude max/2, frequency max) -> 0x00000000
+[isolated] setVoltageProtocolStep(20, out of range item) -> 0x00040003
+[isolated] setVoltageProtocolStep(0, value out of range) -> 0x00040003
+startProtocol() -> 0x00000000
+  msg trigger 0 reset 0 words 16: 14=0007 15=0014 16=0003 17=1F40 246=0000 247=0000 248=0FA0 249=0001 250=FFFF 251=007F 252=0000 253=0000 254=0013 255=0014 256=0001 257=0008
+  msg trigger 0 reset 0 words 2: 0=0128 1=0000
+startProtocol() again -> 0x00000000
+  msg trigger 1 reset 0 words 2: 0=0128 1=0004
+  msg trigger 0 reset 0 words 2: 0=0128 1=0000
+stopProtocol() -> 0x00000000
+  msg trigger 1 reset 0 words 6: 0=0128 1=0004 14=0006 15=0001 16=0001 17=1F40
+  msg trigger 0 reset 0 words 2: 0=0128 1=0000

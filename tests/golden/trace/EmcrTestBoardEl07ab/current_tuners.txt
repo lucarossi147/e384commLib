@@ -1,0 +1,98 @@
+setClampingModality(CURRENT_CLAMP) -> 0x00000000
+  msg trigger 0 reset 0 words 20: 20=FFFF 21=0001 22=0001 23=0000 24=0000 25=0000 26=0000 27=0000 28=0000 29=0000 30=0000 31=0000 32=9680 33=0098 34=0000 35=0000 36=0000 37=0001 38=0001 39=0000
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000
+  msg trigger 0 reset 0 words 46: 0=0080 1=0000 10=0003 11=0001 280=0000 281=0000 282=0000 283=0000 284=0000 285=0000 286=0000 287=0000 304=0400 305=0400 306=0400 307=0400 308=0400 309=0400 310=0400 311=0400 312=0000 313=0000 314=0000 315=0000 316=0000 317=0000 318=0000 319=0000 320=0000 321=0000 324=0000 325=0000 334=0000 335=0000 342=0000 343=0000 350=0000 351=0000 352=0000 353=0000 354=0000 355=0000 356=0000 357=0000 358=0000 359=0000
+  msg trigger 0 reset 0 words 38: 10=0003 11=0001 16=00FF 17=00FF 18=0000 19=00FF 288=0400 289=0400 290=0400 291=0400 292=0400 293=0400 294=0400 295=0400 296=0000 297=0000 298=0000 299=0000 300=0000 301=0000 302=0000 303=0000 304=0400 305=0400 306=0400 307=0400 308=0400 309=0400 310=0400 311=0400 312=0000 313=0000 314=0000 315=0000 316=0000 317=0000 318=0000 319=0000
+  msg trigger 0 reset 0 words 56: 2=0000 3=0011 10=0003 11=0001 16=0000 17=00FF 264=0000 265=0000 266=0000 267=0000 268=0000 269=0000 270=0000 271=0000 280=0000 281=0000 282=0000 283=0000 284=0000 285=0000 286=0000 287=0000 288=0400 289=0400 290=0400 291=0400 292=0400 293=0400 294=0400 295=0400 296=0000 297=0000 298=0000 299=0000 300=0000 301=0000 302=0000 303=0000 304=0400 305=0400 306=0400 307=0400 308=0400 309=0400 310=0400 311=0400 312=0000 313=0000 314=0000 315=0000 316=0000 317=0000 318=0000 319=0000 320=0000 321=0000
+setCCCurrentRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 34: 10=0003 11=0001 264=0000 265=0000 266=0000 267=0000 268=0000 269=0000 270=0000 271=0000 280=0000 281=0000 282=0000 283=0000 284=0000 285=0000 286=0000 287=0000 288=0400 289=0400 290=0400 291=0400 292=0400 293=0400 294=0400 295=0400 296=0000 297=0000 298=0000 299=0000 300=0000 301=0000 302=0000 303=0000
+setCurrentHoldTuner({0}, {-8000[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 264=F000 265=0000
+setCurrentHoldTuner({0}, {7998.046875[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 264=0FFF 265=0000
+setCurrentHoldTuner({0}, {0[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 264=0000 265=0000
+setCurrentHoldTuner({0}, {1.953125[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 264=0001 265=0000
+[isolated] setCurrentHoldTuner({0}, {8018.578125[1]A}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 2: 264=0FFF 265=0000
+setCurrentHoldTuner({7}, {-8000[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 270=0000 271=F000
+setCurrentHoldTuner({7}, {7998.046875[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 270=0000 271=0FFF
+setCurrentHoldTuner({7}, {0[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 270=0000 271=0000
+setCurrentHoldTuner({7}, {1.953125[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 270=0000 271=0001
+[isolated] setCurrentHoldTuner({7}, {8018.578125[1]A}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 2: 270=0000 271=0FFF
+setCurrentHoldTuner({0,1,2,3,4,5,6,7}, {-8000[1]A,-8000[1]A,-8000[1]A,-8000[1]A,-8000[1]A,-8000[1]A,-8000[1]A,-8000[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 264=F000 265=F000 266=F000 267=F000 268=F000 269=F000 270=F000 271=F000
+setCurrentHoldTuner({0,1,2,3,4,5,6,7}, {7998.046875[1]A,7998.046875[1]A,7998.046875[1]A,7998.046875[1]A,7998.046875[1]A,7998.046875[1]A,7998.046875[1]A,7998.046875[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 264=0FFF 265=0FFF 266=0FFF 267=0FFF 268=0FFF 269=0FFF 270=0FFF 271=0FFF
+setCurrentHoldTuner({0,1,2,3,4,5,6,7}, {0[1]A,0[1]A,0[1]A,0[1]A,0[1]A,0[1]A,0[1]A,0[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 264=0000 265=0000 266=0000 267=0000 268=0000 269=0000 270=0000 271=0000
+setCurrentHoldTuner({0,1,2,3,4,5,6,7}, {1.953125[1]A,1.953125[1]A,1.953125[1]A,1.953125[1]A,1.953125[1]A,1.953125[1]A,1.953125[1]A,1.953125[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 264=0001 265=0001 266=0001 267=0001 268=0001 269=0001 270=0001 271=0001
+[isolated] setCurrentHoldTuner({0,1,2,3,4,5,6,7}, {8018.578125[1]A,8018.578125[1]A,8018.578125[1]A,8018.578125[1]A,8018.578125[1]A,8018.578125[1]A,8018.578125[1]A,8018.578125[1]A}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 8: 264=0FFF 265=0FFF 266=0FFF 267=0FFF 268=0FFF 269=0FFF 270=0FFF 271=0FFF
+setCurrentHoldTuner({3,4}, {-8000[1]A,-8000[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 266=0001 267=F000 268=F000 269=0001
+setCurrentHoldTuner({3,4}, {7998.046875[1]A,7998.046875[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 266=0001 267=0FFF 268=0FFF 269=0001
+setCurrentHoldTuner({3,4}, {0[1]A,0[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 266=0001 267=0000 268=0000 269=0001
+setCurrentHoldTuner({3,4}, {1.953125[1]A,1.953125[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 266=0001 267=0001 268=0001 269=0001
+[isolated] setCurrentHoldTuner({3,4}, {8018.578125[1]A,8018.578125[1]A}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 4: 266=0001 267=0FFF 268=0FFF 269=0001
+[isolated] setCurrentHoldTuner({8}, {-8000[1]A}, true) -> 0x00040003
+[isolated] setCurrentHoldTuner({8}, {7998.046875[1]A}, true) -> 0x00040003
+[isolated] setCurrentHoldTuner({8}, {0[1]A}, true) -> 0x00040003
+[isolated] setCurrentHoldTuner({8}, {1.953125[1]A}, true) -> 0x00040003
+[isolated] setCurrentHoldTuner({8}, {8018.578125[1]A}, true) -> 0x00040003
+setCurrentHalf({0}, {-8000[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=F000 273=0000
+setCurrentHalf({0}, {7998.046875[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=0FFF 273=0000
+setCurrentHalf({0}, {0[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=0000 273=0000
+setCurrentHalf({0}, {1.953125[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=0001 273=0000
+[isolated] setCurrentHalf({0}, {8018.578125[1]A}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 2: 272=0FFF 273=0000
+setCurrentHalf({7}, {-8000[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 278=0000 279=F000
+setCurrentHalf({7}, {7998.046875[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 278=0000 279=0FFF
+setCurrentHalf({7}, {0[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 278=0000 279=0000
+setCurrentHalf({7}, {1.953125[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 278=0000 279=0001
+[isolated] setCurrentHalf({7}, {8018.578125[1]A}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 2: 278=0000 279=0FFF
+setCurrentHalf({0,1,2,3,4,5,6,7}, {-8000[1]A,-8000[1]A,-8000[1]A,-8000[1]A,-8000[1]A,-8000[1]A,-8000[1]A,-8000[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 272=F000 273=F000 274=F000 275=F000 276=F000 277=F000 278=F000 279=F000
+setCurrentHalf({0,1,2,3,4,5,6,7}, {7998.046875[1]A,7998.046875[1]A,7998.046875[1]A,7998.046875[1]A,7998.046875[1]A,7998.046875[1]A,7998.046875[1]A,7998.046875[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 272=0FFF 273=0FFF 274=0FFF 275=0FFF 276=0FFF 277=0FFF 278=0FFF 279=0FFF
+setCurrentHalf({0,1,2,3,4,5,6,7}, {0[1]A,0[1]A,0[1]A,0[1]A,0[1]A,0[1]A,0[1]A,0[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 272=0000 273=0000 274=0000 275=0000 276=0000 277=0000 278=0000 279=0000
+setCurrentHalf({0,1,2,3,4,5,6,7}, {1.953125[1]A,1.953125[1]A,1.953125[1]A,1.953125[1]A,1.953125[1]A,1.953125[1]A,1.953125[1]A,1.953125[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 272=0001 273=0001 274=0001 275=0001 276=0001 277=0001 278=0001 279=0001
+[isolated] setCurrentHalf({0,1,2,3,4,5,6,7}, {8018.578125[1]A,8018.578125[1]A,8018.578125[1]A,8018.578125[1]A,8018.578125[1]A,8018.578125[1]A,8018.578125[1]A,8018.578125[1]A}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 8: 272=0FFF 273=0FFF 274=0FFF 275=0FFF 276=0FFF 277=0FFF 278=0FFF 279=0FFF
+setCurrentHalf({3,4}, {-8000[1]A,-8000[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 274=0001 275=F000 276=F000 277=0001
+setCurrentHalf({3,4}, {7998.046875[1]A,7998.046875[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 274=0001 275=0FFF 276=0FFF 277=0001
+setCurrentHalf({3,4}, {0[1]A,0[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 274=0001 275=0000 276=0000 277=0001
+setCurrentHalf({3,4}, {1.953125[1]A,1.953125[1]A}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 274=0001 275=0001 276=0001 277=0001
+[isolated] setCurrentHalf({3,4}, {8018.578125[1]A,8018.578125[1]A}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 4: 274=0001 275=0FFF 276=0FFF 277=0001
+[isolated] setCurrentHalf({8}, {-8000[1]A}, true) -> 0x00040003
+[isolated] setCurrentHalf({8}, {7998.046875[1]A}, true) -> 0x00040003
+[isolated] setCurrentHalf({8}, {0[1]A}, true) -> 0x00040003
+[isolated] setCurrentHalf({8}, {1.953125[1]A}, true) -> 0x00040003
+[isolated] setCurrentHalf({8}, {8018.578125[1]A}, true) -> 0x00040003

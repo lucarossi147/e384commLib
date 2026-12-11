@@ -1,0 +1,361 @@
+enableCompensation({0}, 0, true) -> 0x00050000
+enableCompensation({0}, 0, false) -> 0x00050000
+enableCompensation({7}, 0, true) -> 0x00050000
+enableCompensation({7}, 0, false) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 0, true) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 0, false) -> 0x00050000
+enableCompensation({3,4}, 0, true) -> 0x00050000
+enableCompensation({3,4}, 0, false) -> 0x00050000
+[isolated] enableCompensation({8}, 0, true) -> 0x00050000
+[isolated] enableCompensation({8}, 0, false) -> 0x00050000
+[isolated] setCompOptions(all, 0, 0) -> 0x00050000
+enableCompensation({0}, 1, true) -> 0x00050000
+enableCompensation({0}, 1, false) -> 0x00050000
+enableCompensation({7}, 1, true) -> 0x00050000
+enableCompensation({7}, 1, false) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 1, true) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 1, false) -> 0x00050000
+enableCompensation({3,4}, 1, true) -> 0x00050000
+enableCompensation({3,4}, 1, false) -> 0x00050000
+[isolated] enableCompensation({8}, 1, true) -> 0x00050000
+[isolated] enableCompensation({8}, 1, false) -> 0x00050000
+[isolated] setCompOptions(all, 1, 0) -> 0x00050000
+enableCompensation({0}, 2, true) -> 0x00050000
+enableCompensation({0}, 2, false) -> 0x00050000
+enableCompensation({7}, 2, true) -> 0x00050000
+enableCompensation({7}, 2, false) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 2, true) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 2, false) -> 0x00050000
+enableCompensation({3,4}, 2, true) -> 0x00050000
+enableCompensation({3,4}, 2, false) -> 0x00050000
+[isolated] enableCompensation({8}, 2, true) -> 0x00050000
+[isolated] enableCompensation({8}, 2, false) -> 0x00050000
+[isolated] setCompOptions(all, 2, 0) -> 0x00050000
+enableCompensation({0}, 3, true) -> 0x00050000
+enableCompensation({0}, 3, false) -> 0x00050000
+enableCompensation({7}, 3, true) -> 0x00050000
+enableCompensation({7}, 3, false) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 3, true) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 3, false) -> 0x00050000
+enableCompensation({3,4}, 3, true) -> 0x00050000
+enableCompensation({3,4}, 3, false) -> 0x00050000
+[isolated] enableCompensation({8}, 3, true) -> 0x00050000
+[isolated] enableCompensation({8}, 3, false) -> 0x00050000
+[isolated] setCompOptions(all, 3, 0) -> 0x00050000
+enableCompensation({0}, 4, true) -> 0x00050000
+enableCompensation({0}, 4, false) -> 0x00050000
+enableCompensation({7}, 4, true) -> 0x00050000
+enableCompensation({7}, 4, false) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 4, true) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 4, false) -> 0x00050000
+enableCompensation({3,4}, 4, true) -> 0x00050000
+enableCompensation({3,4}, 4, false) -> 0x00050000
+[isolated] enableCompensation({8}, 4, true) -> 0x00050000
+[isolated] enableCompensation({8}, 4, false) -> 0x00050000
+[isolated] setCompOptions(all, 4, 0) -> 0x00050000
+enableCompensation({0}, 5, true) -> 0x00050000
+enableCompensation({0}, 5, false) -> 0x00050000
+enableCompensation({7}, 5, true) -> 0x00050000
+enableCompensation({7}, 5, false) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 5, true) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 5, false) -> 0x00050000
+enableCompensation({3,4}, 5, true) -> 0x00050000
+enableCompensation({3,4}, 5, false) -> 0x00050000
+[isolated] enableCompensation({8}, 5, true) -> 0x00050000
+[isolated] enableCompensation({8}, 5, false) -> 0x00050000
+[isolated] setCompOptions(all, 5, 0) -> 0x00050000
+enableCompensation({0}, 6, true) -> 0x00050000
+enableCompensation({0}, 6, false) -> 0x00050000
+enableCompensation({7}, 6, true) -> 0x00050000
+enableCompensation({7}, 6, false) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 6, true) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 6, false) -> 0x00050000
+enableCompensation({3,4}, 6, true) -> 0x00050000
+enableCompensation({3,4}, 6, false) -> 0x00050000
+[isolated] enableCompensation({8}, 6, true) -> 0x00050000
+[isolated] enableCompensation({8}, 6, false) -> 0x00050000
+[isolated] setCompOptions(all, 6, 0) -> 0x00050000
+enableCompensation({0}, 7, true) -> 0x00050000
+enableCompensation({0}, 7, false) -> 0x00050000
+enableCompensation({7}, 7, true) -> 0x00050000
+enableCompensation({7}, 7, false) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 7, true) -> 0x00050000
+enableCompensation({0,1,2,3,4,5,6,7}, 7, false) -> 0x00050000
+enableCompensation({3,4}, 7, true) -> 0x00050000
+enableCompensation({3,4}, 7, false) -> 0x00050000
+[isolated] enableCompensation({8}, 7, true) -> 0x00050000
+[isolated] enableCompensation({8}, 7, false) -> 0x00050000
+[isolated] setCompOptions(all, 7, 0) -> 0x00050000
+# compensation parameter 0 not implemented
+[isolated] setCompRanges(all, 0, 0) -> 0x00050000
+[isolated] setCompRanges(all, 0, 1) -> 0x00050000
+[isolated] setCompRanges(all, 0, 2) -> 0x00050000
+setCompValues({0}, 0, 0) -> 0x00050000
+setCompValues({0}, 0, 0) -> 0x00050000
+setCompValues({0}, 0, 0) -> 0x00050000
+[isolated] setCompValues({0}, 0, 1) -> 0x00050000
+setCompValues({7}, 0, 0) -> 0x00050000
+setCompValues({7}, 0, 0) -> 0x00050000
+setCompValues({7}, 0, 0) -> 0x00050000
+[isolated] setCompValues({7}, 0, 1) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 0, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 0, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 0, 0) -> 0x00050000
+[isolated] setCompValues({0,1,2,3,4,5,6,7}, 0, 1) -> 0x00050000
+setCompValues({3,4}, 0, 0) -> 0x00050000
+setCompValues({3,4}, 0, 0) -> 0x00050000
+setCompValues({3,4}, 0, 0) -> 0x00050000
+[isolated] setCompValues({3,4}, 0, 1) -> 0x00050000
+[isolated] setCompValues({8}, 0, 0) -> 0x00050000
+[isolated] setCompValues({8}, 0, 0) -> 0x00050000
+[isolated] setCompValues({8}, 0, 0) -> 0x00050000
+[isolated] setCompValues({8}, 0, 1) -> 0x00050000
+# compensation parameter 1 not implemented
+[isolated] setCompRanges(all, 1, 0) -> 0x00050000
+[isolated] setCompRanges(all, 1, 1) -> 0x00050000
+[isolated] setCompRanges(all, 1, 2) -> 0x00050000
+setCompValues({0}, 1, 0) -> 0x00050000
+setCompValues({0}, 1, 0) -> 0x00050000
+setCompValues({0}, 1, 0) -> 0x00050000
+[isolated] setCompValues({0}, 1, 1) -> 0x00050000
+setCompValues({7}, 1, 0) -> 0x00050000
+setCompValues({7}, 1, 0) -> 0x00050000
+setCompValues({7}, 1, 0) -> 0x00050000
+[isolated] setCompValues({7}, 1, 1) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 1, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 1, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 1, 0) -> 0x00050000
+[isolated] setCompValues({0,1,2,3,4,5,6,7}, 1, 1) -> 0x00050000
+setCompValues({3,4}, 1, 0) -> 0x00050000
+setCompValues({3,4}, 1, 0) -> 0x00050000
+setCompValues({3,4}, 1, 0) -> 0x00050000
+[isolated] setCompValues({3,4}, 1, 1) -> 0x00050000
+[isolated] setCompValues({8}, 1, 0) -> 0x00050000
+[isolated] setCompValues({8}, 1, 0) -> 0x00050000
+[isolated] setCompValues({8}, 1, 0) -> 0x00050000
+[isolated] setCompValues({8}, 1, 1) -> 0x00050000
+# compensation parameter 2 not implemented
+[isolated] setCompRanges(all, 2, 0) -> 0x00050000
+[isolated] setCompRanges(all, 2, 1) -> 0x00050000
+[isolated] setCompRanges(all, 2, 2) -> 0x00050000
+setCompValues({0}, 2, 0) -> 0x00050000
+setCompValues({0}, 2, 0) -> 0x00050000
+setCompValues({0}, 2, 0) -> 0x00050000
+[isolated] setCompValues({0}, 2, 1) -> 0x00050000
+setCompValues({7}, 2, 0) -> 0x00050000
+setCompValues({7}, 2, 0) -> 0x00050000
+setCompValues({7}, 2, 0) -> 0x00050000
+[isolated] setCompValues({7}, 2, 1) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 2, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 2, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 2, 0) -> 0x00050000
+[isolated] setCompValues({0,1,2,3,4,5,6,7}, 2, 1) -> 0x00050000
+setCompValues({3,4}, 2, 0) -> 0x00050000
+setCompValues({3,4}, 2, 0) -> 0x00050000
+setCompValues({3,4}, 2, 0) -> 0x00050000
+[isolated] setCompValues({3,4}, 2, 1) -> 0x00050000
+[isolated] setCompValues({8}, 2, 0) -> 0x00050000
+[isolated] setCompValues({8}, 2, 0) -> 0x00050000
+[isolated] setCompValues({8}, 2, 0) -> 0x00050000
+[isolated] setCompValues({8}, 2, 1) -> 0x00050000
+# compensation parameter 3 not implemented
+[isolated] setCompRanges(all, 3, 0) -> 0x00050000
+[isolated] setCompRanges(all, 3, 1) -> 0x00050000
+[isolated] setCompRanges(all, 3, 2) -> 0x00050000
+setCompValues({0}, 3, 0) -> 0x00050000
+setCompValues({0}, 3, 0) -> 0x00050000
+setCompValues({0}, 3, 0) -> 0x00050000
+[isolated] setCompValues({0}, 3, 1) -> 0x00050000
+setCompValues({7}, 3, 0) -> 0x00050000
+setCompValues({7}, 3, 0) -> 0x00050000
+setCompValues({7}, 3, 0) -> 0x00050000
+[isolated] setCompValues({7}, 3, 1) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 3, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 3, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 3, 0) -> 0x00050000
+[isolated] setCompValues({0,1,2,3,4,5,6,7}, 3, 1) -> 0x00050000
+setCompValues({3,4}, 3, 0) -> 0x00050000
+setCompValues({3,4}, 3, 0) -> 0x00050000
+setCompValues({3,4}, 3, 0) -> 0x00050000
+[isolated] setCompValues({3,4}, 3, 1) -> 0x00050000
+[isolated] setCompValues({8}, 3, 0) -> 0x00050000
+[isolated] setCompValues({8}, 3, 0) -> 0x00050000
+[isolated] setCompValues({8}, 3, 0) -> 0x00050000
+[isolated] setCompValues({8}, 3, 1) -> 0x00050000
+# compensation parameter 4 not implemented
+[isolated] setCompRanges(all, 4, 0) -> 0x00050000
+[isolated] setCompRanges(all, 4, 1) -> 0x00050000
+[isolated] setCompRanges(all, 4, 2) -> 0x00050000
+setCompValues({0}, 4, 0) -> 0x00050000
+setCompValues({0}, 4, 0) -> 0x00050000
+setCompValues({0}, 4, 0) -> 0x00050000
+[isolated] setCompValues({0}, 4, 1) -> 0x00050000
+setCompValues({7}, 4, 0) -> 0x00050000
+setCompValues({7}, 4, 0) -> 0x00050000
+setCompValues({7}, 4, 0) -> 0x00050000
+[isolated] setCompValues({7}, 4, 1) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 4, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 4, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 4, 0) -> 0x00050000
+[isolated] setCompValues({0,1,2,3,4,5,6,7}, 4, 1) -> 0x00050000
+setCompValues({3,4}, 4, 0) -> 0x00050000
+setCompValues({3,4}, 4, 0) -> 0x00050000
+setCompValues({3,4}, 4, 0) -> 0x00050000
+[isolated] setCompValues({3,4}, 4, 1) -> 0x00050000
+[isolated] setCompValues({8}, 4, 0) -> 0x00050000
+[isolated] setCompValues({8}, 4, 0) -> 0x00050000
+[isolated] setCompValues({8}, 4, 0) -> 0x00050000
+[isolated] setCompValues({8}, 4, 1) -> 0x00050000
+# compensation parameter 5 not implemented
+[isolated] setCompRanges(all, 5, 0) -> 0x00050000
+[isolated] setCompRanges(all, 5, 1) -> 0x00050000
+[isolated] setCompRanges(all, 5, 2) -> 0x00050000
+setCompValues({0}, 5, 0) -> 0x00050000
+setCompValues({0}, 5, 0) -> 0x00050000
+setCompValues({0}, 5, 0) -> 0x00050000
+[isolated] setCompValues({0}, 5, 1) -> 0x00050000
+setCompValues({7}, 5, 0) -> 0x00050000
+setCompValues({7}, 5, 0) -> 0x00050000
+setCompValues({7}, 5, 0) -> 0x00050000
+[isolated] setCompValues({7}, 5, 1) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 5, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 5, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 5, 0) -> 0x00050000
+[isolated] setCompValues({0,1,2,3,4,5,6,7}, 5, 1) -> 0x00050000
+setCompValues({3,4}, 5, 0) -> 0x00050000
+setCompValues({3,4}, 5, 0) -> 0x00050000
+setCompValues({3,4}, 5, 0) -> 0x00050000
+[isolated] setCompValues({3,4}, 5, 1) -> 0x00050000
+[isolated] setCompValues({8}, 5, 0) -> 0x00050000
+[isolated] setCompValues({8}, 5, 0) -> 0x00050000
+[isolated] setCompValues({8}, 5, 0) -> 0x00050000
+[isolated] setCompValues({8}, 5, 1) -> 0x00050000
+# compensation parameter 6 not implemented
+[isolated] setCompRanges(all, 6, 0) -> 0x00050000
+[isolated] setCompRanges(all, 6, 1) -> 0x00050000
+[isolated] setCompRanges(all, 6, 2) -> 0x00050000
+setCompValues({0}, 6, 0) -> 0x00050000
+setCompValues({0}, 6, 0) -> 0x00050000
+setCompValues({0}, 6, 0) -> 0x00050000
+[isolated] setCompValues({0}, 6, 1) -> 0x00050000
+setCompValues({7}, 6, 0) -> 0x00050000
+setCompValues({7}, 6, 0) -> 0x00050000
+setCompValues({7}, 6, 0) -> 0x00050000
+[isolated] setCompValues({7}, 6, 1) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 6, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 6, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 6, 0) -> 0x00050000
+[isolated] setCompValues({0,1,2,3,4,5,6,7}, 6, 1) -> 0x00050000
+setCompValues({3,4}, 6, 0) -> 0x00050000
+setCompValues({3,4}, 6, 0) -> 0x00050000
+setCompValues({3,4}, 6, 0) -> 0x00050000
+[isolated] setCompValues({3,4}, 6, 1) -> 0x00050000
+[isolated] setCompValues({8}, 6, 0) -> 0x00050000
+[isolated] setCompValues({8}, 6, 0) -> 0x00050000
+[isolated] setCompValues({8}, 6, 0) -> 0x00050000
+[isolated] setCompValues({8}, 6, 1) -> 0x00050000
+# compensation parameter 7 not implemented
+[isolated] setCompRanges(all, 7, 0) -> 0x00050000
+[isolated] setCompRanges(all, 7, 1) -> 0x00050000
+[isolated] setCompRanges(all, 7, 2) -> 0x00050000
+setCompValues({0}, 7, 0) -> 0x00050000
+setCompValues({0}, 7, 0) -> 0x00050000
+setCompValues({0}, 7, 0) -> 0x00050000
+[isolated] setCompValues({0}, 7, 1) -> 0x00050000
+setCompValues({7}, 7, 0) -> 0x00050000
+setCompValues({7}, 7, 0) -> 0x00050000
+setCompValues({7}, 7, 0) -> 0x00050000
+[isolated] setCompValues({7}, 7, 1) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 7, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 7, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 7, 0) -> 0x00050000
+[isolated] setCompValues({0,1,2,3,4,5,6,7}, 7, 1) -> 0x00050000
+setCompValues({3,4}, 7, 0) -> 0x00050000
+setCompValues({3,4}, 7, 0) -> 0x00050000
+setCompValues({3,4}, 7, 0) -> 0x00050000
+[isolated] setCompValues({3,4}, 7, 1) -> 0x00050000
+[isolated] setCompValues({8}, 7, 0) -> 0x00050000
+[isolated] setCompValues({8}, 7, 0) -> 0x00050000
+[isolated] setCompValues({8}, 7, 0) -> 0x00050000
+[isolated] setCompValues({8}, 7, 1) -> 0x00050000
+# compensation parameter 8 not implemented
+[isolated] setCompRanges(all, 8, 0) -> 0x00050000
+[isolated] setCompRanges(all, 8, 1) -> 0x00050000
+[isolated] setCompRanges(all, 8, 2) -> 0x00050000
+setCompValues({0}, 8, 0) -> 0x00050000
+setCompValues({0}, 8, 0) -> 0x00050000
+setCompValues({0}, 8, 0) -> 0x00050000
+[isolated] setCompValues({0}, 8, 1) -> 0x00050000
+setCompValues({7}, 8, 0) -> 0x00050000
+setCompValues({7}, 8, 0) -> 0x00050000
+setCompValues({7}, 8, 0) -> 0x00050000
+[isolated] setCompValues({7}, 8, 1) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 8, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 8, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 8, 0) -> 0x00050000
+[isolated] setCompValues({0,1,2,3,4,5,6,7}, 8, 1) -> 0x00050000
+setCompValues({3,4}, 8, 0) -> 0x00050000
+setCompValues({3,4}, 8, 0) -> 0x00050000
+setCompValues({3,4}, 8, 0) -> 0x00050000
+[isolated] setCompValues({3,4}, 8, 1) -> 0x00050000
+[isolated] setCompValues({8}, 8, 0) -> 0x00050000
+[isolated] setCompValues({8}, 8, 0) -> 0x00050000
+[isolated] setCompValues({8}, 8, 0) -> 0x00050000
+[isolated] setCompValues({8}, 8, 1) -> 0x00050000
+# compensation parameter 9 not implemented
+[isolated] setCompRanges(all, 9, 0) -> 0x00050000
+[isolated] setCompRanges(all, 9, 1) -> 0x00050000
+[isolated] setCompRanges(all, 9, 2) -> 0x00050000
+setCompValues({0}, 9, 0) -> 0x00050000
+setCompValues({0}, 9, 0) -> 0x00050000
+setCompValues({0}, 9, 0) -> 0x00050000
+[isolated] setCompValues({0}, 9, 1) -> 0x00050000
+setCompValues({7}, 9, 0) -> 0x00050000
+setCompValues({7}, 9, 0) -> 0x00050000
+setCompValues({7}, 9, 0) -> 0x00050000
+[isolated] setCompValues({7}, 9, 1) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 9, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 9, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 9, 0) -> 0x00050000
+[isolated] setCompValues({0,1,2,3,4,5,6,7}, 9, 1) -> 0x00050000
+setCompValues({3,4}, 9, 0) -> 0x00050000
+setCompValues({3,4}, 9, 0) -> 0x00050000
+setCompValues({3,4}, 9, 0) -> 0x00050000
+[isolated] setCompValues({3,4}, 9, 1) -> 0x00050000
+[isolated] setCompValues({8}, 9, 0) -> 0x00050000
+[isolated] setCompValues({8}, 9, 0) -> 0x00050000
+[isolated] setCompValues({8}, 9, 0) -> 0x00050000
+[isolated] setCompValues({8}, 9, 1) -> 0x00050000
+# compensation parameter 10 not implemented
+[isolated] setCompRanges(all, 10, 0) -> 0x00050000
+[isolated] setCompRanges(all, 10, 1) -> 0x00050000
+[isolated] setCompRanges(all, 10, 2) -> 0x00050000
+setCompValues({0}, 10, 0) -> 0x00050000
+setCompValues({0}, 10, 0) -> 0x00050000
+setCompValues({0}, 10, 0) -> 0x00050000
+[isolated] setCompValues({0}, 10, 1) -> 0x00050000
+setCompValues({7}, 10, 0) -> 0x00050000
+setCompValues({7}, 10, 0) -> 0x00050000
+setCompValues({7}, 10, 0) -> 0x00050000
+[isolated] setCompValues({7}, 10, 1) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 10, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 10, 0) -> 0x00050000
+setCompValues({0,1,2,3,4,5,6,7}, 10, 0) -> 0x00050000
+[isolated] setCompValues({0,1,2,3,4,5,6,7}, 10, 1) -> 0x00050000
+setCompValues({3,4}, 10, 0) -> 0x00050000
+setCompValues({3,4}, 10, 0) -> 0x00050000
+setCompValues({3,4}, 10, 0) -> 0x00050000
+[isolated] setCompValues({3,4}, 10, 1) -> 0x00050000
+[isolated] setCompValues({8}, 10, 0) -> 0x00050000
+[isolated] setCompValues({8}, 10, 0) -> 0x00050000
+[isolated] setCompValues({8}, 10, 0) -> 0x00050000
+[isolated] setCompValues({8}, 10, 1) -> 0x00050000
+digitalOffsetCompensation({0}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=00FE 273=0000
+digitalOffsetCompensation({7}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=007E 273=0000
+digitalOffsetCompensation({0,1,2,3,4,5,6,7}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=0000 273=0000
+digitalOffsetCompensation({3,4}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=0000 273=0000
+[isolated] digitalOffsetCompensation({8}, true) -> 0x00040003

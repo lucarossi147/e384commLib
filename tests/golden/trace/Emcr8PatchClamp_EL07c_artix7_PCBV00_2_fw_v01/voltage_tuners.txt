@@ -1,0 +1,139 @@
+setClampingModality(VOLTAGE_CLAMP) -> 0x00000000
+setVCVoltageRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 10: 10=0000 11=0000 268=0000 269=0000 270=0000 271=0000 272=0000 273=0000 274=0000 275=0000
+  msg trigger 0 reset 0 words 8: 284=0000 285=0000 286=0000 287=0000 288=0000 289=0000 290=0000 291=0000
+setVoltageHoldTuner({0}, {-512[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 268=F000 269=0000
+setVoltageHoldTuner({0}, {511.875[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 268=0FFF 269=0000
+setVoltageHoldTuner({0}, {0[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 268=0000 269=0000
+setVoltageHoldTuner({0}, {0.125[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 268=0001 269=0000
+[isolated] setVoltageHoldTuner({0}, {522.875[4]V}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 2: 268=0FFF 269=0000
+setVoltageHoldTuner({7}, {-512[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 274=0000 275=F000
+setVoltageHoldTuner({7}, {511.875[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 274=0000 275=0FFF
+setVoltageHoldTuner({7}, {0[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 274=0000 275=0000
+setVoltageHoldTuner({7}, {0.125[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 274=0000 275=0001
+[isolated] setVoltageHoldTuner({7}, {522.875[4]V}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 2: 274=0000 275=0FFF
+setVoltageHoldTuner({0,1,2,3,4,5,6,7}, {-512[4]V,-512[4]V,-512[4]V,-512[4]V,-512[4]V,-512[4]V,-512[4]V,-512[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 268=F000 269=F000 270=F000 271=F000 272=F000 273=F000 274=F000 275=F000
+setVoltageHoldTuner({0,1,2,3,4,5,6,7}, {511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 268=0FFF 269=0FFF 270=0FFF 271=0FFF 272=0FFF 273=0FFF 274=0FFF 275=0FFF
+setVoltageHoldTuner({0,1,2,3,4,5,6,7}, {0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 268=0000 269=0000 270=0000 271=0000 272=0000 273=0000 274=0000 275=0000
+setVoltageHoldTuner({0,1,2,3,4,5,6,7}, {0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 268=0001 269=0001 270=0001 271=0001 272=0001 273=0001 274=0001 275=0001
+[isolated] setVoltageHoldTuner({0,1,2,3,4,5,6,7}, {522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 8: 268=0FFF 269=0FFF 270=0FFF 271=0FFF 272=0FFF 273=0FFF 274=0FFF 275=0FFF
+setVoltageHoldTuner({3,4}, {-512[4]V,-512[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 270=0001 271=F000 272=F000 273=0001
+setVoltageHoldTuner({3,4}, {511.875[4]V,511.875[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 270=0001 271=0FFF 272=0FFF 273=0001
+setVoltageHoldTuner({3,4}, {0[4]V,0[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 270=0001 271=0000 272=0000 273=0001
+setVoltageHoldTuner({3,4}, {0.125[4]V,0.125[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 270=0001 271=0001 272=0001 273=0001
+[isolated] setVoltageHoldTuner({3,4}, {522.875[4]V,522.875[4]V}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 4: 270=0001 271=0FFF 272=0FFF 273=0001
+[isolated] setVoltageHoldTuner({8}, {-512[4]V}, true) -> 0x00040003
+[isolated] setVoltageHoldTuner({8}, {511.875[4]V}, true) -> 0x00040003
+[isolated] setVoltageHoldTuner({8}, {0[4]V}, true) -> 0x00040003
+[isolated] setVoltageHoldTuner({8}, {0.125[4]V}, true) -> 0x00040003
+[isolated] setVoltageHoldTuner({8}, {522.875[4]V}, true) -> 0x00040003
+setVoltageHalf({0}, {-512[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 276=F000 277=0000
+setVoltageHalf({0}, {511.875[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 276=0FFF 277=0000
+setVoltageHalf({0}, {0[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 276=0000 277=0000
+setVoltageHalf({0}, {0.125[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 276=0001 277=0000
+[isolated] setVoltageHalf({0}, {522.875[4]V}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 2: 276=0FFF 277=0000
+setVoltageHalf({7}, {-512[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 282=0000 283=F000
+setVoltageHalf({7}, {511.875[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 282=0000 283=0FFF
+setVoltageHalf({7}, {0[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 282=0000 283=0000
+setVoltageHalf({7}, {0.125[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 282=0000 283=0001
+[isolated] setVoltageHalf({7}, {522.875[4]V}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 2: 282=0000 283=0FFF
+setVoltageHalf({0,1,2,3,4,5,6,7}, {-512[4]V,-512[4]V,-512[4]V,-512[4]V,-512[4]V,-512[4]V,-512[4]V,-512[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 276=F000 277=F000 278=F000 279=F000 280=F000 281=F000 282=F000 283=F000
+setVoltageHalf({0,1,2,3,4,5,6,7}, {511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 276=0FFF 277=0FFF 278=0FFF 279=0FFF 280=0FFF 281=0FFF 282=0FFF 283=0FFF
+setVoltageHalf({0,1,2,3,4,5,6,7}, {0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 276=0000 277=0000 278=0000 279=0000 280=0000 281=0000 282=0000 283=0000
+setVoltageHalf({0,1,2,3,4,5,6,7}, {0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 276=0001 277=0001 278=0001 279=0001 280=0001 281=0001 282=0001 283=0001
+[isolated] setVoltageHalf({0,1,2,3,4,5,6,7}, {522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 8: 276=0FFF 277=0FFF 278=0FFF 279=0FFF 280=0FFF 281=0FFF 282=0FFF 283=0FFF
+setVoltageHalf({3,4}, {-512[4]V,-512[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 278=0001 279=F000 280=F000 281=0001
+setVoltageHalf({3,4}, {511.875[4]V,511.875[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 278=0001 279=0FFF 280=0FFF 281=0001
+setVoltageHalf({3,4}, {0[4]V,0[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 278=0001 279=0000 280=0000 281=0001
+setVoltageHalf({3,4}, {0.125[4]V,0.125[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 278=0001 279=0001 280=0001 281=0001
+[isolated] setVoltageHalf({3,4}, {522.875[4]V,522.875[4]V}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 4: 278=0001 279=0FFF 280=0FFF 281=0001
+[isolated] setVoltageHalf({8}, {-512[4]V}, true) -> 0x00040003
+[isolated] setVoltageHalf({8}, {511.875[4]V}, true) -> 0x00040003
+[isolated] setVoltageHalf({8}, {0[4]V}, true) -> 0x00040003
+[isolated] setVoltageHalf({8}, {0.125[4]V}, true) -> 0x00040003
+[isolated] setVoltageHalf({8}, {522.875[4]V}, true) -> 0x00040003
+setLiquidJunctionVoltage({0}, {-512[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 284=F000 285=0000
+setLiquidJunctionVoltage({0}, {511.875[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 284=0FFF 285=0000
+setLiquidJunctionVoltage({0}, {0[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 284=0000 285=0000
+setLiquidJunctionVoltage({0}, {0.125[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 284=0001 285=0000
+[isolated] setLiquidJunctionVoltage({0}, {522.875[4]V}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 2: 284=0FFF 285=0000
+setLiquidJunctionVoltage({7}, {-512[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 290=0000 291=F000
+setLiquidJunctionVoltage({7}, {511.875[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 290=0000 291=0FFF
+setLiquidJunctionVoltage({7}, {0[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 290=0000 291=0000
+setLiquidJunctionVoltage({7}, {0.125[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 290=0000 291=0001
+[isolated] setLiquidJunctionVoltage({7}, {522.875[4]V}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 2: 290=0000 291=0FFF
+setLiquidJunctionVoltage({0,1,2,3,4,5,6,7}, {-512[4]V,-512[4]V,-512[4]V,-512[4]V,-512[4]V,-512[4]V,-512[4]V,-512[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 284=F000 285=F000 286=F000 287=F000 288=F000 289=F000 290=F000 291=F000
+setLiquidJunctionVoltage({0,1,2,3,4,5,6,7}, {511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V,511.875[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 284=0FFF 285=0FFF 286=0FFF 287=0FFF 288=0FFF 289=0FFF 290=0FFF 291=0FFF
+setLiquidJunctionVoltage({0,1,2,3,4,5,6,7}, {0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 284=0000 285=0000 286=0000 287=0000 288=0000 289=0000 290=0000 291=0000
+setLiquidJunctionVoltage({0,1,2,3,4,5,6,7}, {0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V,0.125[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 284=0001 285=0001 286=0001 287=0001 288=0001 289=0001 290=0001 291=0001
+[isolated] setLiquidJunctionVoltage({0,1,2,3,4,5,6,7}, {522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V,522.875[4]V}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 8: 284=0FFF 285=0FFF 286=0FFF 287=0FFF 288=0FFF 289=0FFF 290=0FFF 291=0FFF
+setLiquidJunctionVoltage({3,4}, {-512[4]V,-512[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 286=0001 287=F000 288=F000 289=0001
+setLiquidJunctionVoltage({3,4}, {511.875[4]V,511.875[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 286=0001 287=0FFF 288=0FFF 289=0001
+setLiquidJunctionVoltage({3,4}, {0[4]V,0[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 286=0001 287=0000 288=0000 289=0001
+setLiquidJunctionVoltage({3,4}, {0.125[4]V,0.125[4]V}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 286=0001 287=0001 288=0001 289=0001
+[isolated] setLiquidJunctionVoltage({3,4}, {522.875[4]V,522.875[4]V}, true) -> 0x8004000B
+[isolated]   msg trigger 0 reset 0 words 4: 286=0001 287=0FFF 288=0FFF 289=0001
+[isolated] setLiquidJunctionVoltage({8}, {-512[4]V}, true) -> 0x00040003
+[isolated] setLiquidJunctionVoltage({8}, {511.875[4]V}, true) -> 0x00040003
+[isolated] setLiquidJunctionVoltage({8}, {0[4]V}, true) -> 0x00040003
+[isolated] setLiquidJunctionVoltage({8}, {0.125[4]V}, true) -> 0x00040003
+[isolated] setLiquidJunctionVoltage({8}, {522.875[4]V}, true) -> 0x00040003

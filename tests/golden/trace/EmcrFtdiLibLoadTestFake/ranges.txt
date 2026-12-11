@@ -1,0 +1,9 @@
+setVCCurrentRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 0=001C 1=4000
+[isolated] setVCCurrentRange(1, true) -> 0x00040003
+setVCVoltageRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 0=001C 1=4000
+[isolated] setVCVoltageRange(1, true) -> 0x00040003
+[isolated] setCCCurrentRange(0, true) -> 0x00040003
+[isolated] setCCVoltageRange(0, true) -> 0x00040003
+[isolated] setLiquidJunctionRange(0, true) -> 0x00000000

@@ -1,0 +1,31 @@
+setSamplingRate(0, true) -> 0x00000000
+setSamplingRate(1, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 0=0908 1=0000 10=0000 11=0001 296=0000 297=0000 298=0000 299=0000
+setSamplingRate(2, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 0=0910 1=0000 10=0000 11=0003 296=0000 297=0000 298=0000 299=0000
+setSamplingRate(3, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 0=0898 1=0000 10=0000 11=0004 296=0000 297=0000 298=0000 299=0000
+setSamplingRate(4, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 0=08A0 1=0000 10=0000 11=0005 296=0000 297=0000 298=0000 299=0000
+setSamplingRate(5, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 0=0828 1=0000 10=0000 11=0006 296=0000 297=0000 298=0000 299=0000
+[isolated] setSamplingRate(6, true) -> 0x00040003
+[isolated] setClockDiv(0, true) -> 0x00050000
+[isolated] setVoltageStimulusLpf(0, true) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 10=0000 11=0006
+[isolated] setCurrentStimulusLpf(0, true) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 10=0000 11=0006
+[isolated] setVoltageStimulusLpf(1, true) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 10=0000 11=0016
+[isolated] setCurrentStimulusLpf(1, true) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 10=0000 11=0106
+[isolated] setVoltageStimulusLpf(2, true) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 10=0000 11=0026
+[isolated] setCurrentStimulusLpf(2, true) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 10=0000 11=0206
+[isolated] setVoltageStimulusLpf(3, true) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 10=0000 11=0036
+[isolated] setCurrentStimulusLpf(3, true) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 10=0000 11=0306
+setAdcFilter(true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 10=0000 11=0006

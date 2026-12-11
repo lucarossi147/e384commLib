@@ -1,0 +1,230 @@
+setCalibVcCurrentGain({0}, 1[5]) -> 0x00050000
+setCalibVcCurrentGain({0}, 1.25[5]) -> 0x00050000
+setCalibVcCurrentGain({0}, -3[4]V) -> 0x00050000
+setCalibVcCurrentGain({0}, 2[1]A) -> 0x00050000
+setCalibVcCurrentGain({0}, 1[2]S) -> 0x00050000
+setCalibVcCurrentGain({3}, 1[5]) -> 0x00050000
+setCalibVcCurrentGain({3}, 1.25[5]) -> 0x00050000
+setCalibVcCurrentGain({3}, -3[4]V) -> 0x00050000
+setCalibVcCurrentGain({3}, 2[1]A) -> 0x00050000
+setCalibVcCurrentGain({3}, 1[2]S) -> 0x00050000
+setCalibVcCurrentGain({0,1,2,3}, 1[5]) -> 0x00050000
+setCalibVcCurrentGain({0,1,2,3}, 1.25[5]) -> 0x00050000
+setCalibVcCurrentGain({0,1,2,3}, -3[4]V) -> 0x00050000
+setCalibVcCurrentGain({0,1,2,3}, 2[1]A) -> 0x00050000
+setCalibVcCurrentGain({0,1,2,3}, 1[2]S) -> 0x00050000
+[isolated] setCalibVcCurrentGain({4}, 1[5]) -> 0x00050000
+[isolated] setCalibVcCurrentGain({4}, 1.25[5]) -> 0x00050000
+[isolated] setCalibVcCurrentGain({4}, -3[4]V) -> 0x00050000
+[isolated] setCalibVcCurrentGain({4}, 2[1]A) -> 0x00050000
+[isolated] setCalibVcCurrentGain({4}, 1[2]S) -> 0x00050000
+setCalibVcCurrentOffset({0}, 1[5]) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 296=8000 297=0000
+setCalibVcCurrentOffset({0}, 1.25[5]) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 296=8000 297=0000
+setCalibVcCurrentOffset({0}, -3[4]V) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 296=8000 297=0000
+setCalibVcCurrentOffset({0}, 2[1]A) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 296=0007 297=0000
+setCalibVcCurrentOffset({0}, 1[2]S) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 296=0CCD 297=0000
+setCalibVcCurrentOffset({3}, 1[5]) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 298=0000 299=8000
+setCalibVcCurrentOffset({3}, 1.25[5]) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 298=0000 299=8000
+setCalibVcCurrentOffset({3}, -3[4]V) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 298=0000 299=8000
+setCalibVcCurrentOffset({3}, 2[1]A) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 298=0000 299=0007
+setCalibVcCurrentOffset({3}, 1[2]S) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 298=0000 299=0CCD
+setCalibVcCurrentOffset({0,1,2,3}, 1[5]) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 296=8000 297=8000 298=8000 299=8000
+setCalibVcCurrentOffset({0,1,2,3}, 1.25[5]) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 296=8000 297=8000 298=8000 299=8000
+setCalibVcCurrentOffset({0,1,2,3}, -3[4]V) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 296=8000 297=8000 298=8000 299=8000
+setCalibVcCurrentOffset({0,1,2,3}, 2[1]A) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 296=0007 297=0007 298=0007 299=0007
+setCalibVcCurrentOffset({0,1,2,3}, 1[2]S) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 296=0CCD 297=0CCD 298=0CCD 299=0CCD
+[isolated] setCalibVcCurrentOffset({4}, 1[5]) -> 0x00040003
+[isolated] setCalibVcCurrentOffset({4}, 1.25[5]) -> 0x00040003
+[isolated] setCalibVcCurrentOffset({4}, -3[4]V) -> 0x00040003
+[isolated] setCalibVcCurrentOffset({4}, 2[1]A) -> 0x00040003
+[isolated] setCalibVcCurrentOffset({4}, 1[2]S) -> 0x00040003
+setCalibCcVoltageGain({0}, 1[5]) -> 0x00050000
+setCalibCcVoltageGain({0}, 1.25[5]) -> 0x00050000
+setCalibCcVoltageGain({0}, -3[4]V) -> 0x00050000
+setCalibCcVoltageGain({0}, 2[1]A) -> 0x00050000
+setCalibCcVoltageGain({0}, 1[2]S) -> 0x00050000
+setCalibCcVoltageGain({3}, 1[5]) -> 0x00050000
+setCalibCcVoltageGain({3}, 1.25[5]) -> 0x00050000
+setCalibCcVoltageGain({3}, -3[4]V) -> 0x00050000
+setCalibCcVoltageGain({3}, 2[1]A) -> 0x00050000
+setCalibCcVoltageGain({3}, 1[2]S) -> 0x00050000
+setCalibCcVoltageGain({0,1,2,3}, 1[5]) -> 0x00050000
+setCalibCcVoltageGain({0,1,2,3}, 1.25[5]) -> 0x00050000
+setCalibCcVoltageGain({0,1,2,3}, -3[4]V) -> 0x00050000
+setCalibCcVoltageGain({0,1,2,3}, 2[1]A) -> 0x00050000
+setCalibCcVoltageGain({0,1,2,3}, 1[2]S) -> 0x00050000
+[isolated] setCalibCcVoltageGain({4}, 1[5]) -> 0x00050000
+[isolated] setCalibCcVoltageGain({4}, 1.25[5]) -> 0x00050000
+[isolated] setCalibCcVoltageGain({4}, -3[4]V) -> 0x00050000
+[isolated] setCalibCcVoltageGain({4}, 2[1]A) -> 0x00050000
+[isolated] setCalibCcVoltageGain({4}, 1[2]S) -> 0x00050000
+setCalibCcVoltageOffset({0}, 1[5]) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 296=8000 297=0CCD
+setCalibCcVoltageOffset({0}, 1.25[5]) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 296=8000 297=0CCD
+setCalibCcVoltageOffset({0}, -3[4]V) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 296=FE77 297=0CCD
+setCalibCcVoltageOffset({0}, 2[1]A) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 296=0000 297=0CCD
+setCalibCcVoltageOffset({0}, 1[2]S) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 296=0000 297=0CCD
+setCalibCcVoltageOffset({3}, 1[5]) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 298=0CCD 299=8000
+setCalibCcVoltageOffset({3}, 1.25[5]) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 298=0CCD 299=8000
+setCalibCcVoltageOffset({3}, -3[4]V) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 298=0CCD 299=FE77
+setCalibCcVoltageOffset({3}, 2[1]A) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 298=0CCD 299=0000
+setCalibCcVoltageOffset({3}, 1[2]S) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 298=0CCD 299=0000
+setCalibCcVoltageOffset({0,1,2,3}, 1[5]) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 296=8000 297=8000 298=8000 299=8000
+setCalibCcVoltageOffset({0,1,2,3}, 1.25[5]) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 296=8000 297=8000 298=8000 299=8000
+setCalibCcVoltageOffset({0,1,2,3}, -3[4]V) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 296=FE77 297=FE77 298=FE77 299=FE77
+setCalibCcVoltageOffset({0,1,2,3}, 2[1]A) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 296=0000 297=0000 298=0000 299=0000
+setCalibCcVoltageOffset({0,1,2,3}, 1[2]S) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 296=0000 297=0000 298=0000 299=0000
+[isolated] setCalibCcVoltageOffset({4}, 1[5]) -> 0x00040003
+[isolated] setCalibCcVoltageOffset({4}, 1.25[5]) -> 0x00040003
+[isolated] setCalibCcVoltageOffset({4}, -3[4]V) -> 0x00040003
+[isolated] setCalibCcVoltageOffset({4}, 2[1]A) -> 0x00040003
+[isolated] setCalibCcVoltageOffset({4}, 1[2]S) -> 0x00040003
+setCalibVcVoltageGain({0}, 1[5]) -> 0x00050000
+setCalibVcVoltageGain({0}, 1.25[5]) -> 0x00050000
+setCalibVcVoltageGain({0}, -3[4]V) -> 0x00050000
+setCalibVcVoltageGain({0}, 2[1]A) -> 0x00050000
+setCalibVcVoltageGain({0}, 1[2]S) -> 0x00050000
+setCalibVcVoltageGain({3}, 1[5]) -> 0x00050000
+setCalibVcVoltageGain({3}, 1.25[5]) -> 0x00050000
+setCalibVcVoltageGain({3}, -3[4]V) -> 0x00050000
+setCalibVcVoltageGain({3}, 2[1]A) -> 0x00050000
+setCalibVcVoltageGain({3}, 1[2]S) -> 0x00050000
+setCalibVcVoltageGain({0,1,2,3}, 1[5]) -> 0x00050000
+setCalibVcVoltageGain({0,1,2,3}, 1.25[5]) -> 0x00050000
+setCalibVcVoltageGain({0,1,2,3}, -3[4]V) -> 0x00050000
+setCalibVcVoltageGain({0,1,2,3}, 2[1]A) -> 0x00050000
+setCalibVcVoltageGain({0,1,2,3}, 1[2]S) -> 0x00050000
+[isolated] setCalibVcVoltageGain({4}, 1[5]) -> 0x00050000
+[isolated] setCalibVcVoltageGain({4}, 1.25[5]) -> 0x00050000
+[isolated] setCalibVcVoltageGain({4}, -3[4]V) -> 0x00050000
+[isolated] setCalibVcVoltageGain({4}, 2[1]A) -> 0x00050000
+[isolated] setCalibVcVoltageGain({4}, 1[2]S) -> 0x00050000
+setCalibVcVoltageOffset({0}, 1[5]) -> 0x00050000
+setCalibVcVoltageOffset({0}, 1.25[5]) -> 0x00050000
+setCalibVcVoltageOffset({0}, -3[4]V) -> 0x00050000
+setCalibVcVoltageOffset({0}, 2[1]A) -> 0x00050000
+setCalibVcVoltageOffset({0}, 1[2]S) -> 0x00050000
+setCalibVcVoltageOffset({3}, 1[5]) -> 0x00050000
+setCalibVcVoltageOffset({3}, 1.25[5]) -> 0x00050000
+setCalibVcVoltageOffset({3}, -3[4]V) -> 0x00050000
+setCalibVcVoltageOffset({3}, 2[1]A) -> 0x00050000
+setCalibVcVoltageOffset({3}, 1[2]S) -> 0x00050000
+setCalibVcVoltageOffset({0,1,2,3}, 1[5]) -> 0x00050000
+setCalibVcVoltageOffset({0,1,2,3}, 1.25[5]) -> 0x00050000
+setCalibVcVoltageOffset({0,1,2,3}, -3[4]V) -> 0x00050000
+setCalibVcVoltageOffset({0,1,2,3}, 2[1]A) -> 0x00050000
+setCalibVcVoltageOffset({0,1,2,3}, 1[2]S) -> 0x00050000
+[isolated] setCalibVcVoltageOffset({4}, 1[5]) -> 0x00050000
+[isolated] setCalibVcVoltageOffset({4}, 1.25[5]) -> 0x00050000
+[isolated] setCalibVcVoltageOffset({4}, -3[4]V) -> 0x00050000
+[isolated] setCalibVcVoltageOffset({4}, 2[1]A) -> 0x00050000
+[isolated] setCalibVcVoltageOffset({4}, 1[2]S) -> 0x00050000
+setCalibCcCurrentGain({0}, 1[5]) -> 0x00050000
+setCalibCcCurrentGain({0}, 1.25[5]) -> 0x00050000
+setCalibCcCurrentGain({0}, -3[4]V) -> 0x00050000
+setCalibCcCurrentGain({0}, 2[1]A) -> 0x00050000
+setCalibCcCurrentGain({0}, 1[2]S) -> 0x00050000
+setCalibCcCurrentGain({3}, 1[5]) -> 0x00050000
+setCalibCcCurrentGain({3}, 1.25[5]) -> 0x00050000
+setCalibCcCurrentGain({3}, -3[4]V) -> 0x00050000
+setCalibCcCurrentGain({3}, 2[1]A) -> 0x00050000
+setCalibCcCurrentGain({3}, 1[2]S) -> 0x00050000
+setCalibCcCurrentGain({0,1,2,3}, 1[5]) -> 0x00050000
+setCalibCcCurrentGain({0,1,2,3}, 1.25[5]) -> 0x00050000
+setCalibCcCurrentGain({0,1,2,3}, -3[4]V) -> 0x00050000
+setCalibCcCurrentGain({0,1,2,3}, 2[1]A) -> 0x00050000
+setCalibCcCurrentGain({0,1,2,3}, 1[2]S) -> 0x00050000
+[isolated] setCalibCcCurrentGain({4}, 1[5]) -> 0x00050000
+[isolated] setCalibCcCurrentGain({4}, 1.25[5]) -> 0x00050000
+[isolated] setCalibCcCurrentGain({4}, -3[4]V) -> 0x00050000
+[isolated] setCalibCcCurrentGain({4}, 2[1]A) -> 0x00050000
+[isolated] setCalibCcCurrentGain({4}, 1[2]S) -> 0x00050000
+setCalibCcCurrentOffset({0}, 1[5]) -> 0x00050000
+setCalibCcCurrentOffset({0}, 1.25[5]) -> 0x00050000
+setCalibCcCurrentOffset({0}, -3[4]V) -> 0x00050000
+setCalibCcCurrentOffset({0}, 2[1]A) -> 0x00050000
+setCalibCcCurrentOffset({0}, 1[2]S) -> 0x00050000
+setCalibCcCurrentOffset({3}, 1[5]) -> 0x00050000
+setCalibCcCurrentOffset({3}, 1.25[5]) -> 0x00050000
+setCalibCcCurrentOffset({3}, -3[4]V) -> 0x00050000
+setCalibCcCurrentOffset({3}, 2[1]A) -> 0x00050000
+setCalibCcCurrentOffset({3}, 1[2]S) -> 0x00050000
+setCalibCcCurrentOffset({0,1,2,3}, 1[5]) -> 0x00050000
+setCalibCcCurrentOffset({0,1,2,3}, 1.25[5]) -> 0x00050000
+setCalibCcCurrentOffset({0,1,2,3}, -3[4]V) -> 0x00050000
+setCalibCcCurrentOffset({0,1,2,3}, 2[1]A) -> 0x00050000
+setCalibCcCurrentOffset({0,1,2,3}, 1[2]S) -> 0x00050000
+[isolated] setCalibCcCurrentOffset({4}, 1[5]) -> 0x00050000
+[isolated] setCalibCcCurrentOffset({4}, 1.25[5]) -> 0x00050000
+[isolated] setCalibCcCurrentOffset({4}, -3[4]V) -> 0x00050000
+[isolated] setCalibCcCurrentOffset({4}, 2[1]A) -> 0x00050000
+[isolated] setCalibCcCurrentOffset({4}, 1[2]S) -> 0x00050000
+setCalibRShuntConductance({0}, 1[5]) -> 0x00050000
+setCalibRShuntConductance({0}, 1.25[5]) -> 0x00050000
+setCalibRShuntConductance({0}, -3[4]V) -> 0x00050000
+setCalibRShuntConductance({0}, 2[1]A) -> 0x00050000
+setCalibRShuntConductance({0}, 1[2]S) -> 0x00050000
+setCalibRShuntConductance({3}, 1[5]) -> 0x00050000
+setCalibRShuntConductance({3}, 1.25[5]) -> 0x00050000
+setCalibRShuntConductance({3}, -3[4]V) -> 0x00050000
+setCalibRShuntConductance({3}, 2[1]A) -> 0x00050000
+setCalibRShuntConductance({3}, 1[2]S) -> 0x00050000
+setCalibRShuntConductance({0,1,2,3}, 1[5]) -> 0x00050000
+setCalibRShuntConductance({0,1,2,3}, 1.25[5]) -> 0x00050000
+setCalibRShuntConductance({0,1,2,3}, -3[4]V) -> 0x00050000
+setCalibRShuntConductance({0,1,2,3}, 2[1]A) -> 0x00050000
+setCalibRShuntConductance({0,1,2,3}, 1[2]S) -> 0x00050000
+[isolated] setCalibRShuntConductance({4}, 1[5]) -> 0x00050000
+[isolated] setCalibRShuntConductance({4}, 1.25[5]) -> 0x00050000
+[isolated] setCalibRShuntConductance({4}, -3[4]V) -> 0x00050000
+[isolated] setCalibRShuntConductance({4}, 2[1]A) -> 0x00050000
+[isolated] setCalibRShuntConductance({4}, 1[2]S) -> 0x00050000
+setCalibRsCorrOffsetDac({0}, 1[5]) -> 0x00050000
+setCalibRsCorrOffsetDac({0}, 1.25[5]) -> 0x00050000
+setCalibRsCorrOffsetDac({0}, -3[4]V) -> 0x00050000
+setCalibRsCorrOffsetDac({0}, 2[1]A) -> 0x00050000
+setCalibRsCorrOffsetDac({0}, 1[2]S) -> 0x00050000
+setCalibRsCorrOffsetDac({3}, 1[5]) -> 0x00050000
+setCalibRsCorrOffsetDac({3}, 1.25[5]) -> 0x00050000
+setCalibRsCorrOffsetDac({3}, -3[4]V) -> 0x00050000
+setCalibRsCorrOffsetDac({3}, 2[1]A) -> 0x00050000
+setCalibRsCorrOffsetDac({3}, 1[2]S) -> 0x00050000
+setCalibRsCorrOffsetDac({0,1,2,3}, 1[5]) -> 0x00050000
+setCalibRsCorrOffsetDac({0,1,2,3}, 1.25[5]) -> 0x00050000
+setCalibRsCorrOffsetDac({0,1,2,3}, -3[4]V) -> 0x00050000
+setCalibRsCorrOffsetDac({0,1,2,3}, 2[1]A) -> 0x00050000
+setCalibRsCorrOffsetDac({0,1,2,3}, 1[2]S) -> 0x00050000
+[isolated] setCalibRsCorrOffsetDac({4}, 1[5]) -> 0x00050000
+[isolated] setCalibRsCorrOffsetDac({4}, 1.25[5]) -> 0x00050000
+[isolated] setCalibRsCorrOffsetDac({4}, -3[4]V) -> 0x00050000
+[isolated] setCalibRsCorrOffsetDac({4}, 2[1]A) -> 0x00050000
+[isolated] setCalibRsCorrOffsetDac({4}, 1[2]S) -> 0x00050000

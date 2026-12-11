@@ -100,17 +100,33 @@ endif()
 
 # Tests ------------------------------------------------------------------------------------------------
 
-add_executable(e384commlib_tests
+# Shared test support: device catalogue, inspector, scenario corpus.
+add_library(e384commlib_testsupport STATIC
     deviceinspector.cpp
     devicecatalogue.cpp
+    scenarios.cpp
+)
+target_link_libraries(e384commlib_testsupport PUBLIC e384commlib_testable)
+target_include_directories(e384commlib_testsupport PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+
+# Runs one (device, scenario) in a fresh process; used by test_command_traces.cpp.
+# instantclock.cpp is compiled into each executable (not the archive) so its sleep functions always win.
+add_executable(e384commlib_trace_runner tracerunner.cpp instantclock.cpp)
+target_link_libraries(e384commlib_trace_runner PRIVATE e384commlib_testsupport)
+
+add_executable(e384commlib_tests
     goldenfile.cpp
     test_device_snapshot.cpp
     test_factory.cpp
+    test_command_traces.cpp
+    instantclock.cpp
 )
+add_dependencies(e384commlib_tests e384commlib_trace_runner)
 
-target_link_libraries(e384commlib_tests PRIVATE e384commlib_testable GTest::gtest_main)
+target_link_libraries(e384commlib_tests PRIVATE e384commlib_testsupport GTest::gtest_main)
 target_compile_definitions(e384commlib_tests PRIVATE
     E384COMMLIB_GOLDEN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/golden"
+    E384COMMLIB_TRACE_RUNNER="$<TARGET_FILE:e384commlib_trace_runner>"
 )
 target_include_directories(e384commlib_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
 )

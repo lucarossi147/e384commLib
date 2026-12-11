@@ -1,0 +1,172 @@
+turnChannelsOn({0}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 786=FFFF 787=0000
+turnChannelsOn({0}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 786=FFFE 787=0000
+turnChannelsOn({15}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 786=FFFE 787=0000
+turnChannelsOn({15}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 786=7FFE 787=0000
+turnChannelsOn({0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 786=FFFF 787=0000
+turnChannelsOn({0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 786=0000 787=0000
+turnChannelsOn({3,4}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 786=0018 787=0000
+turnChannelsOn({3,4}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 786=0000 787=0000
+[isolated] turnChannelsOn({16}, true) -> 0x00040003
+[isolated] turnChannelsOn({16}, false) -> 0x00040003
+enableStimulus({0}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 784=0000 785=FFFF
+enableStimulus({0}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 784=0000 785=FFFE
+enableStimulus({15}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 784=0000 785=FFFE
+enableStimulus({15}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 784=0000 785=7FFE
+enableStimulus({0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 784=0000 785=FFFF
+enableStimulus({0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 784=0000 785=0000
+enableStimulus({3,4}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 784=0000 785=0018
+enableStimulus({3,4}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 784=0000 785=0000
+[isolated] enableStimulus({16}, true) -> 0x00040003
+[isolated] enableStimulus({16}, false) -> 0x00040003
+turnCalSwOn({0}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 788=0001 789=0000
+turnCalSwOn({0}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 788=0000 789=0000
+turnCalSwOn({15}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 788=8000 789=0000
+turnCalSwOn({15}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 788=0000 789=0000
+turnCalSwOn({0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 788=FFFF 789=0000
+turnCalSwOn({0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 788=0000 789=0000
+turnCalSwOn({3,4}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 788=0018 789=0000
+turnCalSwOn({3,4}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 788=0000 789=0000
+[isolated] turnCalSwOn({16}, true) -> 0x00040003
+[isolated] turnCalSwOn({16}, false) -> 0x00040003
+turnVcSwOn({0}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 790=0000 791=FFFF
+turnVcSwOn({0}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 790=0000 791=FFFE
+turnVcSwOn({15}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 790=0000 791=FFFE
+turnVcSwOn({15}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 790=0000 791=7FFE
+turnVcSwOn({0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 790=0000 791=FFFF
+turnVcSwOn({0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 790=0000 791=0000
+turnVcSwOn({3,4}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 790=0000 791=0018
+turnVcSwOn({3,4}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 790=0000 791=0000
+[isolated] turnVcSwOn({16}, true) -> 0x00040003
+[isolated] turnVcSwOn({16}, false) -> 0x00040003
+turnCcSwOn({0}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0001 793=0000
+turnCcSwOn({0}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0000 793=0000
+turnCcSwOn({15}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=8000 793=0000
+turnCcSwOn({15}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0000 793=0000
+turnCcSwOn({0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=FFFF 793=0000
+turnCcSwOn({0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0000 793=0000
+turnCcSwOn({3,4}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0018 793=0000
+turnCcSwOn({3,4}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0000 793=0000
+[isolated] turnCcSwOn({16}, true) -> 0x00040003
+[isolated] turnCcSwOn({16}, false) -> 0x00040003
+enableCcStimulus({0}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0000 793=0001
+enableCcStimulus({0}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0000 793=0000
+enableCcStimulus({15}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0000 793=8000
+enableCcStimulus({15}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0000 793=0000
+enableCcStimulus({0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0000 793=FFFF
+enableCcStimulus({0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0000 793=0000
+enableCcStimulus({3,4}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0000 793=0018
+enableCcStimulus({3,4}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0000 793=0000
+[isolated] enableCcStimulus({16}, true) -> 0x00040003
+[isolated] enableCcStimulus({16}, false) -> 0x00040003
+turnVoltageStimulusOn(true) -> 0x00000000
+  msg trigger 0 reset 0 words 32: 844=0400 845=0400 846=0400 847=0400 848=0400 849=0400 850=0400 851=0400 852=0400 853=0400 854=0400 855=0400 856=0400 857=0400 858=0400 859=0400 860=0000 861=0000 862=0000 863=0000 864=0000 865=0000 866=0000 867=0000 868=0000 869=0000 870=0000 871=0000 872=0000 873=0000 874=0000 875=0000
+turnCurrentStimulusOn(true) -> 0x00000000
+  msg trigger 0 reset 0 words 34: 792=0000 793=FFFF 844=0400 845=0400 846=0400 847=0400 848=0400 849=0400 850=0400 851=0400 852=0400 853=0400 854=0400 855=0400 856=0400 857=0400 858=0400 859=0400 860=0000 861=0000 862=0000 863=0000 864=0000 865=0000 866=0000 867=0000 868=0000 869=0000 870=0000 871=0000 872=0000 873=0000 874=0000 875=0000
+turnVoltageReaderOn(true) -> 0x00000000
+  msg trigger 0 reset 0 words 36: 0=5100 1=0000 792=FFFF 793=FFFF 876=0400 877=0400 878=0400 879=0400 880=0400 881=0400 882=0400 883=0400 884=0400 885=0400 886=0400 887=0400 888=0400 889=0400 890=0400 891=0400 892=0000 893=0000 894=0000 895=0000 896=0000 897=0000 898=0000 899=0000 900=0000 901=0000 902=0000 903=0000 904=0000 905=0000 906=0000 907=0000
+turnCurrentReaderOn(true) -> 0x00000000
+  msg trigger 0 reset 0 words 38: 0=4900 1=0000 10=0000 11=0000 790=0000 791=FFFF 876=0400 877=0400 878=0400 879=0400 880=0400 881=0400 882=0400 883=0400 884=0400 885=0400 886=0400 887=0400 888=0400 889=0400 890=0400 891=0400 892=0000 893=0000 894=0000 895=0000 896=0000 897=0000 898=0000 899=0000 900=0000 901=0000 902=0000 903=0000 904=0000 905=0000 906=0000 907=0000
+turnVoltageStimulusOn(false) -> 0x00000000
+turnCurrentStimulusOn(false) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 10=0000 11=0000 792=FFFF 793=0000
+turnVoltageReaderOn(false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 792=0000 793=0000
+turnCurrentReaderOn(false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 790=0000 791=0000
+[isolated] setSourceForVoltageChannel(0) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0000
+[isolated] setSourceForCurrentChannel(0) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0000
+[isolated] setSourceForVoltageChannel(1) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0001
+[isolated] setSourceForCurrentChannel(1) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0002
+[isolated] setSourceForVoltageChannel(2) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0000
+[isolated] setSourceForCurrentChannel(2) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0000
+[isolated] setSourceForVoltageChannel(3) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0001
+[isolated] setSourceForCurrentChannel(3) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0002
+[isolated] setSourceForVoltageChannel(4) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0000
+[isolated] setSourceForCurrentChannel(4) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0000
+[isolated] setSourceForVoltageChannel(5) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0001
+[isolated] setSourceForCurrentChannel(5) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0002
+[isolated] setSourceForVoltageChannel(6) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0000
+[isolated] setSourceForCurrentChannel(6) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0000
+[isolated] setSourceForVoltageChannel(7) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0001
+[isolated] setSourceForCurrentChannel(7) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0002
+[isolated] setSourceForVoltageChannel(8) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0000
+[isolated] setSourceForCurrentChannel(8) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0000
+[isolated] setSourceForVoltageChannel(9) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0001
+[isolated] setSourceForCurrentChannel(9) -> 0x00000000
+[isolated]   msg trigger 0 reset 0 words 2: 0=4900 1=0002
+zap({0}, max) -> 0x00000000
+  msg trigger 4 reset 0 words 2: 826=0001 827=FFFF
+zap({15}, max) -> 0x00000000
+  msg trigger 4 reset 0 words 2: 826=8000 827=FFFF
+zap({0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}, max) -> 0x00000000
+  msg trigger 4 reset 0 words 2: 826=FFFF 827=FFFF
+zap({3,4}, max) -> 0x00000000
+  msg trigger 4 reset 0 words 2: 826=0018 827=FFFF
+[isolated] zap({16}, max) -> 0x00040003

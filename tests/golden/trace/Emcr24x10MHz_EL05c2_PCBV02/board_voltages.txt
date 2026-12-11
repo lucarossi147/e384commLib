@@ -1,0 +1,30 @@
+setGateVoltages({0}, 0[5]) -> 0x00050000
+setGateVoltages({0}, 0[5]) -> 0x00050000
+setGateVoltages({0}, 0[5]) -> 0x00050000
+setGateVoltages({0}, 0[5]) -> 0x00050000
+[isolated] setGateVoltages({0}, 11[5]) -> 0x00050000
+setSourceVoltages({0}, 0[5]) -> 0x00050000
+setSourceVoltages({0}, 0[5]) -> 0x00050000
+setSourceVoltages({0}, 0[5]) -> 0x00050000
+setSourceVoltages({0}, 0[5]) -> 0x00050000
+[isolated] setSourceVoltages({0}, 11[5]) -> 0x00050000
+setGateVoltages({0,1,2}, 0[5]) -> 0x00050000
+setGateVoltages({0,1,2}, 0[5]) -> 0x00050000
+setGateVoltages({0,1,2}, 0[5]) -> 0x00050000
+setGateVoltages({0,1,2}, 0[5]) -> 0x00050000
+[isolated] setGateVoltages({0,1,2}, 11[5]) -> 0x00050000
+setSourceVoltages({0,1,2}, 0[5]) -> 0x00050000
+setSourceVoltages({0,1,2}, 0[5]) -> 0x00050000
+setSourceVoltages({0,1,2}, 0[5]) -> 0x00050000
+setSourceVoltages({0,1,2}, 0[5]) -> 0x00050000
+[isolated] setSourceVoltages({0,1,2}, 11[5]) -> 0x00050000
+[isolated] setGateVoltages({3}, 0[5]) -> 0x00050000
+[isolated] setGateVoltages({3}, 0[5]) -> 0x00050000
+[isolated] setGateVoltages({3}, 0[5]) -> 0x00050000
+[isolated] setGateVoltages({3}, 0[5]) -> 0x00050000
+[isolated] setGateVoltages({3}, 11[5]) -> 0x00050000
+[isolated] setSourceVoltages({3}, 0[5]) -> 0x00050000
+[isolated] setSourceVoltages({3}, 0[5]) -> 0x00050000
+[isolated] setSourceVoltages({3}, 0[5]) -> 0x00050000
+[isolated] setSourceVoltages({3}, 0[5]) -> 0x00050000
+[isolated] setSourceVoltages({3}, 11[5]) -> 0x00050000

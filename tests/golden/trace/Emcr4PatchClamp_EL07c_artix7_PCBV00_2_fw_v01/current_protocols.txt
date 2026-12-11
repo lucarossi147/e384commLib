@@ -1,0 +1,51 @@
+setClampingModality(CURRENT_CLAMP) -> 0x00000000
+  msg trigger 0 reset 0 words 20: 24=FFFF 25=0001 26=0001 27=0000 28=0000 29=0000 30=0000 31=0000 32=0000 33=0000 34=0000 35=0000 36=9680 37=0098 38=0000 39=0000 40=0000 41=0001 42=0001 43=0000
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000
+  msg trigger 0 reset 0 words 20: 0=0D00 1=0000 10=0003 11=0000 284=0000 285=0000 286=0000 287=0000 296=0000 297=0000 298=0000 299=0000 304=0000 305=0000 310=0000 311=0000 320=0000 321=0000 328=0000 329=0000
+  msg trigger 0 reset 0 words 22: 0=1500 1=0000 2=0000 3=0011 10=0003 11=0000 16=0000 17=0000 20=0000 21=000F 22=0000 23=000F 268=0000 269=0000 270=0000 271=0000 296=0000 297=0000 298=0000 299=0000 304=0000 305=0000
+setCCCurrentRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 6: 10=0003 11=0000 268=0000 269=0000 270=0000 271=0000
+setCurrentProtocolStructure(7, 1, 3, max) -> 0x00000000
+  msg trigger 1 reset 0 words 2: 4=4000 5=0000
+setCurrentProtocolStep(0, loop, steps, min, step, time, digital {0,2}) -> 0x00000000
+setCurrentProtocolRamp(0, max to min) -> 0x00000000
+setCurrentProtocolSin(0, offset 0, amplitude max/2, frequency max) -> 0x00050000
+setCurrentProtocolStructure(7, 15, 3, max) -> 0x00000000
+  msg trigger 1 reset 0 words 22: 4=4000 5=0000 24=0007 25=0001 26=0003 27=0FFF 28=0FFF 29=0000 30=FFFF 31=FFFF 32=F000 33=FFFF 34=0001 35=0000 36=03E8 37=0000 38=0000 39=0000 40=0000 41=0001 42=0001 43=0004
+setCurrentProtocolStep(14, loop, steps, min, step, time, digital {0,2}) -> 0x00000000
+setCurrentProtocolRamp(14, max to min) -> 0x00000000
+setCurrentProtocolSin(14, offset 0, amplitude max/2, frequency max) -> 0x00050000
+[isolated] setCurrentProtocolStep(15, out of range item) -> 0x00040003
+[isolated] setCurrentProtocolStep(0, value out of range) -> 0x00040003
+startProtocol() -> 0x00000000
+  msg trigger 0 reset 0 words 20: 24=0007 25=000F 26=0003 27=0FFF 252=0FFF 253=0000 254=FFFF 255=FFFF 256=F000 257=FFFF 258=0001 259=0000 260=03E8 261=0000 262=0000 263=0000 264=000E 265=000F 266=0001 267=0004
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000
+startProtocol() again -> 0x00000000
+  msg trigger 1 reset 0 words 2: 4=4000 5=0000
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000
+stopProtocol() -> 0x00000000
+  msg trigger 1 reset 0 words 22: 4=4000 5=0000 24=0006 25=0001 26=0001 27=0FFF 28=0000 29=0000 30=0000 31=0000 32=0000 33=0000 34=0000 35=0000 36=9680 37=0098 38=0000 39=0000 40=0000 41=0001 42=0001 43=0000
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000
+setCCCurrentRange(1, true) -> 0x00000000
+  msg trigger 0 reset 0 words 6: 10=0103 11=0000 268=0000 269=0000 270=0000 271=0000
+setCurrentProtocolStructure(7, 1, 3, max) -> 0x00000000
+  msg trigger 1 reset 0 words 2: 4=4000 5=0000
+setCurrentProtocolStep(0, loop, steps, min, step, time, digital {0,2}) -> 0x00000000
+setCurrentProtocolRamp(0, max to min) -> 0x00000000
+setCurrentProtocolSin(0, offset 0, amplitude max/2, frequency max) -> 0x00050000
+setCurrentProtocolStructure(7, 15, 3, max) -> 0x00000000
+  msg trigger 1 reset 0 words 22: 4=4000 5=0000 24=0007 25=0001 26=0003 27=0FFF 28=0FFF 29=0000 30=FFFF 31=FFFF 32=F000 33=FFFF 34=0001 35=0000 36=03E8 37=0000 38=0000 39=0000 40=0000 41=0001 42=0001 43=0004
+setCurrentProtocolStep(14, loop, steps, min, step, time, digital {0,2}) -> 0x00000000
+setCurrentProtocolRamp(14, max to min) -> 0x00000000
+setCurrentProtocolSin(14, offset 0, amplitude max/2, frequency max) -> 0x00050000
+[isolated] setCurrentProtocolStep(15, out of range item) -> 0x00040003
+[isolated] setCurrentProtocolStep(0, value out of range) -> 0x00040003
+startProtocol() -> 0x00000000
+  msg trigger 0 reset 0 words 20: 24=0007 25=000F 26=0003 27=0FFF 252=0FFF 253=0000 254=FFFF 255=FFFF 256=F000 257=FFFF 258=0001 259=0000 260=03E8 261=0000 262=0000 263=0000 264=000E 265=000F 266=0001 267=0004
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000
+startProtocol() again -> 0x00000000
+  msg trigger 1 reset 0 words 2: 4=4000 5=0000
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000
+stopProtocol() -> 0x00000000
+  msg trigger 1 reset 0 words 22: 4=4000 5=0000 24=0006 25=0001 26=0001 27=0FFF 28=0000 29=0000 30=0000 31=0000 32=0000 33=0000 34=0000 35=0000 36=9680 37=0098 38=0000 39=0000 40=0000 41=0001 42=0001 43=0000
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000

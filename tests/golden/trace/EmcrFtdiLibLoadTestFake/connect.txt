@@ -1,0 +1,4 @@
+bringUp initializeMemory -> 0
+bringUp deviceConfiguration -> 0
+bringUp initializeHW -> 0
+msg trigger 0 reset 0 words 2: 0=001C 1=4000

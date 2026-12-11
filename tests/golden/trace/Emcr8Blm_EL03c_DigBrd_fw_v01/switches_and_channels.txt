@@ -1,0 +1,105 @@
+turnChannelsOn({0}, true) -> 0x00050000
+turnChannelsOn({0}, false) -> 0x00050000
+turnChannelsOn({7}, true) -> 0x00050000
+turnChannelsOn({7}, false) -> 0x00050000
+turnChannelsOn({0,1,2,3,4,5,6,7}, true) -> 0x00050000
+turnChannelsOn({0,1,2,3,4,5,6,7}, false) -> 0x00050000
+turnChannelsOn({3,4}, true) -> 0x00050000
+turnChannelsOn({3,4}, false) -> 0x00050000
+[isolated] turnChannelsOn({8}, true) -> 0x00050000
+[isolated] turnChannelsOn({8}, false) -> 0x00050000
+enableStimulus({0}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=00FF 273=0000
+enableStimulus({0}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=00FE 273=0000
+enableStimulus({7}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=00FE 273=0000
+enableStimulus({7}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=007E 273=0000
+enableStimulus({0,1,2,3,4,5,6,7}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=00FF 273=0000
+enableStimulus({0,1,2,3,4,5,6,7}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=0000 273=0000
+enableStimulus({3,4}, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=0018 273=0000
+enableStimulus({3,4}, false) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 272=0000 273=0000
+[isolated] enableStimulus({8}, true) -> 0x00040003
+[isolated] enableStimulus({8}, false) -> 0x00040003
+turnCalSwOn({0}, true) -> 0x00050000
+turnCalSwOn({0}, false) -> 0x00050000
+turnCalSwOn({7}, true) -> 0x00050000
+turnCalSwOn({7}, false) -> 0x00050000
+turnCalSwOn({0,1,2,3,4,5,6,7}, true) -> 0x00050000
+turnCalSwOn({0,1,2,3,4,5,6,7}, false) -> 0x00050000
+turnCalSwOn({3,4}, true) -> 0x00050000
+turnCalSwOn({3,4}, false) -> 0x00050000
+[isolated] turnCalSwOn({8}, true) -> 0x00050000
+[isolated] turnCalSwOn({8}, false) -> 0x00050000
+turnVcSwOn({0}, true) -> 0x00050000
+turnVcSwOn({0}, false) -> 0x00050000
+turnVcSwOn({7}, true) -> 0x00050000
+turnVcSwOn({7}, false) -> 0x00050000
+turnVcSwOn({0,1,2,3,4,5,6,7}, true) -> 0x00050000
+turnVcSwOn({0,1,2,3,4,5,6,7}, false) -> 0x00050000
+turnVcSwOn({3,4}, true) -> 0x00050000
+turnVcSwOn({3,4}, false) -> 0x00050000
+[isolated] turnVcSwOn({8}, true) -> 0x00050000
+[isolated] turnVcSwOn({8}, false) -> 0x00050000
+turnCcSwOn({0}, true) -> 0x00050000
+turnCcSwOn({0}, false) -> 0x00050000
+turnCcSwOn({7}, true) -> 0x00050000
+turnCcSwOn({7}, false) -> 0x00050000
+turnCcSwOn({0,1,2,3,4,5,6,7}, true) -> 0x00050000
+turnCcSwOn({0,1,2,3,4,5,6,7}, false) -> 0x00050000
+turnCcSwOn({3,4}, true) -> 0x00050000
+turnCcSwOn({3,4}, false) -> 0x00050000
+[isolated] turnCcSwOn({8}, true) -> 0x00050000
+[isolated] turnCcSwOn({8}, false) -> 0x00050000
+enableCcStimulus({0}, true) -> 0x00050000
+enableCcStimulus({0}, false) -> 0x00050000
+enableCcStimulus({7}, true) -> 0x00050000
+enableCcStimulus({7}, false) -> 0x00050000
+enableCcStimulus({0,1,2,3,4,5,6,7}, true) -> 0x00050000
+enableCcStimulus({0,1,2,3,4,5,6,7}, false) -> 0x00050000
+enableCcStimulus({3,4}, true) -> 0x00050000
+enableCcStimulus({3,4}, false) -> 0x00050000
+[isolated] enableCcStimulus({8}, true) -> 0x00050000
+[isolated] enableCcStimulus({8}, false) -> 0x00050000
+turnVoltageStimulusOn(true) -> 0x00050000
+turnCurrentStimulusOn(true) -> 0x00050000
+turnVoltageReaderOn(true) -> 0x00050000
+turnCurrentReaderOn(true) -> 0x00050000
+turnVoltageStimulusOn(false) -> 0x00050000
+turnCurrentStimulusOn(false) -> 0x00050000
+turnVoltageReaderOn(false) -> 0x00050000
+turnCurrentReaderOn(false) -> 0x00050000
+[isolated] setSourceForVoltageChannel(0) -> 0x00050000
+[isolated] setSourceForCurrentChannel(0) -> 0x00050000
+[isolated] setSourceForVoltageChannel(1) -> 0x00050000
+[isolated] setSourceForCurrentChannel(1) -> 0x00050000
+[isolated] setSourceForVoltageChannel(2) -> 0x00050000
+[isolated] setSourceForCurrentChannel(2) -> 0x00050000
+[isolated] setSourceForVoltageChannel(3) -> 0x00050000
+[isolated] setSourceForCurrentChannel(3) -> 0x00050000
+[isolated] setSourceForVoltageChannel(4) -> 0x00050000
+[isolated] setSourceForCurrentChannel(4) -> 0x00050000
+[isolated] setSourceForVoltageChannel(5) -> 0x00050000
+[isolated] setSourceForCurrentChannel(5) -> 0x00050000
+[isolated] setSourceForVoltageChannel(6) -> 0x00050000
+[isolated] setSourceForCurrentChannel(6) -> 0x00050000
+[isolated] setSourceForVoltageChannel(7) -> 0x00050000
+[isolated] setSourceForCurrentChannel(7) -> 0x00050000
+[isolated] setSourceForVoltageChannel(8) -> 0x00050000
+[isolated] setSourceForCurrentChannel(8) -> 0x00050000
+[isolated] setSourceForVoltageChannel(9) -> 0x00050000
+[isolated] setSourceForCurrentChannel(9) -> 0x00050000
+zap({0}, max) -> 0x00000000
+  msg trigger 4 reset 0 words 4: 136=0000 137=FFFF 272=0000 273=0001
+zap({7}, max) -> 0x00000000
+  msg trigger 4 reset 0 words 4: 136=0000 137=FFFF 272=0000 273=0080
+zap({0,1,2,3,4,5,6,7}, max) -> 0x00000000
+  msg trigger 4 reset 0 words 4: 136=0000 137=FFFF 272=0000 273=00FF
+zap({3,4}, max) -> 0x00000000
+  msg trigger 4 reset 0 words 4: 136=0000 137=FFFF 272=0000 273=0018
+[isolated] zap({8}, max) -> 0x00040003

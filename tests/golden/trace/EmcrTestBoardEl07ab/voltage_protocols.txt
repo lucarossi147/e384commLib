@@ -1,0 +1,25 @@
+setClampingModality(VOLTAGE_CLAMP) -> 0x00000000
+setVCVoltageRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 26: 10=0000 11=0001 264=0000 265=0000 266=0000 267=0000 268=0000 269=0000 270=0000 271=0000 288=0400 289=0400 290=0400 291=0400 292=0400 293=0400 294=0400 295=0400 296=0000 297=0000 298=0000 299=0000 300=0000 301=0000 302=0000 303=0000
+  msg trigger 0 reset 0 words 10: 350=0000 351=0000 352=0000 353=0000 354=0000 355=0000 356=0000 357=0000 358=0000 359=0000
+setVoltageProtocolStructure(7, 1, 3, max) -> 0x00000000
+  msg trigger 1 reset 0 words 2: 4=4000 5=0000
+setVoltageProtocolStep(0, loop, steps, min, step, time, digital {0,2}) -> 0x00000000
+setVoltageProtocolRamp(0, max to min) -> 0x00000000
+setVoltageProtocolSin(0, offset 0, amplitude max/2, frequency max) -> 0x00050000
+setVoltageProtocolStructure(7, 15, 3, max) -> 0x00000000
+  msg trigger 1 reset 0 words 22: 4=4000 5=0000 20=0007 21=0001 22=0003 23=0FFF 24=0FFF 25=0000 26=FFFF 27=FFFF 28=F000 29=FFFF 30=0001 31=0000 32=03E8 33=0000 34=0000 35=0000 36=0000 37=0001 38=0001 39=0004
+setVoltageProtocolStep(14, loop, steps, min, step, time, digital {0,2}) -> 0x00000000
+setVoltageProtocolRamp(14, max to min) -> 0x00000000
+setVoltageProtocolSin(14, offset 0, amplitude max/2, frequency max) -> 0x00050000
+[isolated] setVoltageProtocolStep(15, out of range item) -> 0x00040003
+[isolated] setVoltageProtocolStep(0, value out of range) -> 0x00040003
+startProtocol() -> 0x00000000
+  msg trigger 0 reset 0 words 20: 20=0007 21=000F 22=0003 23=0FFF 248=0FFF 249=0000 250=FFFF 251=FFFF 252=F000 253=FFFF 254=0001 255=0000 256=03E8 257=0000 258=0000 259=0000 260=000E 261=000F 262=0001 263=0004
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000
+startProtocol() again -> 0x00000000
+  msg trigger 1 reset 0 words 2: 4=4000 5=0000
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000
+stopProtocol() -> 0x00000000
+  msg trigger 1 reset 0 words 22: 4=4000 5=0000 20=0006 21=0001 22=0001 23=0FFF 24=0000 25=0000 26=0000 27=0000 28=0000 29=0000 30=0000 31=0000 32=9680 33=0098 34=0000 35=0000 36=0000 37=0001 38=0001 39=0000
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000

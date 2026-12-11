@@ -1,0 +1,11 @@
+setVCCurrentRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 12: 10=0000 11=0009 266=6720 267=0400 268=0400 269=0400 270=0400 271=0000 272=0000 273=0000 274=0000 275=0400
+setVCCurrentRange(1, true) -> 0x00000000
+  msg trigger 0 reset 0 words 12: 10=0002 11=0009 266=6720 267=0400 268=0400 269=0400 270=0400 271=0000 272=0000 273=0000 274=0000 275=0400
+[isolated] setVCCurrentRange(2, true) -> 0x00040003
+setVCVoltageRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 10=0002 11=0009 258=6720 259=6720 274=0000 275=0400 278=0000 279=0000
+[isolated] setVCVoltageRange(1, true) -> 0x00040003
+[isolated] setCCCurrentRange(0, true) -> 0x00050000
+[isolated] setCCVoltageRange(0, true) -> 0x00050000
+[isolated] setLiquidJunctionRange(0, true) -> 0x00000000
