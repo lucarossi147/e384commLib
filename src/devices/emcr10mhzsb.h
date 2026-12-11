@@ -1,5 +1,5 @@
-#ifndef EMCR10MHZ_H
-#define EMCR10MHZ_H
+#ifndef EMCR10MHZSB_H
+#define EMCR10MHZSB_H
 
 #include "emcropalkellydevice.h"
 
@@ -67,4 +67,4 @@ protected:
     virtual ErrorCodes_t initializeHW() override;
 };
 
-#endif // EMCR10MHZ_H
+#endif // EMCR10MHZSB_H
