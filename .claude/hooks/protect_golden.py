@@ -20,7 +20,8 @@ def blocked(event: dict) -> bool:
         return bool(PROTECTED.search(args.get("file_path", "") or args.get("notebook_path", "")))
     if tool == "Bash":
         command = args.get("command", "")
-        return bool(PROTECTED.search(command) and WRITES.search(command))
+        regenerates = "E384COMMLIB_UPDATE_GOLDEN" in command
+        return regenerates or bool(PROTECTED.search(command) and WRITES.search(command))
     return False
 
 

@@ -71,6 +71,9 @@ class GoldenGuard(unittest.TestCase):
         self.assertTrue(self.blocked("Bash", command="echo x > tests/golden/a.txt"))
         self.assertTrue(self.blocked("Bash", command="git checkout -- tests/golden"))
 
+    def test_regenerating_goldens_is_blocked(self):
+        self.assertTrue(self.blocked("Bash", command="E384COMMLIB_UPDATE_GOLDEN=1 ./e384commlib_tests"))
+
     def test_reading_goldens_and_editing_code_are_allowed(self):
         self.assertFalse(self.blocked("Bash", command="diff tests/golden/a.txt out.txt"))
         self.assertFalse(self.blocked("Edit", file_path="/repo/src/messagedispatcher.cpp"))
