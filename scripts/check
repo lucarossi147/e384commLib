@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Configure (once), build and run the test harness. Short output on failure.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+build="$root/build-tests"
+
+if [[ ! -f "$root/tests/CMakeLists.txt" ]]; then
+    echo "check: no test harness yet (PLAN.md 0.1); nothing to run."
+    exit 0
+fi
+
+if [[ ! -f "$build/CMakeCache.txt" ]]; then
+    cmake -S "$root/tests" -B "$build" -DCMAKE_BUILD_TYPE=Debug >/dev/null
+fi
+cmake --build "$build" -j"$(nproc)" 2>&1 | grep -E "error|warning: unused" | head -40 || true
+cmake --build "$build" -j"$(nproc)" >/dev/null
+ctest --test-dir "$build" --output-on-failure 2>&1 | tail -60

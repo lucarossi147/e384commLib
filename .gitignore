@@ -46,3 +46,7 @@ build/
 .qtcreator/
 build-test/
 commlib-install-test/
+
+# Refactor tooling
+build-tests/
+__pycache__/
