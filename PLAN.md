@@ -26,6 +26,21 @@ The original C++ is the reference. Every later step must reproduce its output ex
 - [ ] 0.5 Commit the goldens. Create an empty `tests/golden/ALLOWED_DIFFS.md`.
       Ask the `test-skeptic` agent whether the corpus can miss a regression; extend it.
 
+- [ ] 0.5b Close the gaps found by the test-skeptic review (docs/research/phase0-oracle-review.md). Mutation test:
+      3 realistic slips in data outside coders went undetected (digital outputs count, fan trimmer constant,
+      protocol frequency range); a coder-layout slip was caught. In order:
+      - [ ] factory: call the real getDeviceType (OK, FTDI, UDB) with stubbed device info for every tuple, id
+            fallback, unknown tuple; key goldens by device type, not class name (classes may be deleted in 3.2)
+      - [ ] snapshot: add the missing members (protocol frequency ranges, digitalOutputsNum, state array sizes,
+            custom defaults/descriptions, gateVoltageRange, calibrationFileRequired, ...) and device-subclass data
+            (fan trimmer, PID defaults)
+      - [ ] "features" scenario: every get*Features / getCustom* result after connect and after each switch
+      - [ ] grouped DACs (24x block 8, 32x): distinct values per channel in a group, last-writer, re-encode on range switch
+      - [ ] clipping kept in-process (WarningValueClipped then range switch); isolate only calls known to crash
+      - [ ] digital outputs {0..4,15}; sine frequency min/max/steps; state array at stateMaxNum
+      - [ ] fans and temperature control (speeds around the Fast/Slow threshold, PID, synthetic temperatures)
+      - [ ] compensations with global enables, per VC range pair, CC Cfast in current clamp
+      - [ ] reconnect (second bring-up identical), applyFlag=false batching, sampling in CC and per clock divider
 - [ ] 0.6 **Decision needed (Luca)**: 4 devices have undefined behaviour in the original code (docs/quirks.md);
       their traces change with the build. Keep, exclude from comparison, or fix as an allowed diff.
 - [ ] 0.7 RX traces (synthetic frames in, decoded data out) before the "communication and packet params" units.
