@@ -50,3 +50,4 @@ commlib-install-test/
 # Refactor tooling
 build-tests/
 __pycache__/
+build-coverage/
