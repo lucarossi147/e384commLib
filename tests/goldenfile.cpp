@@ -1,5 +1,6 @@
 #include "goldenfile.h"
 
+#include <cstdio>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -46,6 +47,9 @@ std::string firstDifference(const std::string &expected, const std::string &actu
 
 void expectMatches(const std::string &relative, const std::string &actual) {
     const std::string file = path(relative);
+    if (std::getenv("E384COMMLIB_PRINT_ACTUAL") != nullptr) { /*!< for reviewing new or changed output */
+        std::printf("==== %s\n%s", relative.c_str(), actual.c_str());
+    }
     if (updating()) {
         std::filesystem::create_directories(std::filesystem::path(file).parent_path());
         std::ofstream(file, std::ios::binary) << actual;

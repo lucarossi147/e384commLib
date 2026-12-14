@@ -24,6 +24,9 @@ public:
      *  input, which the original code may not survive (a crash is recorded as "<crashed: signal N>"). */
     void isolated(const std::string &description, const std::function <ErrorCodes_t()> &invoke);
 
+    /*! Records a getter: its return code and the value it returned (as text). */
+    void get(const std::string &description, ErrorCodes_t result, const std::string &value);
+
     /*! Records a line that is not an API call (e.g. a note about what the scenario is about to do). */
     void note(const std::string &text);
 

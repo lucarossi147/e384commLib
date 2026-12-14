@@ -5,7 +5,9 @@
 #include <algorithm>
 #include <cstdio>
 #include <numeric>
+#include <cmath>
 #include <optional>
+#include <tuple>
 
 #include "childprocess.h"
 #include "deviceinspector.h"
@@ -89,6 +91,15 @@ void Recorder::isolated(const std::string &description, const std::function <Err
     }
 }
 
+void Recorder::get(const std::string &description, ErrorCodes_t result, const std::string &value) {
+    char code[16];
+    std::snprintf(code, sizeof(code), "0x%08X", static_cast <unsigned> (result));
+    add(description + " -> " + code + " = " + value);
+    for (auto &message : DeviceInspector::drainMessages(device)) {
+        add("  " + message);
+    }
+}
+
 void Recorder::note(const std::string &text) {
     add("# " + text);
 }
@@ -116,11 +127,17 @@ std::string str(const Measurement_t &m) {
 
 std::string str(bool value) { return value ? "true" : "false"; }
 
+std::string str(const RangedMeasurement_t &r) {
+    return "[" + str(r.min) + ", " + str(r.max) + ", step " + str(r.step) + "][" + std::to_string(r.prefix) + "]" + r.unit;
+}
+
+std::string str(const std::string &text) { return "\"" + text + "\""; }
+
 template <typename T>
 std::string str(const std::vector <T> &values) {
     std::string text;
     for (const auto &v : values) {
-        if constexpr (std::is_same_v <T, uint16_t>) {
+        if constexpr (std::is_integral_v <T> && !std::is_same_v <T, bool>) {
             text += (text.empty() ? "" : ",") + std::to_string(v);
         } else {
             text += (text.empty() ? "" : ",") + str(static_cast <T> (v));
@@ -623,6 +640,418 @@ void miscellaneous(Recorder &r) {
     r.call("sendCommands()", d.sendCommands());
 }
 
+
+/* ---------------------------------------------------------------------------------------------------------------- */
+/*  Scenarios added after the Phase 0 review (docs/research/phase0-oracle-review.md)                              */
+/* ---------------------------------------------------------------------------------------------------------------- */
+
+template <typename T>
+std::string strNested(const std::vector <std::vector <T> > &values) {
+    std::string text;
+    for (const auto &v : values) {
+        text += str(v);
+    }
+    return "{" + text + "}";
+}
+
+/*! Every feature getter: what a GUI reads to build itself */
+void recordFeatures(Recorder &r) {
+    auto &d = r.device;
+    { std::vector <RangedMeasurement_t> v; uint16_t def = 0; const auto e = d.getVCCurrentRanges(v, def); r.get("getVCCurrentRanges", e, str(v) + " default " + std::to_string(def)); }
+    { std::vector <RangedMeasurement_t> v; std::vector <uint16_t> defs; const auto e = d.getVCCurrentRanges(v, defs); r.get("getVCCurrentRanges(per channel defaults)", e, str(defs)); }
+    { std::vector <RangedMeasurement_t> v; uint16_t def = 0; const auto e = d.getVCVoltageRanges(v, def); r.get("getVCVoltageRanges", e, str(v) + " default " + std::to_string(def)); }
+    { std::vector <RangedMeasurement_t> v; uint16_t def = 0; const auto e = d.getCCCurrentRanges(v, def); r.get("getCCCurrentRanges", e, str(v) + " default " + std::to_string(def)); }
+    { std::vector <RangedMeasurement_t> v; uint16_t def = 0; const auto e = d.getCCVoltageRanges(v, def); r.get("getCCVoltageRanges", e, str(v) + " default " + std::to_string(def)); }
+    { std::vector <Measurement_t> v; const auto e = d.getVCCurrentFilters(v); r.get("getVCCurrentFilters", e, str(v)); }
+    { std::vector <Measurement_t> v; const auto e = d.getVCVoltageFilters(v); r.get("getVCVoltageFilters", e, str(v)); }
+    { std::vector <Measurement_t> v; const auto e = d.getCCCurrentFilters(v); r.get("getCCCurrentFilters", e, str(v)); }
+    { std::vector <Measurement_t> v; const auto e = d.getCCVoltageFilters(v); r.get("getCCVoltageFilters", e, str(v)); }
+    { std::vector <Measurement_t> v; const auto e = d.getSamplingRatesFeatures(v); r.get("getSamplingRatesFeatures", e, str(v)); }
+    { std::vector <Measurement_t> v; const auto e = d.getRealSamplingRatesFeatures(v); r.get("getRealSamplingRatesFeatures", e, str(v)); }
+    { std::vector <uint32_t> v; const auto e = d.getClockDividers(v); r.get("getClockDividers", e, str(v)); }
+    { std::vector <ClampingModality_t> v; const auto e = d.getClampingModalitiesFeatures(v); std::vector <int> n(v.begin(), v.end()); r.get("getClampingModalitiesFeatures", e, str(n)); }
+    { uint16_t v = 0, c = 0; const auto e = d.getChannelNumberFeatures(v, c); r.get("getChannelNumberFeatures", e, std::to_string(v) + " " + std::to_string(c)); }
+    { int v = 0, c = 0, g = 0; const auto e = d.getChannelNumberFeatures(v, c, g); r.get("getChannelNumberFeatures(gp)", e, std::to_string(g)); }
+    { uint16_t b = 0; const auto e = d.getBoardsNumberFeatures(b); r.get("getBoardsNumberFeatures", e, std::to_string(b)); }
+    { uint32_t b = 0; const auto e = d.getStimulusBlockSize(b); r.get("getStimulusBlockSize", e, std::to_string(b)); }
+    { uint32_t v = 0; const auto e = d.getMaxProtocolItemsFeature(v); r.get("getMaxProtocolItemsFeature", e, std::to_string(v)); }
+    { RangedMeasurement_t v; const auto e = d.getTimeProtocolRangeFeature(v); r.get("getTimeProtocolRangeFeature", e, str(v)); }
+    { RangedMeasurement_t v; const auto e = d.getFrequencyProtocolRangeFeature(v); r.get("getFrequencyProtocolRangeFeature", e, str(v)); }
+    /*! These two do not check the range index: only valid indexes are asked */
+    for (uint16_t i = 0; i < vcVoltageRanges(d).size(); i++) {
+        RangedMeasurement_t v;
+        const auto e = d.getVoltageProtocolRangeFeature(i, v);
+        r.get("getVoltageProtocolRangeFeature(" + std::to_string(i) + ")", e, str(v));
+    }
+    for (uint16_t i = 0; i < ccCurrentRanges(d).size(); i++) {
+        RangedMeasurement_t v;
+        const auto e = d.getCurrentProtocolRangeFeature(i, v);
+        r.get("getCurrentProtocolRangeFeature(" + std::to_string(i) + ")", e, str(v));
+    }
+    r.get("hasProtocols", d.hasProtocols(), "");
+    r.get("hasProtocolStepFeature", d.hasProtocolStepFeature(), "");
+    r.get("hasProtocolRampFeature", d.hasProtocolRampFeature(), "");
+    r.get("hasProtocolSinFeature", d.hasProtocolSinFeature(), "");
+    r.get("isEpisodic", d.isEpisodic(), "");
+    r.get("hasProperHeaderPackets", d.hasProperHeaderPackets(), "");
+    { std::vector <RangedMeasurement_t> v; const auto e = d.getVoltageHoldTunerFeatures(v); r.get("getVoltageHoldTunerFeatures", e, str(v)); }
+    { std::vector <RangedMeasurement_t> v; const auto e = d.getVoltageHalfFeatures(v); r.get("getVoltageHalfFeatures", e, str(v)); }
+    { std::vector <RangedMeasurement_t> v; const auto e = d.getCurrentHoldTunerFeatures(v); r.get("getCurrentHoldTunerFeatures", e, str(v)); }
+    { std::vector <RangedMeasurement_t> v; const auto e = d.getCurrentHalfFeatures(v); r.get("getCurrentHalfFeatures", e, str(v)); }
+    { std::vector <RangedMeasurement_t> v; RangedMeasurement_t t; const auto e = d.getVoltageRampTunerFeatures(v, t); r.get("getVoltageRampTunerFeatures", e, str(v) + " duration " + str(t)); }
+    { std::vector <RangedMeasurement_t> v; const auto e = d.getLiquidJunctionRangesFeatures(v); r.get("getLiquidJunctionRangesFeatures", e, str(v)); }
+    { RangedMeasurement_t v; const auto e = d.getGateVoltagesFeatures(v); r.get("getGateVoltagesFeatures", e, str(v)); }
+    { RangedMeasurement_t v; const auto e = d.getSourceVoltagesFeatures(v); r.get("getSourceVoltagesFeatures", e, str(v)); }
+    { RangedMeasurement_t v; const auto e = d.getZapFeatures(v); r.get("getZapFeatures", e, str(v)); }
+    { RangedMeasurement_t v; const auto e = d.getOnTimeFeatures(v); r.get("getOnTimeFeatures", e, str(v)); }
+    { RangedMeasurement_t v; const auto e = d.getCoolingFansSpeedRange(v); r.get("getCoolingFansSpeedRange", e, str(v)); }
+    { std::vector <std::string> n; std::vector <RangedMeasurement_t> v; const auto e = d.getTemperatureChannelsFeatures(n, v); r.get("getTemperatureChannelsFeatures", e, str(v)); }
+    { uint32_t v = 0; const auto e = d.getMaxDownsamplingRatioFeature(v); r.get("getMaxDownsamplingRatioFeature", e, std::to_string(v)); }
+    { uint32_t v = 0; const auto e = d.getRxDataBufferSize(v); r.get("getRxDataBufferSize", e, std::to_string(v)); }
+    { uint32_t v = 0; const auto e = d.getCalibrationEepromSize(v); r.get("getCalibrationEepromSize", e, std::to_string(v)); }
+    { ChannelSources_t v, c; const auto e = d.getAvailableChannelsSourcesFeatures(v, c);
+      r.get("getAvailableChannelsSourcesFeatures", e, str(std::vector <int> {v.VoltageFromVoltageClamp, v.CurrentFromVoltageClamp, v.VoltageFromCurrentClamp, v.CurrentFromCurrentClamp, v.VoltageFromDynamicClamp, v.CurrentFromDynamicClamp, v.VoltageFromVoltagePlusDynamicClamp, v.CurrentFromCurrentPlusDynamicClamp})
+             + str(std::vector <int> {c.VoltageFromVoltageClamp, c.CurrentFromVoltageClamp, c.VoltageFromCurrentClamp, c.CurrentFromCurrentClamp, c.VoltageFromDynamicClamp, c.CurrentFromDynamicClamp, c.VoltageFromVoltagePlusDynamicClamp, c.CurrentFromCurrentPlusDynamicClamp})); }
+    { std::vector <std::string> n; std::vector <bool> v; const auto e = d.getCustomFlags(n, v); r.get("getCustomFlags", e, std::to_string(n.size()) + " " + str(v)); for (const auto &x : n) { r.note("flag " + str(x)); } }
+    { std::vector <std::string> n; std::vector <std::vector <std::string> > o; std::vector <uint16_t> v; const auto e = d.getCustomOptions(n, o, v);
+      r.get("getCustomOptions", e, std::to_string(n.size()) + " " + str(v));
+      for (size_t i = 0; i < n.size(); i++) { std::string all; for (const auto &x : (i < o.size() ? o[i] : std::vector <std::string> {})) { all += str(x) + " "; } r.note("option " + str(n[i]) + ": " + all); } }
+    { std::vector <std::string> n; std::vector <RangedMeasurement_t> rg; std::vector <double> v; const auto e = d.getCustomDoubles(n, rg, v);
+      r.get("getCustomDoubles", e, str(rg) + " " + str(v)); for (const auto &x : n) { r.note("double " + str(x)); } }
+    for (int type = 0; type < MessageDispatcher::CompensationTypesNum; type++) {
+        std::vector <std::string> o;
+        const auto e = d.getCompOptionsFeatures(static_cast <MessageDispatcher::CompensationTypes_t> (type), o);
+        std::string all;
+        for (const auto &x : o) { all += str(x) + " "; }
+        r.get("getCompOptionsFeatures(" + std::to_string(type) + ")", e, all);
+    }
+    for (int param = 0; param < MessageDispatcher::CompensationUserParamsNum; param++) {
+        const auto p = static_cast <MessageDispatcher::CompensationUserParams_t> (param);
+        std::vector <RangedMeasurement_t> ranges(channelCount(d));
+        double def = 0.0;
+        const auto e = d.getCompFeatures(p, ranges, def);
+        r.get("getCompFeatures(" + std::to_string(param) + ")", e, (ranges.empty() ? std::string("{}") : str(ranges[0])) + " default " + str(def));
+        r.get("hasCompFeature(" + std::to_string(param) + ")", d.hasCompFeature(p), "");
+        CompensationControl_t c;
+        const auto ec = d.getCompensationControl(p, c);
+        r.get("getCompensationControl(" + std::to_string(param) + ")", ec, str(c.implemented) + " " + str(c.min) + " " + str(c.max) + " " + str(c.minCompensable)
+              + " " + str(c.maxCompensable) + " " + str(c.steps) + " " + str(c.step) + " " + std::to_string(c.decimals) + " " + str(c.value)
+              + " [" + std::to_string(c.prefix) + "]" + c.unit + " " + str(c.name));
+    }
+}
+
+/*! The selection state: what the device reports as currently selected */
+void recordState(Recorder &r) {
+    auto &d = r.device;
+    { ClampingModality_t m; const auto e = d.getClampingModality(m); r.get("getClampingModality", e, std::to_string(m)); }
+    { uint32_t i = 0; const auto e = d.getVCCurrentRangeIdx(i); r.get("getVCCurrentRangeIdx", e, std::to_string(i)); }
+    { uint32_t i = 0; const auto e = d.getVCVoltageRangeIdx(i); r.get("getVCVoltageRangeIdx", e, std::to_string(i)); }
+    { uint32_t i = 0; const auto e = d.getCCCurrentRangeIdx(i); r.get("getCCCurrentRangeIdx", e, std::to_string(i)); }
+    { uint32_t i = 0; const auto e = d.getCCVoltageRangeIdx(i); r.get("getCCVoltageRangeIdx", e, std::to_string(i)); }
+    { RangedMeasurement_t v; const auto e = d.getVoltageRange(v); r.get("getVoltageRange", e, str(v)); }
+    { RangedMeasurement_t v; const auto e = d.getCurrentRange(v); r.get("getCurrentRange", e, str(v)); }
+    { uint32_t i = 0; const auto e = d.getSamplingRateIdx(i); r.get("getSamplingRateIdx", e, std::to_string(i)); }
+    { Measurement_t v; const auto e = d.getSamplingRate(v); r.get("getSamplingRate", e, str(v)); }
+    { uint32_t i = 0; const auto e = d.getVCCurrentFilterIdx(i); r.get("getVCCurrentFilterIdx", e, std::to_string(i)); }
+    { uint32_t i = 0; const auto e = d.getCCVoltageFilterIdx(i); r.get("getCCVoltageFilterIdx", e, std::to_string(i)); }
+    { uint32_t i = 0; const auto e = d.getClockDividerIdx(i); r.get("getClockDividerIdx", e, std::to_string(i)); }
+    { RangedMeasurement_t v; const auto e = d.getLiquidJunctionRange(v); r.get("getLiquidJunctionRange", e, str(v)); }
+    { std::vector <Measurement_t> v; const auto e = d.getVoltageHoldTuner(v); r.get("getVoltageHoldTuner", e, str(v)); }
+    { std::vector <std::vector <double> > m; const auto e = d.getCompValueMatrix(m); r.get("getCompValueMatrix", e, strNested(m)); }
+}
+
+void features(Recorder &r) {
+    auto &d = r.device;
+    r.note("after connect");
+    recordFeatures(r);
+    recordState(r);
+    const auto n = static_cast <uint32_t> (modalities(d).size());
+    for (uint32_t m = 0; m < n; m++) {
+        r.call("setClampingModality(" + std::to_string(m) + ", true, true)", d.setClampingModality(m, true, true));
+        recordState(r);
+        { std::vector <RangedMeasurement_t> v; const auto e = d.getVoltageHoldTunerFeatures(v); r.get("getVoltageHoldTunerFeatures", e, str(v)); }
+        { std::vector <RangedMeasurement_t> v; const auto e = d.getCurrentHoldTunerFeatures(v); r.get("getCurrentHoldTunerFeatures", e, str(v)); }
+    }
+    const auto vcCurrent = vcCurrentRanges(d);
+    for (uint16_t i = 0; i < vcCurrent.size(); i++) {
+        r.call("setVCCurrentRange(" + std::to_string(i) + ", true)", d.setVCCurrentRange(i, true));
+        recordState(r);
+    }
+}
+
+/*! Devices whose stimulus DACs drive blocks of channels (24x: blocks of 8, 32x: blocks of 4) */
+void channelGroups(Recorder &r) {
+    auto &d = r.device;
+    uint32_t block = 1;
+    d.getStimulusBlockSize(block);
+    r.note("stimulus block size " + std::to_string(block));
+    const uint16_t n = channelCount(d);
+    if (block <= 1 || n <= block) {
+        return;
+    }
+    if (const auto vc = modalityIndex(d, VOLTAGE_CLAMP)) {
+        r.call("setClampingModality(VOLTAGE_CLAMP)", d.setClampingModality(*vc, true, true));
+    }
+    const auto ranges = vcVoltageRanges(d);
+    if (ranges.empty()) {
+        return;
+    }
+    const auto range = ranges[0];
+    const auto B = static_cast <uint16_t> (block);
+    /*! A different value on every channel of the first block: which one does the block take? */
+    std::vector <uint16_t> firstBlock = allOf(B);
+    std::vector <Measurement_t> distinct;
+    for (uint16_t i = 0; i < B; i++) {
+        const double fraction = B > 1 ? static_cast <double> (i) / (B - 1) : 0.0;
+        const double steps = std::floor((range.max - range.min) * fraction / range.step);
+        distinct.push_back(measurement(range.min + steps * range.step, range));
+    }
+    r.call("setVoltageHoldTuner(first block, distinct)", d.setVoltageHoldTuner(firstBlock, distinct, true));
+    r.call("setVoltageHoldTuner({last of block}, step)", d.setVoltageHoldTuner({static_cast <uint16_t> (B - 1)}, {measurement(range.step, range)}, true));
+    r.call("setVoltageHoldTuner({last of block, first of next}, min max)",
+           d.setVoltageHoldTuner({static_cast <uint16_t> (B - 1), B}, {measurement(range.min, range), measurement(range.max, range)}, true));
+    for (uint16_t i = 1; i < ranges.size(); i++) {
+        r.call("setVCVoltageRange(" + std::to_string(i) + ", true) re-encodes the stored values", d.setVCVoltageRange(i, true));
+    }
+    r.call("setVCVoltageRange(0, true)", d.setVCVoltageRange(0, true));
+    r.call("setVoltageHalf(first block, distinct)", d.setVoltageHalf(firstBlock, distinct, true));
+    const std::vector <Measurement_t> gains {{1.0, UnitPfxNone, ""}, {1.1, UnitPfxNone, ""}, {0.9, UnitPfxNone, ""}, {1.2, UnitPfxNone, ""}};
+    const std::vector <Measurement_t> offsets {{0.0, UnitPfxMilli, "V"}, {1.0, UnitPfxMilli, "V"}, {-1.0, UnitPfxMilli, "V"}, {2.0, UnitPfxMilli, "V"}};
+    std::vector <Measurement_t> g, o;
+    for (uint16_t i = 0; i < B; i++) {
+        g.push_back(gains[i % gains.size()]);
+        o.push_back(offsets[i % offsets.size()]);
+    }
+    r.call("setCalibVcVoltageGain(first block, distinct)", d.setCalibVcVoltageGain(firstBlock, g, true));
+    r.call("setCalibVcVoltageOffset(first block, distinct)", d.setCalibVcVoltageOffset(firstBlock, o, true));
+    r.call("setCalibVcVoltageGain({last of block, first of next})", d.setCalibVcVoltageGain({static_cast <uint16_t> (B - 1), B}, {gains[1], gains[2]}, true));
+    recordState(r);
+}
+
+/*! Values out of range are clipped and stored: later range switches re-encode the stored value */
+void clipping(Recorder &r) {
+    auto &d = r.device;
+    if (const auto vc = modalityIndex(d, VOLTAGE_CLAMP)) {
+        r.call("setClampingModality(VOLTAGE_CLAMP)", d.setClampingModality(*vc, true, true));
+    }
+    const auto vRanges = vcVoltageRanges(d);
+    for (uint16_t i = 0; i < vRanges.size(); i++) {
+        r.call("setVCVoltageRange(" + std::to_string(i) + ", true)", d.setVCVoltageRange(i, true));
+        const auto above = measurement(vRanges[i].max + 10.0 * vRanges[i].step, vRanges[i]);
+        const auto below = measurement(vRanges[i].min - 10.0 * vRanges[i].step, vRanges[i]);
+        r.call("setVoltageHoldTuner({0}, above max)", d.setVoltageHoldTuner({0}, {above}, true));
+        r.call("setVoltageHalf({0}, below min)", d.setVoltageHalf({0}, {below}, true));
+        r.call("setVCVoltageRange(" + std::to_string((i + 1) % vRanges.size()) + ", true)", d.setVCVoltageRange((i + 1) % vRanges.size(), true));
+        recordState(r);
+    }
+    const auto cc = modalityIndex(d, CURRENT_CLAMP);
+    if (!cc) {
+        return;
+    }
+    r.call("setClampingModality(CURRENT_CLAMP)", d.setClampingModality(*cc, true, true));
+    const auto cRanges = ccCurrentRanges(d);
+    for (uint16_t i = 0; i < cRanges.size(); i++) {
+        r.call("setCCCurrentRange(" + std::to_string(i) + ", true)", d.setCCCurrentRange(i, true));
+        const auto above = measurement(cRanges[i].max + 10.0 * cRanges[i].step, cRanges[i]);
+        r.call("setCurrentHoldTuner({0}, above max)", d.setCurrentHoldTuner({0}, {above}, true));
+        r.call("setCCCurrentRange(" + std::to_string((i + 1) % cRanges.size()) + ", true)", d.setCCCurrentRange((i + 1) % cRanges.size(), true));
+    }
+}
+
+/*! Digital outputs per item and the limits of the sine frequency */
+void protocolDetails(Recorder &r) {
+    auto &d = r.device;
+    if (const auto vc = modalityIndex(d, VOLTAGE_CLAMP)) {
+        r.call("setClampingModality(VOLTAGE_CLAMP)", d.setClampingModality(*vc, true, true));
+    }
+    const auto ranges = vcVoltageRanges(d);
+    if (ranges.empty()) {
+        return;
+    }
+    const auto v = [&](double x) { return measurement(x, ranges[0]); };
+    RangedMeasurement_t time, frequency;
+    d.getTimeProtocolRangeFeature(time);
+    d.getFrequencyProtocolRangeFeature(frequency);
+    const auto t = measurement(std::max(time.step * 1000.0, time.step), time);
+    const auto t0 = measurement(0.0, time);
+    const auto f = [&](double x) { return measurement(x, frequency); };
+    r.call("setVoltageProtocolStructure(3, 2, 1, 0)", d.setVoltageProtocolStructure(3, 2, 1, v(0.0), true));
+    for (const auto &outputs : std::vector <std::vector <uint16_t> > {{0, 1, 2, 3, 4, 15}, {3}, {}}) {
+        r.call("setVoltageProtocolStep(0, digital " + str(outputs) + ")",
+               d.setVoltageProtocolStep(0, 1, 1, false, v(0.0), v(0.0), t, t0, false, outputs));
+    }
+    for (const auto &[f0, f0Step, label] : std::vector <std::tuple <double, double, std::string> > {
+             {frequency.step, 0.0, "f0 smallest"}, {frequency.max + frequency.step, 0.0, "f0 above max"},
+             {frequency.max, frequency.min, "step at min"}, {frequency.max, frequency.min - frequency.step, "step below min"},
+             {frequency.max, -frequency.step, "negative step"}, {0.0, 0.0, "f0 zero"}}) {
+        attempt(r, label.find("above") == std::string::npos && label.find("below") == std::string::npos,
+                "setVoltageProtocolSin(1, " + label + ")",
+                [&] { return d.setVoltageProtocolSin(1, 2, 1, true, v(0.0), v(0.0), v(ranges[0].step), v(0.0), f(f0), f(f0Step), false, {}); });
+    }
+    r.call("startProtocol()", d.startProtocol());
+}
+
+/*! The largest state array a device accepts, and the first one it refuses */
+void stateArrayLimits(Recorder &r) {
+    auto &d = r.device;
+    const Measurement_t ms = {1.0, UnitPfxMilli, "s"};
+    const Measurement_t nA = {1.0, UnitPfxNano, "A"};
+    const auto ranges = vcVoltageRanges(d);
+    const auto volts = ranges.empty() ? RangedMeasurement_t() : ranges[0];
+    for (const int count : {1, 2, 8, 16, 20, 32}) {
+        attempt(r, false, "setStateArrayStructure(" + std::to_string(count) + ", 0, 1 ms)", [&] { return d.setStateArrayStructure(count, 0, ms); });
+        attempt(r, false, "setStateArrayState(" + std::to_string(count - 1) + ")", [&] {
+            return d.setStateArrayState(count - 1, measurement(volts.min, volts), true, ms, 0, nA * -1.0, nA, 0, true, false);
+        });
+        attempt(r, false, "setStateArrayStructure(" + std::to_string(count) + ", initial = count)", [&] { return d.setStateArrayStructure(count, count, ms); });
+    }
+}
+
+/*! Fan speeds across the range (the fan coder switches between a fast and a slow trimmer) and the temperature PID */
+void fansAndTemperature(Recorder &r) {
+    auto &d = r.device;
+    RangedMeasurement_t fans;
+    const auto e = d.getCoolingFansSpeedRange(fans);
+    r.get("getCoolingFansSpeedRange", e, str(fans));
+    const int points = 16;
+    for (int i = 0; i <= points; i++) {
+        const double speed = fans.min + (fans.max - fans.min) * i / points;
+        r.call("setCoolingFansSpeed(" + str(speed) + ")", d.setCoolingFansSpeed(measurement(speed, fans), true));
+    }
+    r.call("setCoolingFansSpeed(0)", d.setCoolingFansSpeed(measurement(0.0, fans), true));
+    r.call("setCoolingFansSpeed(above max)", d.setCoolingFansSpeed(measurement(fans.max + 1000.0, fans), true));
+    PidParams_t pid;
+    pid.proportionalGain = 2.0;
+    pid.integralGain = 0.5;
+    pid.derivativeGain = 0.25;
+    pid.integralAntiWindUp = 10.0;
+    r.call("setTemperatureControlPid(2, 0.5, 0.25, 10)", d.setTemperatureControlPid(pid));
+    r.call("setTemperatureControl(42 C, true)", d.setTemperatureControl({42.0, UnitPfxNone, "C"}, true));
+    std::vector <std::string> names;
+    std::vector <RangedMeasurement_t> channels;
+    d.getTemperatureChannelsFeatures(names, channels);
+    for (const double reading : {30.0, 45.0, 42.0}) {
+        std::vector <Measurement_t> temperatures;
+        for (const auto &c : channels) {
+            temperatures.push_back({reading, c.prefix, c.unit});
+        }
+        attempt(r, !temperatures.empty(), "temperatures read " + str(reading), [&] {
+            DeviceInspector::feedTemperatures(d, temperatures);
+            return Success;
+        });
+    }
+    r.call("setTemperatureControl(42 C, false)", d.setTemperatureControl({42.0, UnitPfxNone, "C"}, false));
+}
+
+/*! Compensations as a user applies them: global enable, per type, values while enabled, in every VC range pair, and CC */
+void compensationsEnabled(Recorder &r) {
+    auto &d = r.device;
+    if (const auto vc = modalityIndex(d, VOLTAGE_CLAMP)) {
+        r.call("setClampingModality(VOLTAGE_CLAMP)", d.setClampingModality(*vc, true, true));
+    }
+    r.call("enableVcCompensations(true)", d.enableVcCompensations(true, true));
+    const auto iRanges = vcCurrentRanges(d);
+    const auto vRanges = vcVoltageRanges(d);
+    for (uint16_t i = 0; i < iRanges.size(); i++) {
+        for (uint16_t v = 0; v < vRanges.size(); v++) {
+            r.call("setVCCurrentRange(" + std::to_string(i) + ")", d.setVCCurrentRange(i, true));
+            r.call("setVCVoltageRange(" + std::to_string(v) + ")", d.setVCVoltageRange(v, true));
+            for (int type = 0; type < MessageDispatcher::VCCompensationsNum; type++) {
+                r.call("enableCompensation({0}, " + std::to_string(type) + ", true)",
+                       d.enableCompensation({0}, static_cast <MessageDispatcher::CompensationTypes_t> (type), {true}, true));
+            }
+            for (int param = 0; param < MessageDispatcher::CompensationUserParamsNum; param++) {
+                const auto p = static_cast <MessageDispatcher::CompensationUserParams_t> (param);
+                CompensationControl_t c;
+                if (d.getCompensationControl(p, c) != Success || !c.implemented) {
+                    continue;
+                }
+                for (const double value : {c.minCompensable, c.maxCompensable}) {
+                    r.call("setCompValues({0}, " + std::to_string(param) + ", " + str(value) + ")", d.setCompValues({0}, p, {value}, true));
+                }
+            }
+            recordState(r);
+        }
+    }
+    r.call("enableVcCompensations(false)", d.enableVcCompensations(false, true));
+    r.call("enableVcCompensations(true)", d.enableVcCompensations(true, true));
+    const auto cc = modalityIndex(d, CURRENT_CLAMP);
+    if (!cc) {
+        return;
+    }
+    r.call("setClampingModality(CURRENT_CLAMP)", d.setClampingModality(*cc, true, true));
+    r.call("enableCcCompensations(true)", d.enableCcCompensations(true, true));
+    for (const auto type : {MessageDispatcher::CompCcCfast, MessageDispatcher::CompBridgeRes}) {
+        r.call("enableCompensation({0}, " + std::to_string(type) + ", true)", d.enableCompensation({0}, type, {true}, true));
+    }
+    for (const auto p : {MessageDispatcher::U_CpCc, MessageDispatcher::U_BrB}) {
+        CompensationControl_t c;
+        if (d.getCompensationControl(p, c) != Success || !c.implemented) {
+            continue;
+        }
+        for (const double value : {c.minCompensable, c.maxCompensable}) {
+            r.call("setCompValues({0}, " + std::to_string(p) + ", " + str(value) + ")", d.setCompValues({0}, p, {value}, true));
+        }
+    }
+    r.call("enableCcCompensations(false)", d.enableCcCompensations(false, true));
+}
+
+/*! A second connection must send exactly what the first one sent */
+void reconnect(Recorder &r) {
+    auto &d = r.device;
+    const auto before = DeviceInspector::coderCount(d);
+    r.call("setVCVoltageRange(0, true)", d.setVCVoltageRange(0, true));
+    for (const auto &line : DeviceInspector::reconnect(d)) {
+        r.note(line);
+    }
+    for (const auto &message : DeviceInspector::drainMessages(d)) {
+        r.note("  " + message);
+    }
+    r.note("coders before " + std::to_string(before) + ", after " + std::to_string(DeviceInspector::coderCount(d)));
+    recordState(r);
+}
+
+/*! Changes queued with applyFlag = false go out together in one message */
+void batching(Recorder &r) {
+    auto &d = r.device;
+    const auto ranges = vcVoltageRanges(d);
+    const auto range = ranges.size() > 1 ? ranges[1] : (ranges.empty() ? RangedMeasurement_t() : ranges[0]);
+    r.call("setVCVoltageRange(1, false)", d.setVCVoltageRange(1, false));
+    r.call("setVoltageHoldTuner({0}, step, false)", d.setVoltageHoldTuner({0}, {measurement(range.step, range)}, false));
+    r.call("setSamplingRate(1, false)", d.setSamplingRate(1, false));
+    r.call("setVCCurrentRange(0, false)", d.setVCCurrentRange(0, false));
+    r.call("turnChannelsOn({0}, true, false)", d.turnChannelsOn({0}, {true}, false));
+    r.call("sendCommands()", d.sendCommands());
+}
+
+/*! The sampling sweep in current clamp (another filter map applies), and after each clock divider */
+void samplingCurrentClampAndDividers(Recorder &r) {
+    auto &d = r.device;
+    std::vector <Measurement_t> rates;
+    d.getSamplingRatesFeatures(rates);
+    const auto sweep = [&] {
+        for (uint16_t i = 0; i < rates.size(); i++) {
+            r.call("setSamplingRate(" + std::to_string(i) + ", true)", d.setSamplingRate(i, true));
+            recordState(r);
+        }
+    };
+    for (const auto modality : {CURRENT_CLAMP, ZERO_CURRENT_CLAMP}) {
+        if (const auto idx = modalityIndex(d, modality)) {
+            r.call("setClampingModality(" + std::to_string(modality) + ")", d.setClampingModality(*idx, true, true));
+            sweep();
+        }
+    }
+    if (const auto vc = modalityIndex(d, VOLTAGE_CLAMP)) {
+        r.call("setClampingModality(VOLTAGE_CLAMP)", d.setClampingModality(*vc, true, true));
+    }
+    std::vector <uint32_t> dividers;
+    d.getClockDividers(dividers);
+    for (uint16_t c = 0; c < dividers.size(); c++) {
+        r.call("setClockDiv(" + std::to_string(c) + ", true)", d.setClockDiv(c, true));
+        sweep();
+    }
+}
+
 }
 
 const std::vector <Scenario> &scenarios() {
@@ -640,6 +1069,16 @@ const std::vector <Scenario> &scenarios() {
         {"board_voltages", boardVoltages},
         {"calibration", calibration},
         {"miscellaneous", miscellaneous},
+        {"features", features},
+        {"channel_groups", channelGroups},
+        {"clipping", clipping},
+        {"protocol_details", protocolDetails},
+        {"state_array_limits", stateArrayLimits},
+        {"fans_and_temperature", fansAndTemperature},
+        {"compensations_enabled", compensationsEnabled},
+        {"reconnect", reconnect},
+        {"batching", batching},
+        {"sampling_current_clamp_and_dividers", samplingCurrentClampAndDividers},
     };
     return list;
 }
