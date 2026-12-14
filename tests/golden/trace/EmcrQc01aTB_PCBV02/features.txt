@@ -1,6 +1,6 @@
 # after connect
 getVCCurrentRanges -> 0x00000000 = {[-10, 10, step 0.00030518509475997192][2]A,[-100, 100, step 0.0030518509475997192][2]A} default 0
-getVCCurrentRanges(per channel defaults) -> 0x00000000 = {0}
+getVCCurrentRanges(per channel defaults) -> 0x00000000 = {0,0,0,0}
 getVCVoltageRanges -> 0x00000000 = {[-500, 500, step 0.125][4]V} default 0
 getCCCurrentRanges -> 0x00050000 = {} default 0
 getCCVoltageRanges -> 0x00050000 = {} default 0
@@ -127,7 +127,7 @@ getCompValueMatrix -> 0x00050000 = {}
 getVoltageHoldTunerFeatures -> 0x00000000 = {[-500, 500, step 0.125][4]V}
 getCurrentHoldTunerFeatures -> 0x00050000 = {}
 setVCCurrentRange(0, true) -> 0x00000000
-  msg trigger 0 reset 0 words 2: 10=0042 11=0053
+  msg trigger 0 reset 0 words 2: 10=0048 11=0053
 getClampingModality -> 0x00000000 = 0
 getVCCurrentRangeIdx -> 0x00000000 = 0
 getVCVoltageRangeIdx -> 0x00000000 = 0
@@ -144,7 +144,7 @@ getLiquidJunctionRange -> 0x00000000 = [-500, 500, step 0.125][4]V
 getVoltageHoldTuner -> 0x00000000 = {0[4]V,0[4]V,0[4]V,0[4]V}
 getCompValueMatrix -> 0x00050000 = {}
 setVCCurrentRange(1, true) -> 0x00000000
-  msg trigger 0 reset 0 words 2: 10=0043 11=0053
+  msg trigger 0 reset 0 words 2: 10=0093 11=0053
 getClampingModality -> 0x00000000 = 0
 getVCCurrentRangeIdx -> 0x00000000 = 1
 getVCVoltageRangeIdx -> 0x00000000 = 0

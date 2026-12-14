@@ -1,1 +1,30 @@
-<aborted: the original code crashed or threw here, see docs/quirks.md>
+setGateVoltages({0}, 0[5]) -> 0x00050000
+setGateVoltages({0}, 0[5]) -> 0x00050000
+setGateVoltages({0}, 0[5]) -> 0x00050000
+setGateVoltages({0}, 0[5]) -> 0x00050000
+[isolated] setGateVoltages({0}, 11[5]) -> 0x00050000
+setSourceVoltages({0}, 0[5]) -> 0x00050000
+setSourceVoltages({0}, 0[5]) -> 0x00050000
+setSourceVoltages({0}, 0[5]) -> 0x00050000
+setSourceVoltages({0}, 0[5]) -> 0x00050000
+[isolated] setSourceVoltages({0}, 11[5]) -> 0x00050000
+setGateVoltages({0}, 0[5]) -> 0x00050000
+setGateVoltages({0}, 0[5]) -> 0x00050000
+setGateVoltages({0}, 0[5]) -> 0x00050000
+setGateVoltages({0}, 0[5]) -> 0x00050000
+[isolated] setGateVoltages({0}, 11[5]) -> 0x00050000
+setSourceVoltages({0}, 0[5]) -> 0x00050000
+setSourceVoltages({0}, 0[5]) -> 0x00050000
+setSourceVoltages({0}, 0[5]) -> 0x00050000
+setSourceVoltages({0}, 0[5]) -> 0x00050000
+[isolated] setSourceVoltages({0}, 11[5]) -> 0x00050000
+[isolated] setGateVoltages({1}, 0[5]) -> 0x00050000
+[isolated] setGateVoltages({1}, 0[5]) -> 0x00050000
+[isolated] setGateVoltages({1}, 0[5]) -> 0x00050000
+[isolated] setGateVoltages({1}, 0[5]) -> 0x00050000
+[isolated] setGateVoltages({1}, 11[5]) -> 0x00050000
+[isolated] setSourceVoltages({1}, 0[5]) -> 0x00050000
+[isolated] setSourceVoltages({1}, 0[5]) -> 0x00050000
+[isolated] setSourceVoltages({1}, 0[5]) -> 0x00050000
+[isolated] setSourceVoltages({1}, 0[5]) -> 0x00050000
+[isolated] setSourceVoltages({1}, 11[5]) -> 0x00050000

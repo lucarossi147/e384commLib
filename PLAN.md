@@ -23,10 +23,10 @@ The original C++ is the reference. Every later step must reproduce its output ex
       Files: `tests/golden/trace/<Class>/<scenario>.txt`. Deterministic, no wall clock.
 - [x] 0.4 `scripts/check` (configure + build + ctest, short failure output) and a
       coverage report (`gcovr`). Record baseline coverage and baseline LOC of `src/devices`.
-- [ ] 0.5 Commit the goldens. Create an empty `tests/golden/ALLOWED_DIFFS.md`.
+- [x] 0.5 Commit the goldens. Create an empty `tests/golden/ALLOWED_DIFFS.md`.
       Ask the `test-skeptic` agent whether the corpus can miss a regression; extend it.
 
-- [ ] 0.5b Close the gaps found by the test-skeptic review (docs/research/phase0-oracle-review.md). Mutation test:
+- [x] 0.5b Close the gaps found by the test-skeptic review (docs/research/phase0-oracle-review.md). Mutation test:
       3 realistic slips in data outside coders went undetected (digital outputs count, fan trimmer constant,
       protocol frequency range); a coder-layout slip was caught. In order:
       - [x] factory: call the real getDeviceType (OK, FTDI, UDB) with stubbed device info for every tuple, id
@@ -42,11 +42,11 @@ The original C++ is the reference. Every later step must reproduce its output ex
       - [x] compensations with global enables, per VC range pair, CC Cfast in current clamp
       - [x] reconnect (second bring-up identical), applyFlag=false batching, sampling in CC and per clock divider
 - [x] 0.6 Decisions on the Phase 0 findings taken by Luca: see `docs/decisions.md` (D1-D8).
-- [ ] 0.6a Apply D2: list the two QC01a devices in `tests/golden/undefined_behaviour.txt`, not compared.
+- [x] 0.6a D2 revised: the root cause is fixed (D9), the two QC01a devices are compared normally.
 - [x] 0.6b Apply D1: per-channel default VC current ranges on the FET and QC01a PCBV02 devices (own commit + ALLOWED_DIFFS).
 - [x] 0.6c Apply D3: bounds checks returning `ErrorValueOutOfRange` (one commit per function + ALLOWED_DIFFS).
-- [ ] 0.6d **Luca**: approve the proposed setVCCurrentRange fix (132e5fb), which also removes the cause behind D2.
-- [ ] 0.6e **Luca**: approve regenerating the goldens (new tests + approved differences), then ALLOWED_DIFFS.md.
+- [x] 0.6d **Luca**: approve the proposed setVCCurrentRange fix (132e5fb), which also removes the cause behind D2.
+- [x] 0.6e **Luca**: approve regenerating the goldens (new tests + approved differences), then ALLOWED_DIFFS.md.
 - [ ] 0.7 RX traces (synthetic frames in, decoded data out) before the "communication and packet params" units.
 - [ ] 0.8 Transport framing traces (Opal Kelly registers, FTDI and UDB packets), same reason.
 

@@ -16,8 +16,8 @@ enableCompensation({3,4}, 0, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 320=0018 321=0000
 enableCompensation({3,4}, 0, false) -> 0x00000000
   msg trigger 0 reset 0 words 2: 320=0000 321=0000
-[isolated] enableCompensation({8}, 0, true) -> <aborted: the original code crashed or threw>
-[isolated] enableCompensation({8}, 0, false) -> <aborted: the original code crashed or threw>
+[isolated] enableCompensation({8}, 0, true) -> 0x00040003
+[isolated] enableCompensation({8}, 0, false) -> 0x00040003
 [isolated] setCompOptions(all, 0, 0) -> 0x00050000
 enableCompensation({}, 1, true) -> 0x00000000
 enableCompensation({}, 1, false) -> 0x00000000
@@ -37,8 +37,8 @@ enableCompensation({3,4}, 1, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 324=0000 325=0018
 enableCompensation({3,4}, 1, false) -> 0x00000000
   msg trigger 0 reset 0 words 2: 324=0000 325=0000
-[isolated] enableCompensation({8}, 1, true) -> <aborted: the original code crashed or threw>
-[isolated] enableCompensation({8}, 1, false) -> <aborted: the original code crashed or threw>
+[isolated] enableCompensation({8}, 1, true) -> 0x00040003
+[isolated] enableCompensation({8}, 1, false) -> 0x00040003
 [isolated] setCompOptions(all, 1, 0) -> 0x00050000
 enableCompensation({}, 2, true) -> 0x00050000
 enableCompensation({}, 2, false) -> 0x00050000
@@ -71,8 +71,8 @@ enableCompensation({3,4}, 3, true) -> 0x00000000
   msg trigger 0 reset 0 words 4: 334=0000 335=0018 354=0000 355=0000
 enableCompensation({3,4}, 3, false) -> 0x00000000
   msg trigger 0 reset 0 words 4: 334=0000 335=0000 354=0000 355=0000
-[isolated] enableCompensation({8}, 3, true) -> <aborted: the original code crashed or threw>
-[isolated] enableCompensation({8}, 3, false) -> <aborted: the original code crashed or threw>
+[isolated] enableCompensation({8}, 3, true) -> 0x00040003
+[isolated] enableCompensation({8}, 3, false) -> 0x00040003
 setCompOptions(all, 3, 0) -> 0x00000000
   msg trigger 0 reset 0 words 2: 340=0000 341=0000
 setCompOptions(all, 3, 1) -> 0x00000000
@@ -109,8 +109,8 @@ enableCompensation({3,4}, 4, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 342=0018 343=0000
 enableCompensation({3,4}, 4, false) -> 0x00000000
   msg trigger 0 reset 0 words 2: 342=0000 343=0000
-[isolated] enableCompensation({8}, 4, true) -> <aborted: the original code crashed or threw>
-[isolated] enableCompensation({8}, 4, false) -> <aborted: the original code crashed or threw>
+[isolated] enableCompensation({8}, 4, true) -> 0x00040003
+[isolated] enableCompensation({8}, 4, false) -> 0x00040003
 [isolated] setCompOptions(all, 4, 0) -> 0x00050000
 enableCompensation({}, 5, true) -> 0x00050000
 enableCompensation({}, 5, false) -> 0x00050000
@@ -193,10 +193,10 @@ setCompValues({3,4}, 0, 3.173828125) -> 0x00000000
   msg trigger 0 reset 0 words 2: 322=0000 323=0000
 [isolated] setCompValues({3,4}, 0, 91) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 2: 322=FF00 323=00FF
-[isolated] setCompValues({8}, 0, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 0, 45) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 0, 3.173828125) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 0, 91) -> <aborted: the original code crashed or threw>
+[isolated] setCompValues({8}, 0, 0) -> 0x00040003
+[isolated] setCompValues({8}, 0, 45) -> 0x00040003
+[isolated] setCompValues({8}, 0, 3.173828125) -> 0x00040003
+[isolated] setCompValues({8}, 0, 91) -> 0x00040003
 [isolated] setCompRanges(all, 1, 0) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 16: 320=0000 321=0000 322=0000 323=0000 324=0000 325=0000 326=0000 327=0000 328=0000 329=0000 330=0000 331=0000 332=0000 333=0000 334=0000 335=0000
 [isolated] setCompRanges(all, 1, 1) -> 0x00000000
@@ -239,10 +239,10 @@ setCompValues({3,4}, 1, 5.15625) -> 0x00000000
   msg trigger 0 reset 0 words 12: 322=0000 323=0000 326=0000 327=0000 328=0000 329=0000 330=0000 331=0000 332=0000 333=0000 334=0000 335=0000
 [isolated] setCompValues({3,4}, 1, 811) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 12: 322=0000 323=0000 326=0000 327=FF00 328=00FF 329=0000 330=0000 331=9C00 332=009C 333=0000 334=0000 335=0000
-[isolated] setCompValues({8}, 1, 5.15625) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 1, 405) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 1, 5.15625) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 1, 811) -> <aborted: the original code crashed or threw>
+[isolated] setCompValues({8}, 1, 5.15625) -> 0x00040003
+[isolated] setCompValues({8}, 1, 405) -> 0x00040003
+[isolated] setCompValues({8}, 1, 5.15625) -> 0x00040003
+[isolated] setCompValues({8}, 1, 811) -> 0x00040003
 [isolated] setCompRanges(all, 2, 0) -> 0x00050000
 [isolated] setCompRanges(all, 2, 1) -> 0x00050000
 [isolated] setCompRanges(all, 2, 2) -> 0x00050000
@@ -282,10 +282,10 @@ setCompValues({3,4}, 2, 0.40000000000000002) -> 0x00000000
   msg trigger 0 reset 0 words 10: 330=0303 331=0303 332=0303 333=0303 334=0000 335=0000 336=0000 337=0000 338=0000 339=0000
 [isolated] setCompValues({3,4}, 2, 497.4848484848485) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 10: 330=0303 331=FF03 332=03FF 333=0303 334=0018 335=0000 336=0000 337=3F00 338=003F 339=0000
-[isolated] setCompValues({8}, 2, 0.0012345679012345679) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 2, 248.24242424242425) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 2, 0.40000000000000002) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 2, 497.4848484848485) -> <aborted: the original code crashed or threw>
+[isolated] setCompValues({8}, 2, 0.0012345679012345679) -> 0x00040003
+[isolated] setCompValues({8}, 2, 248.24242424242425) -> 0x00040003
+[isolated] setCompValues({8}, 2, 0.40000000000000002) -> 0x00040003
+[isolated] setCompValues({8}, 2, 497.4848484848485) -> 0x00040003
 [isolated] setCompRanges(all, 3, 0) -> 0x00050000
 [isolated] setCompRanges(all, 3, 1) -> 0x00050000
 [isolated] setCompRanges(all, 3, 2) -> 0x00050000
@@ -325,10 +325,10 @@ setCompValues({3,4}, 3, 1) -> 0x00000000
   msg trigger 0 reset 0 words 4: 336=0000 337=0000 338=0000 339=0000
 [isolated] setCompValues({3,4}, 3, 201) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 4: 336=0000 337=0100 338=0001 339=0000
-[isolated] setCompValues({8}, 3, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 3, 100) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 3, 1) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 3, 201) -> <aborted: the original code crashed or threw>
+[isolated] setCompValues({8}, 3, 0) -> 0x00040003
+[isolated] setCompValues({8}, 3, 100) -> 0x00040003
+[isolated] setCompValues({8}, 3, 1) -> 0x00040003
+[isolated] setCompValues({8}, 3, 201) -> 0x00040003
 # compensation parameter 4 not implemented
 [isolated] setCompRanges(all, 4, 0) -> 0x00050000
 [isolated] setCompRanges(all, 4, 1) -> 0x00050000
@@ -353,10 +353,10 @@ setCompValues({3,4}, 4, 0) -> 0x00000000
 setCompValues({3,4}, 4, 0) -> 0x00000000
 setCompValues({3,4}, 4, 0) -> 0x00000000
 [isolated] setCompValues({3,4}, 4, 1) -> 0x00000000
-[isolated] setCompValues({8}, 4, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 4, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 4, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 4, 1) -> <aborted: the original code crashed or threw>
+[isolated] setCompValues({8}, 4, 0) -> 0x00040003
+[isolated] setCompValues({8}, 4, 0) -> 0x00040003
+[isolated] setCompValues({8}, 4, 0) -> 0x00040003
+[isolated] setCompValues({8}, 4, 1) -> 0x00040003
 [isolated] setCompRanges(all, 5, 0) -> 0x00050000
 [isolated] setCompRanges(all, 5, 1) -> 0x00050000
 [isolated] setCompRanges(all, 5, 2) -> 0x00050000
@@ -396,10 +396,10 @@ setCompValues({3,4}, 5, 1.0625) -> 0x00000000
   msg trigger 0 reset 0 words 4: 344=0000 345=0000 348=0000 349=0000
 [isolated] setCompValues({3,4}, 5, 1) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 4: 344=0000 345=0000 348=0000 349=0000
-[isolated] setCompValues({8}, 5, 1.0625) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 5, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 5, 1.0625) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 5, 1) -> <aborted: the original code crashed or threw>
+[isolated] setCompValues({8}, 5, 1.0625) -> 0x00040003
+[isolated] setCompValues({8}, 5, 0) -> 0x00040003
+[isolated] setCompValues({8}, 5, 1.0625) -> 0x00040003
+[isolated] setCompValues({8}, 5, 1) -> 0x00040003
 # compensation parameter 6 not implemented
 [isolated] setCompRanges(all, 6, 0) -> 0x00050000
 [isolated] setCompRanges(all, 6, 1) -> 0x00050000
@@ -424,10 +424,10 @@ setCompValues({3,4}, 6, 0) -> 0x00000000
 setCompValues({3,4}, 6, 0) -> 0x00000000
 setCompValues({3,4}, 6, 0) -> 0x00000000
 [isolated] setCompValues({3,4}, 6, 1) -> 0x00000000
-[isolated] setCompValues({8}, 6, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 6, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 6, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 6, 1) -> <aborted: the original code crashed or threw>
+[isolated] setCompValues({8}, 6, 0) -> 0x00040003
+[isolated] setCompValues({8}, 6, 0) -> 0x00040003
+[isolated] setCompValues({8}, 6, 0) -> 0x00040003
+[isolated] setCompValues({8}, 6, 1) -> 0x00040003
 # compensation parameter 7 not implemented
 [isolated] setCompRanges(all, 7, 0) -> 0x00050000
 [isolated] setCompRanges(all, 7, 1) -> 0x00050000
@@ -452,10 +452,10 @@ setCompValues({3,4}, 7, 0) -> 0x00000000
 setCompValues({3,4}, 7, 0) -> 0x00000000
 setCompValues({3,4}, 7, 0) -> 0x00000000
 [isolated] setCompValues({3,4}, 7, 1) -> 0x00000000
-[isolated] setCompValues({8}, 7, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 7, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 7, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 7, 1) -> <aborted: the original code crashed or threw>
+[isolated] setCompValues({8}, 7, 0) -> 0x00040003
+[isolated] setCompValues({8}, 7, 0) -> 0x00040003
+[isolated] setCompValues({8}, 7, 0) -> 0x00040003
+[isolated] setCompValues({8}, 7, 1) -> 0x00040003
 # compensation parameter 8 not implemented
 [isolated] setCompRanges(all, 8, 0) -> 0x00050000
 [isolated] setCompRanges(all, 8, 1) -> 0x00050000
@@ -480,10 +480,10 @@ setCompValues({3,4}, 8, 0) -> 0x00000000
 setCompValues({3,4}, 8, 0) -> 0x00000000
 setCompValues({3,4}, 8, 0) -> 0x00000000
 [isolated] setCompValues({3,4}, 8, 1) -> 0x00000000
-[isolated] setCompValues({8}, 8, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 8, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 8, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 8, 1) -> <aborted: the original code crashed or threw>
+[isolated] setCompValues({8}, 8, 0) -> 0x00040003
+[isolated] setCompValues({8}, 8, 0) -> 0x00040003
+[isolated] setCompValues({8}, 8, 0) -> 0x00040003
+[isolated] setCompValues({8}, 8, 1) -> 0x00040003
 [isolated] setCompRanges(all, 9, 0) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 6: 320=0000 321=0000 322=0000 323=0000 324=0000 325=0000
 [isolated] setCompRanges(all, 9, 1) -> 0x00000000
@@ -526,10 +526,10 @@ setCompValues({3,4}, 9, 3.173828125) -> 0x00000000
   msg trigger 0 reset 0 words 2: 322=0000 323=0000
 [isolated] setCompValues({3,4}, 9, 101) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 2: 322=0000 323=0000
-[isolated] setCompValues({8}, 9, 3.173828125) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 9, 50) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 9, 3.173828125) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 9, 101) -> <aborted: the original code crashed or threw>
+[isolated] setCompValues({8}, 9, 3.173828125) -> 0x00040003
+[isolated] setCompValues({8}, 9, 50) -> 0x00040003
+[isolated] setCompValues({8}, 9, 3.173828125) -> 0x00040003
+[isolated] setCompValues({8}, 9, 101) -> 0x00040003
 # compensation parameter 10 not implemented
 [isolated] setCompRanges(all, 10, 0) -> 0x00050000
 [isolated] setCompRanges(all, 10, 1) -> 0x00050000
@@ -554,10 +554,10 @@ setCompValues({3,4}, 10, 0) -> 0x00000000
 setCompValues({3,4}, 10, 0) -> 0x00000000
 setCompValues({3,4}, 10, 0) -> 0x00000000
 [isolated] setCompValues({3,4}, 10, 1) -> 0x00000000
-[isolated] setCompValues({8}, 10, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 10, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 10, 0) -> <aborted: the original code crashed or threw>
-[isolated] setCompValues({8}, 10, 1) -> <aborted: the original code crashed or threw>
+[isolated] setCompValues({8}, 10, 0) -> 0x00040003
+[isolated] setCompValues({8}, 10, 0) -> 0x00040003
+[isolated] setCompValues({8}, 10, 0) -> 0x00040003
+[isolated] setCompValues({8}, 10, 1) -> 0x00040003
 digitalOffsetCompensation({}, true) -> 0x00040003
 digitalOffsetCompensation({0}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 12=0001 13=00FF

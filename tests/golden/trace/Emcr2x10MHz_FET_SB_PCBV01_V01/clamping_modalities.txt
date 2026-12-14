@@ -1,1 +1,3 @@
-<aborted: the original code crashed or threw here, see docs/quirks.md>
+setClampingModality(0, true, true) -> 0x00000000
+setClampingModality(0, true, true) -> 0x00000000
+[isolated] setClampingModality(1, true, true) -> 0x00040003

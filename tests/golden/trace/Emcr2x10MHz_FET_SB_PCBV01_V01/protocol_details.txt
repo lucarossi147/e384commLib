@@ -1,1 +1,15 @@
-<aborted: the original code crashed or threw here, see docs/quirks.md>
+setClampingModality(VOLTAGE_CLAMP) -> 0x00000000
+setVoltageProtocolStructure(3, 2, 1, 0) -> 0x00000000
+  msg trigger 1 reset 0 words 2: 0=0000 1=0006
+setVoltageProtocolStep(0, digital {0,1,2,3,4,15}) -> 0x00000000
+setVoltageProtocolStep(0, digital {3}) -> 0x00000000
+setVoltageProtocolStep(0, digital {}) -> 0x00000000
+setVoltageProtocolSin(1, f0 smallest) -> 0x00050000
+[isolated] setVoltageProtocolSin(1, f0 above max) -> 0x00050000
+setVoltageProtocolSin(1, step at min) -> 0x00050000
+[isolated] setVoltageProtocolSin(1, step below min) -> 0x00050000
+setVoltageProtocolSin(1, negative step) -> 0x00050000
+setVoltageProtocolSin(1, f0 zero) -> 0x00050000
+startProtocol() -> 0x00000000
+  msg trigger 0 reset 0 words 16: 14=0003 15=0002 16=0001 17=0000 18=0000 19=0000 20=0000 21=0000 22=03E8 23=0000 24=0000 25=0000 26=0000 27=0001 28=0001 29=0000
+  msg trigger 0 reset 0 words 2: 0=0000 1=0002

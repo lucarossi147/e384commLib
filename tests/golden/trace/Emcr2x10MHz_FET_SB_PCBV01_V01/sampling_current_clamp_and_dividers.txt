@@ -1,1 +1,1 @@
-<aborted: the original code crashed or threw here, see docs/quirks.md>
+setClampingModality(VOLTAGE_CLAMP) -> 0x00000000

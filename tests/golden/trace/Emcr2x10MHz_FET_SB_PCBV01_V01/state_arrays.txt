@@ -1,1 +1,8 @@
-<aborted: the original code crashed or threw here, see docs/quirks.md>
+setStateArrayStructure(3, 0, 1 ms) -> 0x00050000
+setStateArrayState(0, max, timeout, trigger, delta) -> 0x00050000
+setStateArrayState(1, max, timeout, trigger, delta) -> 0x00050000
+setStateArrayState(2, max, timeout, trigger, delta) -> 0x00050000
+setStateArrayEnabled(0, true) -> 0x00050000
+setStateArrayEnabled(last, false) -> 0x00050000
+[isolated] setStateArrayEnabled(past the end, true) -> 0x00050000
+startStateArray() -> 0x00050000

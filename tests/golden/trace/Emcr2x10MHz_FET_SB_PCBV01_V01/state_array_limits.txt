@@ -1,1 +1,18 @@
-<aborted: the original code crashed or threw here, see docs/quirks.md>
+[isolated] setStateArrayStructure(1, 0, 1 ms) -> 0x00050000
+[isolated] setStateArrayState(0) -> 0x00050000
+[isolated] setStateArrayStructure(1, initial = count) -> 0x00050000
+[isolated] setStateArrayStructure(2, 0, 1 ms) -> 0x00050000
+[isolated] setStateArrayState(1) -> 0x00050000
+[isolated] setStateArrayStructure(2, initial = count) -> 0x00050000
+[isolated] setStateArrayStructure(8, 0, 1 ms) -> 0x00050000
+[isolated] setStateArrayState(7) -> 0x00050000
+[isolated] setStateArrayStructure(8, initial = count) -> 0x00050000
+[isolated] setStateArrayStructure(16, 0, 1 ms) -> 0x00050000
+[isolated] setStateArrayState(15) -> 0x00050000
+[isolated] setStateArrayStructure(16, initial = count) -> 0x00050000
+[isolated] setStateArrayStructure(20, 0, 1 ms) -> 0x00050000
+[isolated] setStateArrayState(19) -> 0x00050000
+[isolated] setStateArrayStructure(20, initial = count) -> 0x00050000
+[isolated] setStateArrayStructure(32, 0, 1 ms) -> 0x00050000
+[isolated] setStateArrayState(31) -> 0x00050000
+[isolated] setStateArrayStructure(32, initial = count) -> 0x00050000

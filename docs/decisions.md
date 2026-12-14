@@ -26,4 +26,5 @@ The `reviewer` checks that the golden diff contains nothing beyond what the entr
 | D2 (revised) | `EmcrQc01aTB_V01`, `EmcrQc01aTB_ExtVcm_V01` | Root cause found (all-channels `setVCCurrentRange`, see D9): **compare them normally**, no exclusion list. |
 | D3a | D3 changing error codes of calls that already failed | **Keep the old error codes**: the index check runs after the existing checks; only former crashes change. |
 | D3b | `Emcr4PatchClamp_EL07c_artix7_PCBV00_1/2_fw_v01` (4 channels on the 8-channel constructor): compensation calls on channels 4-7 used to send commands | **Accepted**: they are rejected with `ErrorValueOutOfRange`. |
+| D9 | All-channels `setVCCurrentRange(idx)` passed one index for N channels (read past the end with independent ranges) | **Approved fix** (132e5fb): one index per channel. |
 | D10 | Regenerating goldens | Claude regenerates and commits them; Luca reviews. Each regeneration states which tests changed and why, and approved differences go into `tests/golden/ALLOWED_DIFFS.md`. |

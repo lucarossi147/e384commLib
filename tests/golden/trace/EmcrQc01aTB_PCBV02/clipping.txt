@@ -1,11 +1,11 @@
 setClampingModality(VOLTAGE_CLAMP) -> 0x00000000
 setVCVoltageRange(0, true) -> 0x00000000
-  msg trigger 0 reset 0 words 6: 10=0042 11=0053 258=0000 259=0000 260=6720 261=0000
+  msg trigger 0 reset 0 words 6: 10=0048 11=0053 258=0000 259=0000 260=6720 261=0000
 setVoltageHoldTuner({0}, above max) -> 0x8004000B
   msg trigger 0 reset 0 words 2: 258=0FA0 259=0000
 setVoltageHalf({0}, below min) -> 0x00050000
 setVCVoltageRange(0, true) -> 0x00000000
-  msg trigger 0 reset 0 words 6: 10=0042 11=0053 258=0FA0 259=0000 260=6720 261=0000
+  msg trigger 0 reset 0 words 6: 10=0048 11=0053 258=0FA0 259=0000 260=6720 261=0000
 getClampingModality -> 0x00000000 = 0
 getVCCurrentRangeIdx -> 0x00000000 = 0
 getVCVoltageRangeIdx -> 0x00000000 = 0

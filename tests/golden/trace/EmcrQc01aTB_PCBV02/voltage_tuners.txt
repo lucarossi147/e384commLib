@@ -1,6 +1,6 @@
 setClampingModality(VOLTAGE_CLAMP) -> 0x00000000
 setVCVoltageRange(0, true) -> 0x00000000
-  msg trigger 0 reset 0 words 6: 10=0042 11=0053 258=0000 259=0000 260=6720 261=0000
+  msg trigger 0 reset 0 words 6: 10=0048 11=0053 258=0000 259=0000 260=6720 261=0000
 setVoltageHoldTuner({}, {}, true) -> 0x00040003
 setVoltageHoldTuner({}, {}, true) -> 0x00040003
 setVoltageHoldTuner({}, {}, true) -> 0x00040003

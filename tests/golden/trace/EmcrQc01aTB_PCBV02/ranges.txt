@@ -1,1 +1,11 @@
-<aborted: the original code crashed or threw here, see docs/quirks.md>
+setVCCurrentRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 10=0048 11=0053
+setVCCurrentRange(1, true) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 10=0093 11=0053
+[isolated] setVCCurrentRange(2, true) -> 0x00040003
+setVCVoltageRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 6: 10=0093 11=0053 258=0000 259=0000 260=6720 261=0000
+[isolated] setVCVoltageRange(1, true) -> 0x00040003
+[isolated] setCCCurrentRange(0, true) -> 0x00050000
+[isolated] setCCVoltageRange(0, true) -> 0x00050000
+[isolated] setLiquidJunctionRange(0, true) -> 0x00000000

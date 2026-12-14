@@ -131,4 +131,37 @@ getVoltageHoldTuner -> 0x00000000 = {0[4]V,0[4]V,0[4]V,0[4]V}
 getCompValueMatrix -> 0x00050000 = {}
 getVoltageHoldTunerFeatures -> 0x00000000 = {[-500, 500, step 0.125][4]V}
 getCurrentHoldTunerFeatures -> 0x00050000 = {}
-<aborted: the original code crashed or threw here, see docs/quirks.md>
+setVCCurrentRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 10: 10=0090 11=0050 262=0400 263=0400 264=0400 265=0400 266=0000 267=0000 268=0000 269=0000
+getClampingModality -> 0x00000000 = 0
+getVCCurrentRangeIdx -> 0x00000000 = 0
+getVCVoltageRangeIdx -> 0x00000000 = 0
+getCCCurrentRangeIdx -> 0x00050000 = 0
+getCCVoltageRangeIdx -> 0x00050000 = 0
+getVoltageRange -> 0x00000000 = [-500, 500, step 0.125][4]V
+getCurrentRange -> 0x00000000 = [-10, 10, step 0.00030518509475997192][2]A
+getSamplingRateIdx -> 0x00000000 = 5
+getSamplingRate -> 0x00000000 = 0.83333333333333337[7]Hz
+getVCCurrentFilterIdx -> 0x00000000 = 1
+getCCVoltageFilterIdx -> 0x00050000 = 0
+getClockDividerIdx -> 0x00050000 = 4294967295
+getLiquidJunctionRange -> 0x00000000 = [-500, 500, step 0.125][4]V
+getVoltageHoldTuner -> 0x00000000 = {0[4]V,0[4]V,0[4]V,0[4]V}
+getCompValueMatrix -> 0x00050000 = {}
+setVCCurrentRange(1, true) -> 0x00000000
+  msg trigger 0 reset 0 words 10: 10=0093 11=0050 262=0400 263=0400 264=0400 265=0400 266=0000 267=0000 268=0000 269=0000
+getClampingModality -> 0x00000000 = 0
+getVCCurrentRangeIdx -> 0x00000000 = 1
+getVCVoltageRangeIdx -> 0x00000000 = 0
+getCCCurrentRangeIdx -> 0x00050000 = 0
+getCCVoltageRangeIdx -> 0x00050000 = 0
+getVoltageRange -> 0x00000000 = [-500, 500, step 0.125][4]V
+getCurrentRange -> 0x00000000 = [-100, 100, step 0.0030518509475997192][2]A
+getSamplingRateIdx -> 0x00000000 = 5
+getSamplingRate -> 0x00000000 = 0.83333333333333337[7]Hz
+getVCCurrentFilterIdx -> 0x00000000 = 1
+getCCVoltageFilterIdx -> 0x00050000 = 0
+getClockDividerIdx -> 0x00050000 = 4294967295
+getLiquidJunctionRange -> 0x00000000 = [-500, 500, step 0.125][4]V
+getVoltageHoldTuner -> 0x00000000 = {0[4]V,0[4]V,0[4]V,0[4]V}
+getCompValueMatrix -> 0x00050000 = {}
