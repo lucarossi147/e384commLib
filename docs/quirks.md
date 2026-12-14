@@ -24,8 +24,16 @@ The traces record these as they are. Each one is a decision for Luca: keep (bit-
   index; with independent per-channel ranges the loop reads `currentRangeIdx[idx]` past its end. Same cause
   for the crashes left on the FET SB and QC01a PCBV02 devices after D1. Proposed fix in commit 132e5fb.
 - **No bounds checks** (calls with invalid input, recorded as `[isolated] ... <aborted>`):
-  `enableCompensation` with a channel index past the end (224 cases), `setCompValues` with a value above the
-  compensable range (1144 cases: crash or `bad_array_new_length`), `setStateArrayEnabled` past the last channel.
+  `enableCompensation` with a channel index past the end (224 cases), `setCompValues` with a channel index past
+  the end (1144 cases: crash or `bad_array_new_length`), `setStateArrayEnabled` past the last channel.
+  Fixed by D3 (536f9bc).
+- **Value vectors are never checked against the channel list** in the 3-argument overloads (`setVCCurrentRange`,
+  `setCCVoltageRange`, `enableCompensation`, `setCompValues`): a shorter value vector reads past its end.
+  `setCCVoltageRange` also picks per-channel coders from `independentVcCurrentRanges`, the VC-current flag.
+  Not fixed (not part of D3): to decide.
+- **4-channel devices built on the 8-channel constructor**: `Emcr4PatchClamp_EL07c_artix7_PCBV00_1_fw_v01` and
+  `_PCBV00_2_fw_v01` keep coders for 8 channels and set `currentChannelsNum = 4`. Before D3, compensation calls on
+  channels 4-7 encoded and sent commands; now they return `ErrorValueOutOfRange`. To confirm.
 - The traces run every case in a fresh process with address randomization off, so these outcomes are the same
   on every run. Only "aborted" is recorded, not the signal or exception, which depend on the memory layout.
 
@@ -53,6 +61,8 @@ Recorded as `<uninitialized>` in the snapshots: `defaultRsCorrBwIdx` on 64 devic
 
 ## Found while closing the oracle gaps (2026-12-14)
 
+- `setStateArrayState(i, ...)` does not check `i` against `stateMaxNum` (crash at 31 on the 4x10MHz devices and
+  the Opal Kelly load-test fake; recorded isolated).
 - `getVoltageProtocolRangeFeature(i)` and `getCurrentProtocolRangeFeature(i)` do not check `i` (crash past the
   last range). The `features` scenario only asks valid indexes.
 - Mutation check repeated on the new scenarios: digital output count (snapshot), fan trimmer maximum
