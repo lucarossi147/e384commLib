@@ -91,8 +91,8 @@ Emcr2x10MHz_FET_SB_PCBV01_V01::Emcr2x10MHz_FET_SB_PCBV01_V01(std::string di) :
     vcCurrentRangesArray[VCCurrentRange1000nA].step = vcCurrentRangesArray[VCCurrentRange1000nA].max/SHORT_MAX;
     vcCurrentRangesArray[VCCurrentRange1000nA].prefix = UnitPfxNano;
     vcCurrentRangesArray[VCCurrentRange1000nA].unit = "A";
-    defaultVcCurrentRangeIdxs.resize(1);
-    defaultVcCurrentRangeIdxs[0] = VCCurrentRange100nA;
+    /*! One default per channel: the ranges are independent per channel (independentVcCurrentRanges) */
+    defaultVcCurrentRangeIdxs.assign(currentChannelsNum, VCCurrentRange100nA);
 
     /*! Voltage ranges */
     /*! VC */

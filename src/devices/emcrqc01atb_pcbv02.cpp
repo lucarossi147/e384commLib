@@ -96,8 +96,8 @@ EmcrQc01aTB_PCBV02::EmcrQc01aTB_PCBV02(std::string di) :
     vcCurrentRangesArray[VCCurrentRange100nA].step = vcCurrentRangesArray[VCCurrentRange100nA].max/SHORT_MAX;
     vcCurrentRangesArray[VCCurrentRange100nA].prefix = UnitPfxNano;
     vcCurrentRangesArray[VCCurrentRange100nA].unit = "A";
-    defaultVcCurrentRangeIdxs.resize(1);
-    defaultVcCurrentRangeIdxs[0] = VCCurrentRange10nA;
+    /*! One default per channel: the ranges are independent per channel (independentVcCurrentRanges) */
+    defaultVcCurrentRangeIdxs.assign(currentChannelsNum, VCCurrentRange10nA);
 
     /*! Voltage ranges */
     /*! VC */
