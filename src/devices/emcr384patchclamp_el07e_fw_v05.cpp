@@ -1796,6 +1796,9 @@ ErrorCodes_t Emcr384PatchClamp_EL07e_fw_v05::getCompensationEnables(std::vector 
 }
 
 ErrorCodes_t Emcr384PatchClamp_EL07e_fw_v05::enableCompensation(std::vector <uint16_t> channelIndexes, CompensationTypes_t compTypeToEnable, std::vector <bool> onValues, bool applyFlag) {
+    if (!allLessThan(channelIndexes, currentChannelsNum)) {
+        return ErrorValueOutOfRange;
+    }
     switch (compTypeToEnable) {
     case CompCfast:
         if (pipetteCapEnCompensationCoders.size() == 0) {
@@ -1913,6 +1916,9 @@ ErrorCodes_t Emcr384PatchClamp_EL07e_fw_v05::enableCcCompensations(bool enable, 
 }
 
 ErrorCodes_t Emcr384PatchClamp_EL07e_fw_v05::setCompValues(std::vector <uint16_t> channelIndexes, CompensationUserParams_t paramToUpdate, std::vector <double> newParamValues, bool applyFlag) {
+    if (!allLessThan(channelIndexes, currentChannelsNum)) {
+        return ErrorValueOutOfRange;
+    }
     std::string debugString = "";
     // make local copy of the user domain param vectors
     std::vector <std::vector <double> > localCompValueSubMatrix;

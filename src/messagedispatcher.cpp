@@ -2271,6 +2271,9 @@ ErrorCodes_t MessageDispatcher::setStateArrayEnabled(int chIdx, bool enabledFlag
     if (enableStateArrayChannelsCoder.empty()) {
         return ErrorFeatureNotImplemented;
     }
+    if (chIdx < 0 || chIdx >= static_cast <int> (enableStateArrayChannelsCoder.size())) {
+        return ErrorValueOutOfRange;
+    }
     enableStateArrayChannelsCoder[chIdx]->encode(enabledFlag, txStatus);
     return Success;
 }

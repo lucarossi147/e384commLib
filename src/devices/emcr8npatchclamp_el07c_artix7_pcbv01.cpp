@@ -1647,6 +1647,9 @@ ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::getCompensationEnables
 }
 
 ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::enableCompensation(std::vector <uint16_t> channelIndexes, CompensationTypes_t compTypeToEnable, std::vector <bool> onValues, bool applyFlag) {
+    if (!allLessThan(channelIndexes, currentChannelsNum)) {
+        return ErrorValueOutOfRange;
+    }
     switch (compTypeToEnable) {
     case CompCfast:
         if (pipetteCapEnCompensationCoders.size() == 0) {
@@ -1766,6 +1769,9 @@ ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::enableCcCompensations(
 }
 
 ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::setCompValues(std::vector <uint16_t> channelIndexes, CompensationUserParams_t paramToUpdate, std::vector <double> newParamValues, bool applyFlag) {
+    if (!allLessThan(channelIndexes, currentChannelsNum)) {
+        return ErrorValueOutOfRange;
+    }
     std::vector <std::vector <double> > localCompValueSubMatrix;
     localCompValueSubMatrix.resize(channelIndexes.size());
     for (int chIdx = 0; chIdx < channelIndexes.size(); chIdx++) {
