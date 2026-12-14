@@ -1601,9 +1601,6 @@ ErrorCodes_t Emcr384PatchClamp_prot_v01_fw_v02::getCompensationEnables(std::vect
 }
 
 ErrorCodes_t Emcr384PatchClamp_prot_v01_fw_v02::enableCompensation(std::vector <uint16_t> channelIndexes, CompensationTypes_t compTypeToEnable, std::vector <bool> onValues, bool applyFlag) {
-    if (!allChannelsExist(channelIndexes)) {
-        return ErrorValueOutOfRange;
-    }
     switch (compTypeToEnable) {
     case CompCfast:
         if (pipetteCapEnCompensationCoders.size() == 0) {
@@ -1613,6 +1610,10 @@ ErrorCodes_t Emcr384PatchClamp_prot_v01_fw_v02::enableCompensation(std::vector <
             return ErrorCompensationNotEnabled;
         }
 
+        /*! Checked here, after the feature checks, so calls that fail for another reason keep their error */
+        if (!allChannelsExist(channelIndexes)) {
+            return ErrorValueOutOfRange;
+        }
         for (int i = 0; i < channelIndexes.size(); i++) {
             compensationsEnableFlags[CompCfast][channelIndexes[i]] = onValues[i];
             pipetteCapEnCompensationCoders[channelIndexes[i]]->encode(onValues[i], txStatus);
@@ -1627,6 +1628,10 @@ ErrorCodes_t Emcr384PatchClamp_prot_v01_fw_v02::enableCompensation(std::vector <
         } else if (!vcCompensationsActivated) {
             return ErrorCompensationNotEnabled;
         }
+        /*! Checked here, after the feature checks, so calls that fail for another reason keep their error */
+        if (!allChannelsExist(channelIndexes)) {
+            return ErrorValueOutOfRange;
+        }
         for (int i = 0; i < channelIndexes.size(); i++) {
             compensationsEnableFlags[CompCslow][channelIndexes[i]] = onValues[i];
             membraneCapEnCompensationCoders[channelIndexes[i]]->encode(onValues[i], txStatus);
@@ -1640,6 +1645,10 @@ ErrorCodes_t Emcr384PatchClamp_prot_v01_fw_v02::enableCompensation(std::vector <
 
         } else if (!vcCompensationsActivated) {
             return ErrorCompensationNotEnabled;
+        }
+        /*! Checked here, after the feature checks, so calls that fail for another reason keep their error */
+        if (!allChannelsExist(channelIndexes)) {
+            return ErrorValueOutOfRange;
         }
         for (int i = 0; i < channelIndexes.size(); i++) {
             compensationsEnableFlags[CompRsCorr][channelIndexes[i]] = onValues[i];
@@ -1656,6 +1665,10 @@ ErrorCodes_t Emcr384PatchClamp_prot_v01_fw_v02::enableCompensation(std::vector <
         }else if (!vcCompensationsActivated) {
             return ErrorCompensationNotEnabled;
         }
+        /*! Checked here, after the feature checks, so calls that fail for another reason keep their error */
+        if (!allChannelsExist(channelIndexes)) {
+            return ErrorValueOutOfRange;
+        }
         for (int i = 0; i < channelIndexes.size(); i++) {
             compensationsEnableFlags[CompRsPred][channelIndexes[i]] = onValues[i];
             rsPredEnCompensationCoders[channelIndexes[i]]->encode(onValues[i], txStatus);
@@ -1669,6 +1682,10 @@ ErrorCodes_t Emcr384PatchClamp_prot_v01_fw_v02::enableCompensation(std::vector <
 
         } else if (!ccCompensationsActivated) {
             return ErrorCompensationNotEnabled;
+        }
+        /*! Checked here, after the feature checks, so calls that fail for another reason keep their error */
+        if (!allChannelsExist(channelIndexes)) {
+            return ErrorValueOutOfRange;
         }
         for (int i = 0; i < channelIndexes.size(); i++) {
             compensationsEnableFlags[CompCcCfast][channelIndexes[i]] = onValues[i];/*! \todo MPAC, forse mettere anche questi in and a areCcCompsEnabled*/

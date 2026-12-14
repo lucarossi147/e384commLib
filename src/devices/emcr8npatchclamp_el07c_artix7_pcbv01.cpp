@@ -1647,9 +1647,6 @@ ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::getCompensationEnables
 }
 
 ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::enableCompensation(std::vector <uint16_t> channelIndexes, CompensationTypes_t compTypeToEnable, std::vector <bool> onValues, bool applyFlag) {
-    if (!allChannelsExist(channelIndexes)) {
-        return ErrorValueOutOfRange;
-    }
     switch (compTypeToEnable) {
     case CompCfast:
         if (pipetteCapEnCompensationCoders.size() == 0) {
@@ -1659,6 +1656,10 @@ ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::enableCompensation(std
             return ErrorCompensationNotEnabled;
         }
 
+        /*! Checked here, after the feature checks, so calls that fail for another reason keep their error */
+        if (!allChannelsExist(channelIndexes)) {
+            return ErrorValueOutOfRange;
+        }
         for (int i = 0; i < channelIndexes.size(); i++) {
             compensationsEnableFlags[compTypeToEnable][channelIndexes[i]] = onValues[i];
             pipetteCapEnCompensationCoders[channelIndexes[i]]->encode(onValues[i], txStatus);
@@ -1672,6 +1673,10 @@ ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::enableCompensation(std
 
         } else if (!vcCompensationsActivated) {
             return ErrorCompensationNotEnabled;
+        }
+        /*! Checked here, after the feature checks, so calls that fail for another reason keep their error */
+        if (!allChannelsExist(channelIndexes)) {
+            return ErrorValueOutOfRange;
         }
         for (int i = 0; i < channelIndexes.size(); i++) {
             compensationsEnableFlags[compTypeToEnable][channelIndexes[i]] = onValues[i];
@@ -1688,6 +1693,10 @@ ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::enableCompensation(std
             return ErrorCompensationNotEnabled;
         }
 
+        /*! Checked here, after the feature checks, so calls that fail for another reason keep their error */
+        if (!allChannelsExist(channelIndexes)) {
+            return ErrorValueOutOfRange;
+        }
         for (int i = 0; i < channelIndexes.size(); i++) {
             compensationsEnableFlags[compTypeToEnable][channelIndexes[i]] = onValues[i];
             rsCorrEnCompensationCoders[channelIndexes[i]]->encode(onValues[i], txStatus);
@@ -1704,6 +1713,10 @@ ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::enableCompensation(std
             return ErrorCompensationNotEnabled;
         }
 
+        /*! Checked here, after the feature checks, so calls that fail for another reason keep their error */
+        if (!allChannelsExist(channelIndexes)) {
+            return ErrorValueOutOfRange;
+        }
         for (int i = 0; i < channelIndexes.size(); i++) {
             compensationsEnableFlags[compTypeToEnable][channelIndexes[i]] = onValues[i];
             rsPredEnCompensationCoders[channelIndexes[i]]->encode(onValues[i], txStatus);
@@ -1719,6 +1732,10 @@ ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::enableCompensation(std
             return ErrorCompensationNotEnabled;
         }
 
+        /*! Checked here, after the feature checks, so calls that fail for another reason keep their error */
+        if (!allChannelsExist(channelIndexes)) {
+            return ErrorValueOutOfRange;
+        }
         for (int i = 0; i < channelIndexes.size(); i++) {
             compensationsEnableFlags[compTypeToEnable][channelIndexes[i]] = onValues[i];
             pipetteCapCcEnCompensationCoders[channelIndexes[i]]->encode(onValues[i], txStatus);
