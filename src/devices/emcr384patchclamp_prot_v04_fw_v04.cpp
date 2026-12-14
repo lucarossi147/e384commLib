@@ -1648,7 +1648,7 @@ ErrorCodes_t Emcr384PatchClamp_prot_v04_fw_v04::getCompensationEnables(std::vect
 }
 
 ErrorCodes_t Emcr384PatchClamp_prot_v04_fw_v04::enableCompensation(std::vector <uint16_t> channelIndexes, CompensationTypes_t compTypeToEnable, std::vector <bool> onValues, bool applyFlag) {
-    if (!allLessThan(channelIndexes, currentChannelsNum)) {
+    if (!allChannelsExist(channelIndexes)) {
         return ErrorValueOutOfRange;
     }
     switch (compTypeToEnable) {
@@ -1768,7 +1768,7 @@ ErrorCodes_t Emcr384PatchClamp_prot_v04_fw_v04::enableCcCompensations(bool enabl
 }
 
 ErrorCodes_t Emcr384PatchClamp_prot_v04_fw_v04::setCompValues(std::vector <uint16_t> channelIndexes, CompensationUserParams_t paramToUpdate, std::vector <double> newParamValues, bool applyFlag) {
-    if (!allLessThan(channelIndexes, currentChannelsNum)) {
+    if (!allChannelsExist(channelIndexes)) {
         return ErrorValueOutOfRange;
     }
     std::string debugString = "";

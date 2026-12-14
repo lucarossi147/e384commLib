@@ -1742,7 +1742,7 @@ ErrorCodes_t Emcr384PatchClamp_EL07c_prot_v06_fw_v01::getCompensationEnables(std
 }
 
 ErrorCodes_t Emcr384PatchClamp_EL07c_prot_v06_fw_v01::enableCompensation(std::vector <uint16_t> channelIndexes, CompensationTypes_t compTypeToEnable, std::vector <bool> onValues, bool applyFlag) {
-    if (!allLessThan(channelIndexes, currentChannelsNum)) {
+    if (!allChannelsExist(channelIndexes)) {
         return ErrorValueOutOfRange;
     }
     switch (compTypeToEnable) {
@@ -1859,7 +1859,7 @@ ErrorCodes_t Emcr384PatchClamp_EL07c_prot_v06_fw_v01::enableCcCompensations(bool
 }
 
 ErrorCodes_t Emcr384PatchClamp_EL07c_prot_v06_fw_v01::setCompValues(std::vector <uint16_t> channelIndexes, CompensationUserParams_t paramToUpdate, std::vector <double> newParamValues, bool applyFlag) {
-    if (!allLessThan(channelIndexes, currentChannelsNum)) {
+    if (!allChannelsExist(channelIndexes)) {
         return ErrorValueOutOfRange;
     }
     std::string debugString = "";

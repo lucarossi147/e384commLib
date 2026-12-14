@@ -1655,7 +1655,7 @@ ErrorCodes_t EmcrTestBoardEl07ab::getCompensationEnables(std::vector <uint16_t> 
 }
 
 ErrorCodes_t EmcrTestBoardEl07ab::enableCompensation(std::vector <uint16_t> channelIndexes, CompensationTypes_t compTypeToEnable, std::vector <bool> onValues, bool applyFlag) {
-    if (!allLessThan(channelIndexes, currentChannelsNum)) {
+    if (!allChannelsExist(channelIndexes)) {
         return ErrorValueOutOfRange;
     }
     switch (compTypeToEnable) {
@@ -1777,7 +1777,7 @@ ErrorCodes_t EmcrTestBoardEl07ab::enableCcCompensations(bool enable, bool applyF
 }
 
 ErrorCodes_t EmcrTestBoardEl07ab::setCompValues(std::vector <uint16_t> channelIndexes, CompensationUserParams_t paramToUpdate, std::vector <double> newParamValues, bool applyFlag) {
-    if (!allLessThan(channelIndexes, currentChannelsNum)) {
+    if (!allChannelsExist(channelIndexes)) {
         return ErrorValueOutOfRange;
     }
     std::string debugString = "";

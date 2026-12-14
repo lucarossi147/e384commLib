@@ -2338,6 +2338,9 @@ public:
     ErrorCodes_t getCustomDoubles(std::vector <std::string> &customDoubles, std::vector <RangedMeasurement_t> &customDoublesRanges, std::vector <double> &customDoublesDefault);
 
 protected:
+    /*! True if every index names an existing current channel (an empty list is fine: nothing to do) */
+    bool allChannelsExist(const std::vector <uint16_t> &channelIndexes) const;
+
     typedef struct MsgResume {
         uint16_t typeId;
         uint16_t heartbeat;

@@ -1138,6 +1138,10 @@ ErrorCodes_t MessageDispatcher::updateCalibRShuntConductance(std::vector <uint16
     return Success;
 }
 
+bool MessageDispatcher::allChannelsExist(const std::vector <uint16_t> &channelIndexes) const {
+    return std::all_of(channelIndexes.begin(), channelIndexes.end(), [this](uint16_t idx) { return idx < currentChannelsNum; });
+}
+
 ErrorCodes_t MessageDispatcher::setVCCurrentRange(uint16_t currentRangeIdx, bool applyFlag) {
     /*! One index per channel: with independent ranges every channel reads its own entry */
     const std::vector <uint16_t> currentRangeIdxs(allChannelIndexes.size(), currentRangeIdx);

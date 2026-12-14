@@ -1647,7 +1647,7 @@ ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::getCompensationEnables
 }
 
 ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::enableCompensation(std::vector <uint16_t> channelIndexes, CompensationTypes_t compTypeToEnable, std::vector <bool> onValues, bool applyFlag) {
-    if (!allLessThan(channelIndexes, currentChannelsNum)) {
+    if (!allChannelsExist(channelIndexes)) {
         return ErrorValueOutOfRange;
     }
     switch (compTypeToEnable) {
@@ -1769,7 +1769,7 @@ ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::enableCcCompensations(
 }
 
 ErrorCodes_t Emcr8nPatchClamp_EL07c_artix7_PCBV01_fw_v01::setCompValues(std::vector <uint16_t> channelIndexes, CompensationUserParams_t paramToUpdate, std::vector <double> newParamValues, bool applyFlag) {
-    if (!allLessThan(channelIndexes, currentChannelsNum)) {
+    if (!allChannelsExist(channelIndexes)) {
         return ErrorValueOutOfRange;
     }
     std::vector <std::vector <double> > localCompValueSubMatrix;
