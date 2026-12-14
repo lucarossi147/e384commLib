@@ -217,13 +217,13 @@ struct Selection {
     bool valid;
 };
 
-/*! Channel selections: first, last, all, a pair across a group-of-4 boundary, and one past the end (invalid) */
+/*! Channel selections: none, first, last, all, a pair across a group-of-4 boundary, and one past the end (invalid) */
 std::vector <Selection> channelSelections(MessageDispatcher &d) {
     const uint16_t n = channelCount(d);
     if (n == 0) {
         return {{{0}, false}};
     }
-    std::vector <Selection> selections {{{0}, true}, {{static_cast <uint16_t> (n - 1)}, true}, {allOf(n), true}};
+    std::vector <Selection> selections {{{}, true}, {{0}, true}, {{static_cast <uint16_t> (n - 1)}, true}, {allOf(n), true}};
     if (n > 4) {
         selections.push_back({{3, 4}, true});
     }
