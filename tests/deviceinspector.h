@@ -5,6 +5,8 @@
 #include <unordered_map>
 #include <vector>
 
+#include "e384commlib_global.h"
+
 class MessageDispatcher;
 class CommandCoder;
 
@@ -23,6 +25,15 @@ public:
      *  communication threads: memory, variables, device configuration, hardware initialization.
      *  Returns one line per step with its error code. */
     static std::vector <std::string> bringUp(MessageDispatcher &device);
+
+    /*! Frees the connection memory and runs bringUp again, as a reconnect does. */
+    static std::vector <std::string> reconnect(MessageDispatcher &device);
+
+    /*! Number of coders the device owns (must not change across a reconnect). */
+    static size_t coderCount(const MessageDispatcher &device);
+
+    /*! Feeds temperatures to the temperature controller as if they came from the device. */
+    static void feedTemperatures(MessageDispatcher &device, const std::vector <e384CommLib::Measurement_t> &temperatures);
 
     /*! Removes the messages queued for the device since the last drain and renders them, one line per message:
      *  trigger, reset control and every (word index = value) pair, in the order they would be sent. */

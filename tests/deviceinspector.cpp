@@ -349,6 +349,35 @@ std::string DeviceInspector::snapshot(const MessageDispatcher &d) {
     FIELD(spiCommandCoder); FIELD(spiDataLoadCoder); FIELD(customFlagsCoders); FIELD(customOptionsCoders);
     FIELD(customDoublesCoders);
 
+    /*! Added after the Phase 0 review: description data that never reaches a coder */
+    FIELD(protocolFrequencyRange);
+    FIELD(positiveProtocolFrequencyRange);
+    FIELD(digitalOutputsNum);
+    FIELD(stateMaxNum);
+    FIELD(stateWordOffset);
+    FIELD(stateWordsNum);
+    FIELD(clockDividersNum);
+    FIELD(gateVoltageRange);
+    FIELD(sourceVoltageRange);
+    FIELD(gpRanges);
+    FIELD(liquidJunctionRange);
+    FIELD(liquidJunctionResolution);
+    FIELD(liquidJunctionSameRangeAsVcDac);
+    FIELD(subtractLiquidJunctionFromCcFlag);
+    FIELD(calibrationFileRequired);
+    FIELD(compensationOptionStrings);
+    FIELD(customFlagsDefault);
+    FIELD(customOptionsDescriptions);
+    FIELD(customOptionsDefault);
+    FIELD(customDoublesDefault);
+    FIELD(minLiquidJunctionEstimationTimeS);
+    FIELD(minLiquidJunctionTransientTimeS);
+    FIELD(rawDataFilterCutoffFrequency);
+    FIELD(rawDataFilterLowPassFlag);
+    FIELD(maxDownSamplingRatio);
+    FIELD(maxRxRawBytesRead);
+    FIELD(upgradeNotes);
+
     /*! Every coder the constructors created must be one of the named members above, or it is listed here
      *  (with its position in construction order) so nothing escapes the snapshot. */
     put(lines, "coders.size", d.coders.size());
@@ -409,4 +438,20 @@ std::vector <std::string> DeviceInspector::drainMessages(MessageDispatcher &d) {
     }
     d.txMsgBufferReadLength = 0;
     return lines;
+}
+
+std::vector <std::string> DeviceInspector::reconnect(MessageDispatcher &d) {
+    std::vector <std::string> lines {"reconnect deinitializeMemory"};
+    d.deinitializeMemory();
+    const auto again = bringUp(d);
+    lines.insert(lines.end(), again.begin(), again.end());
+    return lines;
+}
+
+size_t DeviceInspector::coderCount(const MessageDispatcher &d) {
+    return d.coders.size();
+}
+
+void DeviceInspector::feedTemperatures(MessageDispatcher &d, const std::vector <Measurement_t> &temperatures) {
+    d.processTemperatureData(temperatures);
 }
