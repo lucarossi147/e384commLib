@@ -41,8 +41,10 @@ The original C++ is the reference. Every later step must reproduce its output ex
       - [ ] fans and temperature control (speeds around the Fast/Slow threshold, PID, synthetic temperatures)
       - [ ] compensations with global enables, per VC range pair, CC Cfast in current clamp
       - [ ] reconnect (second bring-up identical), applyFlag=false batching, sampling in CC and per clock divider
-- [ ] 0.6 **Decision needed (Luca)**: 4 devices have undefined behaviour in the original code (docs/quirks.md);
-      their traces change with the build. Keep, exclude from comparison, or fix as an allowed diff.
+- [x] 0.6 Decisions on the Phase 0 findings taken by Luca: see `docs/decisions.md` (D1-D8).
+- [ ] 0.6a Apply D2: list the two QC01a devices in `tests/golden/undefined_behaviour.txt`, not compared.
+- [ ] 0.6b Apply D1: per-channel default VC current ranges on the FET and QC01a PCBV02 devices (own commit + ALLOWED_DIFFS).
+- [ ] 0.6c Apply D3: bounds checks returning `ErrorValueOutOfRange` (one commit per function + ALLOWED_DIFFS).
 - [ ] 0.7 RX traces (synthetic frames in, decoded data out) before the "communication and packet params" units.
 - [ ] 0.8 Transport framing traces (Opal Kelly registers, FTDI and UDB packets), same reason.
 

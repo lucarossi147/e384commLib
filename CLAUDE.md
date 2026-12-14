@@ -44,6 +44,8 @@ full Rust rewrite (which will also absorb er4commLib). Read `PLAN.md` and
   (its `tests/stubs` and `DeviceInspector` are worth reusing). Work starts from
   `development`.
 
+- Decisions Luca took on specific findings are in `docs/decisions.md`; follow them.
+
 ## Code style (non-negotiable)
 
 - Functional where C++ allows: pure functions that map DB rows to coder configs,

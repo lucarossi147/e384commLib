@@ -10,3 +10,4 @@ Declined review nits go here with the reason.
 - 2026-12-11 0.4: scripts/check (~40 s), coverage 83 % of src/, 44 % of messagedispatcher.cpp; docs/baseline.md (326cb3a).
 - 2026-12-11 0.5: an attempt to skip trace comparison for the 4 devices with undefined behaviour was blocked (it is Luca's call, see 0.6); test-skeptic review running.
 - 2026-12-11 0.5: goldens committed. test-skeptic review: 3 of 3 data mutations outside coders went undetected (a coder-layout mutation was caught); 12 gaps listed in docs/research/phase0-oracle-review.md and PLAN.md 0.5b. ALLOWED_DIFFS.md not created yet (waits for the 0.6 decision). Next: 0.5b.
+- 2026-12-14 0.6: Luca decided D1-D8 (docs/decisions.md). Next: 0.5b (all 12 gaps), then 0.6a-c.
