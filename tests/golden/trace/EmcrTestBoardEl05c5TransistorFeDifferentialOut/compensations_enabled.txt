@@ -1,0 +1,56 @@
+setClampingModality(VOLTAGE_CLAMP) -> 0x00000000
+enableVcCompensations(true) -> 0x00050000
+setVCCurrentRange(0) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 10=0000 11=002E 256=0000 257=0000 260=0000 261=0400 262=0000 263=0000
+setVCVoltageRange(0) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 0=0020 1=0002 256=0000 257=0000 258=0000 259=4000 260=0000 261=0400
+  msg trigger 0 reset 0 words 2: 256=0000 257=0000
+enableCompensation({0}, 0, true) -> 0x00050000
+enableCompensation({0}, 1, true) -> 0x00050000
+enableCompensation({0}, 2, true) -> 0x00050000
+enableCompensation({0}, 3, true) -> 0x00050000
+enableCompensation({0}, 4, true) -> 0x00050000
+enableCompensation({0}, 5, true) -> 0x00050000
+getClampingModality -> 0x00000000 = 0
+getVCCurrentRangeIdx -> 0x00000000 = 0
+getVCVoltageRangeIdx -> 0x00000000 = 0
+getCCCurrentRangeIdx -> 0x00050000 = 0
+getCCVoltageRangeIdx -> 0x00050000 = 0
+getVoltageRange -> 0x00000000 = [-1600, 1600, step 0.0625][4]V
+getCurrentRange -> 0x00000000 = [-100, 100, step 0.0030518509475997192][2]A
+getSamplingRateIdx -> 0x00000000 = 0
+getSamplingRate -> 0x00000000 = 40[7]Hz
+getVCCurrentFilterIdx -> 0x00000000 = 1
+getCCVoltageFilterIdx -> 0x00050000 = 0
+getClockDividerIdx -> 0x00050000 = 4294967295
+getLiquidJunctionRange -> 0x00000000 = [-1600, 1600, step 0.0625][4]V
+getVoltageHoldTuner -> 0x00000000 = {0[4]V}
+getCompValueMatrix -> 0x00050000 = {}
+setVCCurrentRange(1) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 10=0001 11=002E 256=0000 257=0000 260=0000 261=0400 262=0000 263=0000
+setVCVoltageRange(0) -> 0x00000000
+  msg trigger 0 reset 0 words 8: 0=0020 1=0002 256=0000 257=0000 258=0000 259=4000 260=0000 261=0400
+  msg trigger 0 reset 0 words 2: 256=0000 257=0000
+enableCompensation({0}, 0, true) -> 0x00050000
+enableCompensation({0}, 1, true) -> 0x00050000
+enableCompensation({0}, 2, true) -> 0x00050000
+enableCompensation({0}, 3, true) -> 0x00050000
+enableCompensation({0}, 4, true) -> 0x00050000
+enableCompensation({0}, 5, true) -> 0x00050000
+getClampingModality -> 0x00000000 = 0
+getVCCurrentRangeIdx -> 0x00000000 = 1
+getVCVoltageRangeIdx -> 0x00000000 = 0
+getCCCurrentRangeIdx -> 0x00050000 = 0
+getCCVoltageRangeIdx -> 0x00050000 = 0
+getVoltageRange -> 0x00000000 = [-1600, 1600, step 0.0625][4]V
+getCurrentRange -> 0x00000000 = [-1, 1, step 3.0518509475997192e-05][3]A
+getSamplingRateIdx -> 0x00000000 = 0
+getSamplingRate -> 0x00000000 = 40[7]Hz
+getVCCurrentFilterIdx -> 0x00000000 = 1
+getCCVoltageFilterIdx -> 0x00050000 = 0
+getClockDividerIdx -> 0x00050000 = 4294967295
+getLiquidJunctionRange -> 0x00000000 = [-1600, 1600, step 0.0625][4]V
+getVoltageHoldTuner -> 0x00000000 = {0[4]V}
+getCompValueMatrix -> 0x00050000 = {}
+enableVcCompensations(false) -> 0x00050000
+enableVcCompensations(true) -> 0x00050000

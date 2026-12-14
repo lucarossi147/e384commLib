@@ -1,3 +1,5 @@
+turnChannelsOn({}, true) -> 0x00040003
+turnChannelsOn({}, false) -> 0x00040003
 turnChannelsOn({0}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 14=00FF 15=0000
 turnChannelsOn({0}, false) -> 0x00000000
@@ -16,6 +18,8 @@ turnChannelsOn({3,4}, false) -> 0x00000000
   msg trigger 0 reset 0 words 2: 14=0000 15=0000
 [isolated] turnChannelsOn({8}, true) -> 0x00040003
 [isolated] turnChannelsOn({8}, false) -> 0x00040003
+enableStimulus({}, true) -> 0x00040003
+enableStimulus({}, false) -> 0x00040003
 enableStimulus({0}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 12=0000 13=00FF
 enableStimulus({0}, false) -> 0x00000000
@@ -34,6 +38,8 @@ enableStimulus({3,4}, false) -> 0x00000000
   msg trigger 0 reset 0 words 2: 12=0000 13=0000
 [isolated] enableStimulus({8}, true) -> 0x00040003
 [isolated] enableStimulus({8}, false) -> 0x00040003
+turnCalSwOn({}, true) -> 0x00040003
+turnCalSwOn({}, false) -> 0x00040003
 turnCalSwOn({0}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 16=0001 17=00FF
 turnCalSwOn({0}, false) -> 0x00000000
@@ -52,6 +58,8 @@ turnCalSwOn({3,4}, false) -> 0x00000000
   msg trigger 0 reset 0 words 2: 16=0000 17=00FF
 [isolated] turnCalSwOn({8}, true) -> 0x00040003
 [isolated] turnCalSwOn({8}, false) -> 0x00040003
+turnVcSwOn({}, true) -> 0x00040003
+turnVcSwOn({}, false) -> 0x00040003
 turnVcSwOn({0}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 20=00FF 21=0000
 turnVcSwOn({0}, false) -> 0x00000000
@@ -70,6 +78,8 @@ turnVcSwOn({3,4}, false) -> 0x00000000
   msg trigger 0 reset 0 words 2: 20=0000 21=0000
 [isolated] turnVcSwOn({8}, true) -> 0x00040003
 [isolated] turnVcSwOn({8}, false) -> 0x00040003
+turnCcSwOn({}, true) -> 0x00040003
+turnCcSwOn({}, false) -> 0x00040003
 turnCcSwOn({0}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 20=0000 21=0001
 turnCcSwOn({0}, false) -> 0x00000000
@@ -88,6 +98,8 @@ turnCcSwOn({3,4}, false) -> 0x00000000
   msg trigger 0 reset 0 words 2: 20=0000 21=0000
 [isolated] turnCcSwOn({8}, true) -> 0x00040003
 [isolated] turnCcSwOn({8}, false) -> 0x00040003
+enableCcStimulus({}, true) -> 0x00040003
+enableCcStimulus({}, false) -> 0x00040003
 enableCcStimulus({0}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 22=0000 23=0001
 enableCcStimulus({0}, false) -> 0x00000000
@@ -161,6 +173,7 @@ turnCurrentReaderOn(false) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 2: 2=0000 3=0009
 [isolated] setSourceForCurrentChannel(9) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 2: 2=0000 3=0090
+zap({}, max) -> 0x00050000
 zap({0}, max) -> 0x00050000
 zap({7}, max) -> 0x00050000
 zap({0,1,2,3,4,5,6,7}, max) -> 0x00050000

@@ -1,0 +1,45 @@
+getCoolingFansSpeedRange -> 0x00000000 = [0, 5900, step 10][5]rpm
+setCoolingFansSpeed(0) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=3000 3=0000 6=0000 7=0000
+setCoolingFansSpeed(368.75) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=3000 3=0000 6=0000 7=0000
+setCoolingFansSpeed(737.5) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=3000 3=0000 6=0000 7=0000
+setCoolingFansSpeed(1106.25) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=3000 3=0000 6=0000 7=0000
+setCoolingFansSpeed(1475) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=3000 3=0000 6=0000 7=0000
+setCoolingFansSpeed(1843.75) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=3000 3=0000 6=0000 7=0000
+setCoolingFansSpeed(2212.5) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=2000 3=0000 6=0000 7=0000
+setCoolingFansSpeed(2581.25) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=2000 3=0000 6=0000 7=0000
+setCoolingFansSpeed(2950) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=2000 3=0000 6=0000 7=0000
+setCoolingFansSpeed(3318.75) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=2000 3=0000 6=0000 7=0000
+setCoolingFansSpeed(3687.5) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=2000 3=0000 6=0000 7=0033
+setCoolingFansSpeed(4056.25) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=2000 3=0000 6=0000 7=00A5
+setCoolingFansSpeed(4425) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=0000 3=0000 6=0000 7=0000
+setCoolingFansSpeed(4793.75) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=0000 3=0000 6=0000 7=0040
+setCoolingFansSpeed(5162.5) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=0000 3=0000 6=0000 7=0080
+setCoolingFansSpeed(5531.25) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=0000 3=0000 6=0000 7=00C0
+setCoolingFansSpeed(5900) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=0000 3=0000 6=0000 7=00FF
+setCoolingFansSpeed(0) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=3000 3=0000 6=0000 7=0000
+setCoolingFansSpeed(above max) -> 0x00000000
+  msg trigger 0 reset 0 words 4: 2=0000 3=0000 6=0000 7=00FF
+setTemperatureControlPid(2, 0.5, 0.25, 10) -> 0x00000000
+setTemperatureControl(42 C, true) -> 0x00000000
+temperatures read 30 -> 0x00000000
+temperatures read 45 -> 0x00000000
+temperatures read 42 -> 0x00000000
+setTemperatureControl(42 C, false) -> 0x00000000

@@ -2,6 +2,11 @@ setClampingModality(VOLTAGE_CLAMP) -> 0x00000000
 setVCVoltageRange(0, true) -> 0x00000000
   msg trigger 0 reset 0 words 26: 10=0000 11=0001 264=0000 265=0000 266=0000 267=0000 268=0000 269=0000 270=0000 271=0000 288=0400 289=0400 290=0400 291=0400 292=0400 293=0400 294=0400 295=0400 296=0000 297=0000 298=0000 299=0000 300=0000 301=0000 302=0000 303=0000
   msg trigger 0 reset 0 words 10: 350=0000 351=0000 352=0000 353=0000 354=0000 355=0000 356=0000 357=0000 358=0000 359=0000
+setVoltageHoldTuner({}, {}, true) -> 0x00040003
+setVoltageHoldTuner({}, {}, true) -> 0x00040003
+setVoltageHoldTuner({}, {}, true) -> 0x00040003
+setVoltageHoldTuner({}, {}, true) -> 0x00040003
+[isolated] setVoltageHoldTuner({}, {}, true) -> 0x00040003
 setVoltageHoldTuner({0}, {-512[4]V}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 264=F000 265=0000
 setVoltageHoldTuner({0}, {511.875[4]V}, true) -> 0x00000000
@@ -47,6 +52,11 @@ setVoltageHoldTuner({3,4}, {0.125[4]V,0.125[4]V}, true) -> 0x00000000
 [isolated] setVoltageHoldTuner({8}, {0[4]V}, true) -> 0x00040003
 [isolated] setVoltageHoldTuner({8}, {0.125[4]V}, true) -> 0x00040003
 [isolated] setVoltageHoldTuner({8}, {522.875[4]V}, true) -> 0x00040003
+setVoltageHalf({}, {}, true) -> 0x00040003
+setVoltageHalf({}, {}, true) -> 0x00040003
+setVoltageHalf({}, {}, true) -> 0x00040003
+setVoltageHalf({}, {}, true) -> 0x00040003
+[isolated] setVoltageHalf({}, {}, true) -> 0x00040003
 setVoltageHalf({0}, {-512[4]V}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 272=F000 273=0000
 setVoltageHalf({0}, {511.875[4]V}, true) -> 0x00000000
@@ -92,6 +102,11 @@ setVoltageHalf({3,4}, {0.125[4]V,0.125[4]V}, true) -> 0x00000000
 [isolated] setVoltageHalf({8}, {0[4]V}, true) -> 0x00040003
 [isolated] setVoltageHalf({8}, {0.125[4]V}, true) -> 0x00040003
 [isolated] setVoltageHalf({8}, {522.875[4]V}, true) -> 0x00040003
+setLiquidJunctionVoltage({}, {}, true) -> 0x00040003
+setLiquidJunctionVoltage({}, {}, true) -> 0x00040003
+setLiquidJunctionVoltage({}, {}, true) -> 0x00040003
+setLiquidJunctionVoltage({}, {}, true) -> 0x00040003
+[isolated] setLiquidJunctionVoltage({}, {}, true) -> 0x00040003
 setLiquidJunctionVoltage({0}, {-512[4]V}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 350=0000 351=F000
 setLiquidJunctionVoltage({0}, {511.875[4]V}, true) -> 0x00000000

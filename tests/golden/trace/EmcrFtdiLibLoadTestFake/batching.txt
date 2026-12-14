@@ -1,0 +1,7 @@
+setVCVoltageRange(1, false) -> 0x00040003
+setVoltageHoldTuner({0}, step, false) -> 0x00000000
+setSamplingRate(1, false) -> 0x00040003
+setVCCurrentRange(0, false) -> 0x00000000
+turnChannelsOn({0}, true, false) -> 0x00050000
+sendCommands() -> 0x00000000
+  msg trigger 0 reset 0 words 2: 0=001C 1=4001

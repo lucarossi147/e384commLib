@@ -1,0 +1,49 @@
+setClampingModality(VOLTAGE_CLAMP) -> 0x00000000
+setVCVoltageRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 14: 12=0000 13=00FF 258=9C40 259=9C40 260=9C40 261=9C40 270=0400 271=0400 272=0400 273=0400 274=0000 275=0000 276=0000 277=0000
+  msg trigger 0 reset 0 words 4: 6=0000 7=0000 8=0000 9=0000
+setVoltageHoldTuner({0}, above max) -> 0x8004000B
+  msg trigger 0 reset 0 words 2: 258=5DB6 259=9C40
+setVoltageHalf({0}, below min) -> 0x00050000
+setVCVoltageRange(1, true) -> 0x00000000
+  msg trigger 0 reset 0 words 14: 12=0000 13=000F 258=9933 259=9C40 260=9C40 261=9C40 270=0400 271=0400 272=0400 273=0400 274=0000 275=0000 276=0000 277=0000
+  msg trigger 0 reset 0 words 4: 6=0000 7=0000 8=0000 9=0000
+getClampingModality -> 0x00000000 = 0
+getVCCurrentRangeIdx -> 0x00000000 = 0
+getVCVoltageRangeIdx -> 0x00000000 = 1
+getCCCurrentRangeIdx -> 0x00050000 = 0
+getCCVoltageRangeIdx -> 0x00050000 = 0
+getVoltageRange -> 0x00000000 = [-20000, 20000, step 1.28125][4]V
+getCurrentRange -> 0x00000000 = [-100, 100, step 0.0030518509475997192][2]A
+getSamplingRateIdx -> 0x00000000 = 0
+getSamplingRate -> 0x00000000 = 1[7]Hz
+getVCCurrentFilterIdx -> 0x00050000 = 0
+getCCVoltageFilterIdx -> 0x00050000 = 0
+getClockDividerIdx -> 0x00050000 = 4294967295
+getLiquidJunctionRange -> 0x00000000 = [-20000, 20000, step 1.28125][4]V
+getVoltageHoldTuner -> 0x00000000 = {1000.625[4]V,0[4]V,0[4]V,0[4]V}
+getCompValueMatrix -> 0x00050000 = {}
+setVCVoltageRange(1, true) -> 0x00000000
+  msg trigger 0 reset 0 words 14: 12=0000 13=000F 258=9933 259=9C40 260=9C40 261=9C40 270=0400 271=0400 272=0400 273=0400 274=0000 275=0000 276=0000 277=0000
+  msg trigger 0 reset 0 words 4: 6=0000 7=0000 8=0000 9=0000
+setVoltageHoldTuner({0}, above max) -> 0x8004000B
+  msg trigger 0 reset 0 words 2: 258=5F3C 259=9C40
+setVoltageHalf({0}, below min) -> 0x00050000
+setVCVoltageRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 14: 12=0000 13=00FF 258=3881 259=9C40 260=9C40 261=9C40 270=0400 271=0400 272=0400 273=0400 274=0000 275=0000 276=0000 277=0000
+  msg trigger 0 reset 0 words 4: 6=0000 7=0000 8=0000 9=0000
+getClampingModality -> 0x00000000 = 0
+getVCCurrentRangeIdx -> 0x00000000 = 0
+getVCVoltageRangeIdx -> 0x00000000 = 0
+getCCCurrentRangeIdx -> 0x00050000 = 0
+getCCVoltageRangeIdx -> 0x00050000 = 0
+getVoltageRange -> 0x00000000 = [-1000, 1000, step 0.0625][4]V
+getCurrentRange -> 0x00000000 = [-100, 100, step 0.0030518509475997192][2]A
+getSamplingRateIdx -> 0x00000000 = 0
+getSamplingRate -> 0x00000000 = 1[7]Hz
+getVCCurrentFilterIdx -> 0x00050000 = 0
+getCCVoltageFilterIdx -> 0x00050000 = 0
+getClockDividerIdx -> 0x00050000 = 4294967295
+getLiquidJunctionRange -> 0x00000000 = [-1000, 1000, step 0.0625][4]V
+getVoltageHoldTuner -> 0x00000000 = {20013.125[4]V,0[4]V,0[4]V,0[4]V}
+getCompValueMatrix -> 0x00050000 = {}

@@ -1,42 +1,42 @@
 setSamplingRate(0, true) -> 0x00000000
 setSamplingRate(1, true) -> 0x00000000
-  msg trigger 0 reset 0 words 4: 0=00BC 1=000F 10=0040 11=0053
+  msg trigger 0 reset 0 words 4: 0=00BC 1=000F 10=0042 11=0053
 setSamplingRate(2, true) -> 0x00000000
-  msg trigger 0 reset 0 words 4: 0=00BA 1=000F 10=0040 11=0053
+  msg trigger 0 reset 0 words 4: 0=00BA 1=000F 10=0042 11=0053
 setSamplingRate(3, true) -> 0x00000000
-  msg trigger 0 reset 0 words 4: 0=00B8 1=000F 10=0040 11=0053
+  msg trigger 0 reset 0 words 4: 0=00B8 1=000F 10=0042 11=0053
 setSamplingRate(4, true) -> 0x00000000
-  msg trigger 0 reset 0 words 4: 0=00B6 1=000F 10=0040 11=0053
+  msg trigger 0 reset 0 words 4: 0=00B6 1=000F 10=0042 11=0053
 setSamplingRate(5, true) -> 0x00000000
-  msg trigger 0 reset 0 words 4: 0=0074 1=000F 10=0040 11=0050
+  msg trigger 0 reset 0 words 4: 0=0074 1=000F 10=0042 11=0050
 setSamplingRate(6, true) -> 0x00000000
-  msg trigger 0 reset 0 words 4: 0=0072 1=000F 10=0040 11=0050
+  msg trigger 0 reset 0 words 4: 0=0072 1=000F 10=0042 11=0050
 setSamplingRate(7, true) -> 0x00000000
-  msg trigger 0 reset 0 words 4: 0=0030 1=000F 10=0040 11=0050
+  msg trigger 0 reset 0 words 4: 0=0030 1=000F 10=0042 11=0050
 setSamplingRate(8, true) -> 0x00000000
-  msg trigger 0 reset 0 words 4: 0=000A 1=000F 10=0040 11=0050
+  msg trigger 0 reset 0 words 4: 0=000A 1=000F 10=0042 11=0050
 setSamplingRate(9, true) -> 0x00000000
-  msg trigger 0 reset 0 words 4: 0=0008 1=000F 10=0040 11=0050
+  msg trigger 0 reset 0 words 4: 0=0008 1=000F 10=0042 11=0050
 setSamplingRate(10, true) -> 0x00000000
-  msg trigger 0 reset 0 words 4: 0=0006 1=000F 10=0040 11=0050
+  msg trigger 0 reset 0 words 4: 0=0006 1=000F 10=0042 11=0050
 setSamplingRate(11, true) -> 0x00000000
-  msg trigger 0 reset 0 words 4: 0=0004 1=000F 10=0040 11=0050
+  msg trigger 0 reset 0 words 4: 0=0004 1=000F 10=0042 11=0050
 setSamplingRate(12, true) -> 0x00000000
-  msg trigger 0 reset 0 words 4: 0=0002 1=000F 10=0040 11=0050
+  msg trigger 0 reset 0 words 4: 0=0002 1=000F 10=0042 11=0050
 setSamplingRate(13, true) -> 0x00000000
-  msg trigger 0 reset 0 words 4: 0=0000 1=000F 10=0040 11=0050
+  msg trigger 0 reset 0 words 4: 0=0000 1=000F 10=0042 11=0050
 [isolated] setSamplingRate(14, true) -> 0x00000000
 [isolated] setClockDiv(0, true) -> 0x00050000
 [isolated] setVoltageStimulusLpf(0, true) -> 0x00000000
-[isolated]   msg trigger 0 reset 0 words 2: 10=0040 11=0000
+[isolated]   msg trigger 0 reset 0 words 2: 10=0042 11=0000
 [isolated] setCurrentStimulusLpf(0, true) -> 0x00050000
 [isolated] setVoltageStimulusLpf(1, true) -> 0x00000000
-[isolated]   msg trigger 0 reset 0 words 2: 10=0040 11=0050
+[isolated]   msg trigger 0 reset 0 words 2: 10=0042 11=0050
 [isolated] setCurrentStimulusLpf(1, true) -> 0x00050000
 [isolated] setVoltageStimulusLpf(2, true) -> 0x00000000
-[isolated]   msg trigger 0 reset 0 words 2: 10=0040 11=00A0
+[isolated]   msg trigger 0 reset 0 words 2: 10=0042 11=00A0
 [isolated] setCurrentStimulusLpf(2, true) -> 0x00050000
 [isolated] setVoltageStimulusLpf(3, true) -> 0x00040003
 [isolated] setCurrentStimulusLpf(3, true) -> 0x00050000
 setAdcFilter(true) -> 0x00000000
-  msg trigger 0 reset 0 words 2: 10=0040 11=0050
+  msg trigger 0 reset 0 words 2: 10=0042 11=0050

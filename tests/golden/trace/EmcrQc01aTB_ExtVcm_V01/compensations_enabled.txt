@@ -1,0 +1,3 @@
+setClampingModality(VOLTAGE_CLAMP) -> 0x00000000
+enableVcCompensations(true) -> 0x00050000
+<aborted: the original code crashed or threw here, see docs/quirks.md>

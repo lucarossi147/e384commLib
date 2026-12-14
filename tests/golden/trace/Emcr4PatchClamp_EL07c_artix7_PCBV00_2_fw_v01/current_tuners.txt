@@ -5,6 +5,11 @@ setClampingModality(CURRENT_CLAMP) -> 0x00000000
   msg trigger 0 reset 0 words 22: 0=1500 1=0000 2=0000 3=0011 10=0003 11=0000 16=0000 17=0000 20=0000 21=000F 22=0000 23=000F 268=0000 269=0000 270=0000 271=0000 296=0000 297=0000 298=0000 299=0000 304=0000 305=0000
 setCCCurrentRange(0, true) -> 0x00000000
   msg trigger 0 reset 0 words 6: 10=0003 11=0000 268=0000 269=0000 270=0000 271=0000
+setCurrentHoldTuner({}, {}, true) -> 0x00040003
+setCurrentHoldTuner({}, {}, true) -> 0x00040003
+setCurrentHoldTuner({}, {}, true) -> 0x00040003
+setCurrentHoldTuner({}, {}, true) -> 0x00040003
+[isolated] setCurrentHoldTuner({}, {}, true) -> 0x00040003
 setCurrentHoldTuner({0}, {-8000[1]A}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 268=F000 269=0000
 setCurrentHoldTuner({0}, {7998.046875[1]A}, true) -> 0x00000000
@@ -40,6 +45,11 @@ setCurrentHoldTuner({0,1,2,3}, {1.953125[1]A,1.953125[1]A,1.953125[1]A,1.953125[
 [isolated] setCurrentHoldTuner({4}, {0[1]A}, true) -> 0x00040003
 [isolated] setCurrentHoldTuner({4}, {1.953125[1]A}, true) -> 0x00040003
 [isolated] setCurrentHoldTuner({4}, {8018.578125[1]A}, true) -> 0x00040003
+setCurrentHalf({}, {}, true) -> 0x00040003
+setCurrentHalf({}, {}, true) -> 0x00040003
+setCurrentHalf({}, {}, true) -> 0x00040003
+setCurrentHalf({}, {}, true) -> 0x00040003
+[isolated] setCurrentHalf({}, {}, true) -> 0x00040003
 setCurrentHalf({0}, {-8000[1]A}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 276=F000 277=0000
 setCurrentHalf({0}, {7998.046875[1]A}, true) -> 0x00000000
@@ -77,6 +87,11 @@ setCurrentHalf({0,1,2,3}, {1.953125[1]A,1.953125[1]A,1.953125[1]A,1.953125[1]A},
 [isolated] setCurrentHalf({4}, {8018.578125[1]A}, true) -> 0x00040003
 setCCCurrentRange(1, true) -> 0x00000000
   msg trigger 0 reset 0 words 6: 10=0103 11=0000 268=0004 269=0004 270=0004 271=0004
+setCurrentHoldTuner({}, {}, true) -> 0x00040003
+setCurrentHoldTuner({}, {}, true) -> 0x00040003
+setCurrentHoldTuner({}, {}, true) -> 0x00040003
+setCurrentHoldTuner({}, {}, true) -> 0x00040003
+[isolated] setCurrentHoldTuner({}, {}, true) -> 0x00040003
 setCurrentHoldTuner({0}, {-2000[1]A}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 268=F000 269=0004
 setCurrentHoldTuner({0}, {1999.51171875[1]A}, true) -> 0x00000000
@@ -112,6 +127,11 @@ setCurrentHoldTuner({0,1,2,3}, {0.48828125[1]A,0.48828125[1]A,0.48828125[1]A,0.4
 [isolated] setCurrentHoldTuner({4}, {0[1]A}, true) -> 0x00040003
 [isolated] setCurrentHoldTuner({4}, {0.48828125[1]A}, true) -> 0x00040003
 [isolated] setCurrentHoldTuner({4}, {2010.51171875[1]A}, true) -> 0x00040003
+setCurrentHalf({}, {}, true) -> 0x00040003
+setCurrentHalf({}, {}, true) -> 0x00040003
+setCurrentHalf({}, {}, true) -> 0x00040003
+setCurrentHalf({}, {}, true) -> 0x00040003
+[isolated] setCurrentHalf({}, {}, true) -> 0x00040003
 setCurrentHalf({0}, {-2000[1]A}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 276=F000 277=0001
 setCurrentHalf({0}, {1999.51171875[1]A}, true) -> 0x00000000

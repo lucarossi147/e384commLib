@@ -1,0 +1,26 @@
+getCoolingFansSpeedRange -> 0x00050000 = [0, 0, step 0][5]
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(0) -> 0x00050000
+setCoolingFansSpeed(above max) -> 0x00050000
+setTemperatureControlPid(2, 0.5, 0.25, 10) -> 0x00050000
+setTemperatureControl(42 C, true) -> 0x00050000
+[isolated] temperatures read 30 -> 0x00000000
+[isolated] temperatures read 45 -> 0x00000000
+[isolated] temperatures read 42 -> 0x00000000
+setTemperatureControl(42 C, false) -> 0x00050000

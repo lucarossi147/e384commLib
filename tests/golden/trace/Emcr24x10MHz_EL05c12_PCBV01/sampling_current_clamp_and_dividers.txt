@@ -1,0 +1,1 @@
+setClampingModality(VOLTAGE_CLAMP) -> 0x00000000

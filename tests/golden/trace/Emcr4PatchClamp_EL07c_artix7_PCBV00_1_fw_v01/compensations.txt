@@ -1,3 +1,5 @@
+enableCompensation({}, 0, true) -> 0x00000000
+enableCompensation({}, 0, false) -> 0x00000000
 enableCompensation({0}, 0, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 304=0001 305=0000
 enableCompensation({0}, 0, false) -> 0x00000000
@@ -13,6 +15,8 @@ enableCompensation({0,1,2,3}, 0, false) -> 0x00000000
 [isolated] enableCompensation({4}, 0, true) -> <aborted: the original code crashed or threw>
 [isolated] enableCompensation({4}, 0, false) -> <aborted: the original code crashed or threw>
 [isolated] setCompOptions(all, 0, 0) -> 0x00050000
+enableCompensation({}, 1, true) -> 0x00000000
+enableCompensation({}, 1, false) -> 0x00000000
 enableCompensation({0}, 1, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 310=0001 311=0000
 enableCompensation({0}, 1, false) -> 0x00000000
@@ -28,6 +32,8 @@ enableCompensation({0,1,2,3}, 1, false) -> 0x00000000
 [isolated] enableCompensation({4}, 1, true) -> <aborted: the original code crashed or threw>
 [isolated] enableCompensation({4}, 1, false) -> <aborted: the original code crashed or threw>
 [isolated] setCompOptions(all, 1, 0) -> 0x00050000
+enableCompensation({}, 2, true) -> 0x00050000
+enableCompensation({}, 2, false) -> 0x00050000
 enableCompensation({0}, 2, true) -> 0x00050000
 enableCompensation({0}, 2, false) -> 0x00050000
 enableCompensation({3}, 2, true) -> 0x00050000
@@ -37,6 +43,8 @@ enableCompensation({0,1,2,3}, 2, false) -> 0x00050000
 [isolated] enableCompensation({4}, 2, true) -> 0x00050000
 [isolated] enableCompensation({4}, 2, false) -> 0x00050000
 [isolated] setCompOptions(all, 2, 0) -> 0x00050000
+enableCompensation({}, 3, true) -> 0x00000000
+enableCompensation({}, 3, false) -> 0x00000000
 enableCompensation({0}, 3, true) -> 0x00000000
   msg trigger 0 reset 0 words 4: 284=0000 285=0000 320=0000 321=0001
 enableCompensation({0}, 3, false) -> 0x00000000
@@ -61,6 +69,8 @@ setCompOptions(all, 3, 3) -> 0x00000000
   msg trigger 0 reset 0 words 2: 326=4444 327=1111
 [isolated] setCompOptions(all, 3, 4) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 2: 326=5555 327=1111
+enableCompensation({}, 4, true) -> 0x00000000
+enableCompensation({}, 4, false) -> 0x00000000
 enableCompensation({0}, 4, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 328=0001 329=0000
 enableCompensation({0}, 4, false) -> 0x00000000
@@ -76,6 +86,8 @@ enableCompensation({0,1,2,3}, 4, false) -> 0x00000000
 [isolated] enableCompensation({4}, 4, true) -> <aborted: the original code crashed or threw>
 [isolated] enableCompensation({4}, 4, false) -> <aborted: the original code crashed or threw>
 [isolated] setCompOptions(all, 4, 0) -> 0x00050000
+enableCompensation({}, 5, true) -> 0x00050000
+enableCompensation({}, 5, false) -> 0x00050000
 enableCompensation({0}, 5, true) -> 0x00050000
 enableCompensation({0}, 5, false) -> 0x00050000
 enableCompensation({3}, 5, true) -> 0x00050000
@@ -85,6 +97,8 @@ enableCompensation({0,1,2,3}, 5, false) -> 0x00050000
 [isolated] enableCompensation({4}, 5, true) -> 0x00050000
 [isolated] enableCompensation({4}, 5, false) -> 0x00050000
 [isolated] setCompOptions(all, 5, 0) -> 0x00050000
+enableCompensation({}, 6, true) -> 0x0004000C
+enableCompensation({}, 6, false) -> 0x0004000C
 enableCompensation({0}, 6, true) -> 0x0004000C
 enableCompensation({0}, 6, false) -> 0x0004000C
 enableCompensation({3}, 6, true) -> 0x0004000C
@@ -94,6 +108,8 @@ enableCompensation({0,1,2,3}, 6, false) -> 0x0004000C
 [isolated] enableCompensation({4}, 6, true) -> 0x0004000C
 [isolated] enableCompensation({4}, 6, false) -> 0x0004000C
 [isolated] setCompOptions(all, 6, 0) -> 0x00050000
+enableCompensation({}, 7, true) -> 0x00050000
+enableCompensation({}, 7, false) -> 0x00050000
 enableCompensation({0}, 7, true) -> 0x00050000
 enableCompensation({0}, 7, false) -> 0x00050000
 enableCompensation({3}, 7, true) -> 0x00050000
@@ -109,6 +125,10 @@ enableCompensation({0,1,2,3}, 7, false) -> 0x00050000
 [isolated]   msg trigger 0 reset 0 words 6: 304=0000 305=0000 306=0000 307=0000 308=0000 309=0055
 [isolated] setCompRanges(all, 0, 2) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 6: 304=0000 305=0000 306=0000 307=0000 308=0000 309=00FF
+setCompValues({}, 0, 0.19999999999999984) -> 0x00000000
+setCompValues({}, 0, 52.799999999999947) -> 0x00000000
+setCompValues({}, 0, 0.19999999999999984) -> 0x00000000
+[isolated] setCompValues({}, 0, 106.59999999999989) -> 0x00000000
 setCompValues({0}, 0, 0.19999999999999984) -> 0x00000000
   msg trigger 0 reset 0 words 4: 304=0000 305=0000 308=0000 309=0000
 setCompValues({0}, 0, 52.799999999999947) -> 0x00000000
@@ -147,6 +167,10 @@ setCompValues({0,1,2,3}, 0, 0.19999999999999984) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 10: 310=0000 311=0000 312=0000 313=0000 314=0000 315=0055 316=0303 317=0303 320=0000 321=0000
 [isolated] setCompRanges(all, 1, 2) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 10: 310=0000 311=0000 312=0000 313=0000 314=0000 315=00AA 316=0F0F 317=0F0F 320=0000 321=0000
+setCompValues({}, 1, 0.29183604336043362) -> 0x00000000
+setCompValues({}, 1, 269.00813008130081) -> 0x00000000
+setCompValues({}, 1, 0.29183604336043362) -> 0x00000000
+[isolated] setCompValues({}, 1, 539.01626016260161) -> 0x00000000
 setCompValues({0}, 1, 0.29183604336043362) -> 0x00000000
   msg trigger 0 reset 0 words 8: 310=0000 311=0000 314=0000 315=0000 316=0000 317=0000 320=0000 321=0000
 setCompValues({0}, 1, 269.00813008130081) -> 0x00000000
@@ -185,6 +209,10 @@ setCompValues({0,1,2,3}, 1, 0.29183604336043362) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 6: 316=0000 317=0000 320=000F 321=0000 322=0000 323=0000
 [isolated] setCompRanges(all, 2, 2) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 6: 316=0202 317=0202 320=0000 321=0000 322=0000 323=0000
+setCompValues({}, 2, 0.0018586798839458415) -> 0x00000000
+setCompValues({}, 2, 4386.0243760882177) -> 0x00000000
+setCompValues({}, 2, 0.40000000000000002) -> 0x00000000
+[isolated] setCompValues({}, 2, 8773.0487521764353) -> 0x00000000
 setCompValues({0}, 2, 0.0018586798839458415) -> 0x00000000
   msg trigger 0 reset 0 words 6: 316=0000 317=0000 320=0000 321=0000 322=0000 323=0000
 setCompValues({0}, 2, 4386.0243760882177) -> 0x00000000
@@ -220,6 +248,10 @@ setCompValues({0,1,2,3}, 2, 0.40000000000000002) -> 0x00000000
 [isolated] setCompRanges(all, 3, 0) -> 0x00050000
 [isolated] setCompRanges(all, 3, 1) -> 0x00050000
 [isolated] setCompRanges(all, 3, 2) -> 0x00050000
+setCompValues({}, 3, 0) -> 0x00000000
+setCompValues({}, 3, 100) -> 0x00000000
+setCompValues({}, 3, 1) -> 0x00000000
+[isolated] setCompValues({}, 3, 201) -> 0x00000000
 setCompValues({0}, 3, 0) -> 0x00000000
   msg trigger 0 reset 0 words 2: 322=0000 323=0000
 setCompValues({0}, 3, 100) -> 0x00000000
@@ -256,6 +288,10 @@ setCompValues({0,1,2,3}, 3, 1) -> 0x00000000
 [isolated] setCompRanges(all, 4, 0) -> 0x00050000
 [isolated] setCompRanges(all, 4, 1) -> 0x00050000
 [isolated] setCompRanges(all, 4, 2) -> 0x00050000
+setCompValues({}, 4, 0) -> 0x00000000
+setCompValues({}, 4, 0) -> 0x00000000
+setCompValues({}, 4, 0) -> 0x00000000
+[isolated] setCompValues({}, 4, 1) -> 0x00000000
 setCompValues({0}, 4, 0) -> 0x00050000
 setCompValues({0}, 4, 0) -> 0x00050000
 setCompValues({0}, 4, 0) -> 0x00050000
@@ -275,6 +311,10 @@ setCompValues({0,1,2,3}, 4, 0) -> 0x00050000
 [isolated] setCompRanges(all, 5, 0) -> 0x00050000
 [isolated] setCompRanges(all, 5, 1) -> 0x00050000
 [isolated] setCompRanges(all, 5, 2) -> 0x00050000
+setCompValues({}, 5, 1.0625) -> 0x00000000
+setCompValues({}, 5, -0.75) -> 0x00000000
+setCompValues({}, 5, 1.0625) -> 0x00000000
+[isolated] setCompValues({}, 5, -0.5) -> 0x00000000
 setCompValues({0}, 5, 1.0625) -> 0x00000000
   msg trigger 0 reset 0 words 4: 328=0000 329=0000 332=0000 333=0000
 setCompValues({0}, 5, -0.75) -> 0x00000000
@@ -311,6 +351,10 @@ setCompValues({0,1,2,3}, 5, 1.0625) -> 0x00000000
 [isolated] setCompRanges(all, 6, 0) -> 0x00050000
 [isolated] setCompRanges(all, 6, 1) -> 0x00050000
 [isolated] setCompRanges(all, 6, 2) -> 0x00050000
+setCompValues({}, 6, 0) -> 0x00000000
+setCompValues({}, 6, 0) -> 0x00000000
+setCompValues({}, 6, 0) -> 0x00000000
+[isolated] setCompValues({}, 6, 1) -> 0x00000000
 setCompValues({0}, 6, 0) -> 0x00050000
 setCompValues({0}, 6, 0) -> 0x00050000
 setCompValues({0}, 6, 0) -> 0x00050000
@@ -331,6 +375,10 @@ setCompValues({0,1,2,3}, 6, 0) -> 0x00050000
 [isolated] setCompRanges(all, 7, 0) -> 0x00050000
 [isolated] setCompRanges(all, 7, 1) -> 0x00050000
 [isolated] setCompRanges(all, 7, 2) -> 0x00050000
+setCompValues({}, 7, 0) -> 0x00000000
+setCompValues({}, 7, 0) -> 0x00000000
+setCompValues({}, 7, 0) -> 0x00000000
+[isolated] setCompValues({}, 7, 1) -> 0x00000000
 setCompValues({0}, 7, 0) -> 0x00050000
 setCompValues({0}, 7, 0) -> 0x00050000
 setCompValues({0}, 7, 0) -> 0x00050000
@@ -351,6 +399,10 @@ setCompValues({0,1,2,3}, 7, 0) -> 0x00050000
 [isolated] setCompRanges(all, 8, 0) -> 0x00050000
 [isolated] setCompRanges(all, 8, 1) -> 0x00050000
 [isolated] setCompRanges(all, 8, 2) -> 0x00050000
+setCompValues({}, 8, 0) -> 0x00000000
+setCompValues({}, 8, 0) -> 0x00000000
+setCompValues({}, 8, 0) -> 0x00000000
+[isolated] setCompValues({}, 8, 1) -> 0x00000000
 setCompValues({0}, 8, 0) -> 0x00050000
 setCompValues({0}, 8, 0) -> 0x00050000
 setCompValues({0}, 8, 0) -> 0x00050000
@@ -373,6 +425,10 @@ setCompValues({0,1,2,3}, 8, 0) -> 0x00050000
 [isolated]   msg trigger 0 reset 0 words 6: 304=0000 305=0000 306=0000 307=0000 308=0000 309=0055
 [isolated] setCompRanges(all, 9, 2) -> 0x00000000
 [isolated]   msg trigger 0 reset 0 words 6: 304=0000 305=0000 306=0000 307=0000 308=0000 309=00FF
+setCompValues({}, 9, 3.0000000000000009) -> 0x00000000
+setCompValues({}, 9, 285.39999999999981) -> 0x00000000
+setCompValues({}, 9, 3.0000000000000009) -> 0x00000000
+[isolated] setCompValues({}, 9, 571.79999999999961) -> 0x00000000
 setCompValues({0}, 9, 3.0000000000000009) -> 0x00000000
   msg trigger 0 reset 0 words 4: 304=0000 305=0000 308=0000 309=0000
 setCompValues({0}, 9, 285.39999999999981) -> 0x00000000
@@ -409,6 +465,10 @@ setCompValues({0,1,2,3}, 9, 3.0000000000000009) -> 0x00000000
 [isolated] setCompRanges(all, 10, 0) -> 0x00050000
 [isolated] setCompRanges(all, 10, 1) -> 0x00050000
 [isolated] setCompRanges(all, 10, 2) -> 0x00050000
+setCompValues({}, 10, 0) -> 0x00000000
+setCompValues({}, 10, 0) -> 0x00000000
+setCompValues({}, 10, 0) -> 0x00000000
+[isolated] setCompValues({}, 10, 1) -> 0x00000000
 setCompValues({0}, 10, 0) -> 0x00050000
 setCompValues({0}, 10, 0) -> 0x00050000
 setCompValues({0}, 10, 0) -> 0x00050000
@@ -425,6 +485,7 @@ setCompValues({0,1,2,3}, 10, 0) -> 0x00050000
 [isolated] setCompValues({4}, 10, 0) -> 0x00050000
 [isolated] setCompValues({4}, 10, 0) -> 0x00050000
 [isolated] setCompValues({4}, 10, 1) -> 0x00050000
+digitalOffsetCompensation({}, true) -> 0x00040003
 digitalOffsetCompensation({0}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 12=0001 13=000F
 digitalOffsetCompensation({3}, true) -> 0x00000000

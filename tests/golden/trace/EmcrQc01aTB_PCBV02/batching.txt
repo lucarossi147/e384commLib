@@ -1,0 +1,4 @@
+setVCVoltageRange(1, false) -> 0x00040003
+setVoltageHoldTuner({0}, step, false) -> 0x00000000
+setSamplingRate(1, false) -> 0x00000000
+<aborted: the original code crashed or threw here, see docs/quirks.md>

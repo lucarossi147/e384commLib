@@ -1,0 +1,45 @@
+getCoolingFansSpeedRange -> 0x00000000 = [0, 5800, step 10][5]rpm
+setCoolingFansSpeed(0) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0300 5=0000
+setCoolingFansSpeed(362.5) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0300 5=0000
+setCoolingFansSpeed(725) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0300 5=0000
+setCoolingFansSpeed(1087.5) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0300 5=0000
+setCoolingFansSpeed(1450) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0300 5=0000
+setCoolingFansSpeed(1812.5) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000
+setCoolingFansSpeed(2175) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000
+setCoolingFansSpeed(2537.5) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000
+setCoolingFansSpeed(2900) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000
+setCoolingFansSpeed(3262.5) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0020 5=0000
+setCoolingFansSpeed(3625) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0040 5=0000
+setCoolingFansSpeed(3987.5) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0060 5=0000
+setCoolingFansSpeed(4350) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0080 5=0000
+setCoolingFansSpeed(4712.5) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=00A0 5=0000
+setCoolingFansSpeed(5075) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=00C0 5=0000
+setCoolingFansSpeed(5437.5) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=00E0 5=0000
+setCoolingFansSpeed(5800) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=00FF 5=0000
+setCoolingFansSpeed(0) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=0300 5=0000
+setCoolingFansSpeed(above max) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 4=00FF 5=0000
+setTemperatureControlPid(2, 0.5, 0.25, 10) -> 0x00050000
+setTemperatureControl(42 C, true) -> 0x00050000
+temperatures read 30 -> 0x00000000
+temperatures read 45 -> 0x00000000
+temperatures read 42 -> 0x00000000
+setTemperatureControl(42 C, false) -> 0x00050000

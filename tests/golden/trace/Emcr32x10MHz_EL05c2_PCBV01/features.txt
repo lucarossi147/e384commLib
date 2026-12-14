@@ -1,0 +1,170 @@
+# after connect
+getVCCurrentRanges -> 0x00000000 = {[-100, 100, step 0.0030518509475997192][2]A} default 0
+getVCCurrentRanges(per channel defaults) -> 0x00000000 = {0}
+getVCVoltageRanges -> 0x00000000 = {[-500, 500, step 0.076295109483482115][4]V} default 0
+getCCCurrentRanges -> 0x00050000 = {} default 0
+getCCVoltageRanges -> 0x00050000 = {} default 0
+getVCCurrentFilters -> 0x00000000 = {10[7]Hz,1[7]Hz}
+getVCVoltageFilters -> 0x00000000 = {1.6000000000000001[6]Hz,16[6]Hz}
+getCCCurrentFilters -> 0x00050000 = {}
+getCCVoltageFilters -> 0x00050000 = {}
+getSamplingRatesFeatures -> 0x00000000 = {625[6]Hz,1.25[7]Hz,2.5[7]Hz,5[7]Hz,10[7]Hz,20[7]Hz}
+getRealSamplingRatesFeatures -> 0x00000000 = {625[6]Hz,1.25[7]Hz,2.5[7]Hz,5[7]Hz,10[7]Hz,20[7]Hz}
+getClockDividers -> 0x00050000 = {}
+getClampingModalitiesFeatures -> 0x00000000 = {0}
+getChannelNumberFeatures -> 0x00000000 = 32 32
+getChannelNumberFeatures(gp) -> 0x00000000 = 0
+getBoardsNumberFeatures -> 0x00000000 = 4
+getStimulusBlockSize -> 0x00000000 = 4
+getMaxProtocolItemsFeature -> 0x00000000 = 20
+getTimeProtocolRangeFeature -> 0x00000000 = [-214748.36480000001, 214748.36470000001, step 0.0001][4]s
+getFrequencyProtocolRangeFeature -> 0x00000000 = [-19531.25, 19531.247671693563, step 0.0023283064365386963][5]Hz
+getVoltageProtocolRangeFeature(0) -> 0x00000000 = [-500, 500, step 0.076295109483482115][4]V
+hasProtocols -> 0x00000000 = 
+hasProtocolStepFeature -> 0x00000000 = 
+hasProtocolRampFeature -> 0x00000000 = 
+hasProtocolSinFeature -> 0x00000000 = 
+isEpisodic -> 0x00050000 = 
+hasProperHeaderPackets -> 0x00050000 = 
+getVoltageHoldTunerFeatures -> 0x00000000 = {[-500, 500, step 0.076295109483482115][4]V}
+getVoltageHalfFeatures -> 0x00050000 = {}
+getCurrentHoldTunerFeatures -> 0x00050000 = {}
+getCurrentHalfFeatures -> 0x00050000 = {}
+getVoltageRampTunerFeatures -> 0x00050000 = {} duration [0, 0, step 0][5]
+getLiquidJunctionRangesFeatures -> 0x00050000 = {}
+getGateVoltagesFeatures -> 0x00050000 = [0, 0, step 0][5]
+getSourceVoltagesFeatures -> 0x00050000 = [0, 0, step 0][5]
+getZapFeatures -> 0x00050000 = [0, 0, step 0][5]
+getOnTimeFeatures -> 0x00050000 = [0, 0, step 0][5]
+getCoolingFansSpeedRange -> 0x00050000 = [0, 0, step 0][5]
+getTemperatureChannelsFeatures -> 0x00050000 = {}
+getMaxDownsamplingRatioFeature -> 0x00000000 = 1000
+getRxDataBufferSize -> 0x00000000 = 1048576
+getCalibrationEepromSize -> 0x00050000 = 0
+getAvailableChannelsSourcesFeatures -> 0x00000000 = {0,-1,-1,-1,-1,-1,-1,-1}{-1,-1,-1,-1,-1,-1,-1,-1}
+getCustomFlags -> 0x00000000 = 32 {false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false}
+# flag "Zap 0"
+# flag "Zap 1"
+# flag "Zap 2"
+# flag "Zap 3"
+# flag "Zap 4"
+# flag "Zap 5"
+# flag "Zap 6"
+# flag "Zap 7"
+# flag "Zap 8"
+# flag "Zap 9"
+# flag "Zap 10"
+# flag "Zap 11"
+# flag "Zap 12"
+# flag "Zap 13"
+# flag "Zap 14"
+# flag "Zap 15"
+# flag "Zap 16"
+# flag "Zap 17"
+# flag "Zap 18"
+# flag "Zap 19"
+# flag "Zap 20"
+# flag "Zap 21"
+# flag "Zap 22"
+# flag "Zap 23"
+# flag "Zap 24"
+# flag "Zap 25"
+# flag "Zap 26"
+# flag "Zap 27"
+# flag "Zap 28"
+# flag "Zap 29"
+# flag "Zap 30"
+# flag "Zap 31"
+getCustomOptions -> 0x00050000 = 0 {}
+getCustomDoubles -> 0x00050000 = {} {}
+getCompOptionsFeatures(0) -> 0x00050000 = 
+getCompOptionsFeatures(1) -> 0x00050000 = 
+getCompOptionsFeatures(2) -> 0x00050000 = 
+getCompOptionsFeatures(3) -> 0x00050000 = 
+getCompOptionsFeatures(4) -> 0x00050000 = 
+getCompOptionsFeatures(5) -> 0x00050000 = 
+getCompOptionsFeatures(6) -> 0x00050000 = 
+getCompOptionsFeatures(7) -> 0x00050000 = 
+getCompFeatures(0) -> 0x00050000 = [0, 0, step 0][5] default 0
+hasCompFeature(0) -> 0x00050000 = 
+getCompensationControl(0) -> 0x00050000 = false 0 1 0 1 2 1 0 0 [5] ""
+getCompFeatures(1) -> 0x00050000 = [0, 0, step 0][5] default 0
+hasCompFeature(1) -> 0x00050000 = 
+getCompensationControl(1) -> 0x00050000 = false 0 1 0 1 2 1 0 0 [5] ""
+getCompFeatures(2) -> 0x00050000 = [0, 0, step 0][5] default 0
+hasCompFeature(2) -> 0x00050000 = 
+getCompensationControl(2) -> 0x00050000 = false 0 1 0 1 2 1 0 0 [5] ""
+getCompFeatures(3) -> 0x00050000 = [0, 0, step 0][5] default 0
+hasCompFeature(3) -> 0x00050000 = 
+getCompensationControl(3) -> 0x00050000 = false 0 1 0 1 2 1 0 0 [5] ""
+getCompFeatures(4) -> 0x00050000 = [0, 0, step 0][5] default 0
+hasCompFeature(4) -> 0x00050000 = 
+getCompensationControl(4) -> 0x00050000 = false 0 1 0 1 2 1 0 0 [5] ""
+getCompFeatures(5) -> 0x00050000 = [0, 0, step 0][5] default 0
+hasCompFeature(5) -> 0x00050000 = 
+getCompensationControl(5) -> 0x00050000 = false 0 1 0 1 2 1 0 0 [5] ""
+getCompFeatures(6) -> 0x00050000 = [0, 0, step 0][5] default 0
+hasCompFeature(6) -> 0x00050000 = 
+getCompensationControl(6) -> 0x00050000 = false 0 1 0 1 2 1 0 0 [5] ""
+getCompFeatures(7) -> 0x00050000 = [0, 0, step 0][5] default 0
+hasCompFeature(7) -> 0x00050000 = 
+getCompensationControl(7) -> 0x00050000 = false 0 1 0 1 2 1 0 0 [5] ""
+getCompFeatures(8) -> 0x00050000 = [0, 0, step 0][5] default 0
+hasCompFeature(8) -> 0x00050000 = 
+getCompensationControl(8) -> 0x00050000 = false 0 1 0 1 2 1 0 0 [5] ""
+getCompFeatures(9) -> 0x00050000 = [0, 0, step 0][5] default 0
+hasCompFeature(9) -> 0x00050000 = 
+getCompensationControl(9) -> 0x00050000 = false 0 1 0 1 2 1 0 0 [5] ""
+getCompFeatures(10) -> 0x00050000 = [0, 0, step 0][5] default 0
+hasCompFeature(10) -> 0x00050000 = 
+getCompensationControl(10) -> 0x00050000 = false 0 1 0 1 2 1 0 0 [5] ""
+getClampingModality -> 0x00000000 = 0
+getVCCurrentRangeIdx -> 0x00000000 = 0
+getVCVoltageRangeIdx -> 0x00000000 = 0
+getCCCurrentRangeIdx -> 0x00050000 = 0
+getCCVoltageRangeIdx -> 0x00050000 = 0
+getVoltageRange -> 0x00000000 = [-500, 500, step 0.076295109483482115][4]V
+getCurrentRange -> 0x00000000 = [-100, 100, step 0.0030518509475997192][2]A
+getSamplingRateIdx -> 0x00000000 = 0
+getSamplingRate -> 0x00000000 = 625[6]Hz
+getVCCurrentFilterIdx -> 0x00000000 = 1
+getCCVoltageFilterIdx -> 0x00050000 = 0
+getClockDividerIdx -> 0x00050000 = 4294967295
+getLiquidJunctionRange -> 0x00000000 = [-500, 500, step 0.076295109483482115][4]V
+getVoltageHoldTuner -> 0x00000000 = {0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V}
+getCompValueMatrix -> 0x00050000 = {}
+setClampingModality(0, true, true) -> 0x00000000
+getClampingModality -> 0x00000000 = 0
+getVCCurrentRangeIdx -> 0x00000000 = 0
+getVCVoltageRangeIdx -> 0x00000000 = 0
+getCCCurrentRangeIdx -> 0x00050000 = 0
+getCCVoltageRangeIdx -> 0x00050000 = 0
+getVoltageRange -> 0x00000000 = [-500, 500, step 0.076295109483482115][4]V
+getCurrentRange -> 0x00000000 = [-100, 100, step 0.0030518509475997192][2]A
+getSamplingRateIdx -> 0x00000000 = 0
+getSamplingRate -> 0x00000000 = 625[6]Hz
+getVCCurrentFilterIdx -> 0x00000000 = 1
+getCCVoltageFilterIdx -> 0x00050000 = 0
+getClockDividerIdx -> 0x00050000 = 4294967295
+getLiquidJunctionRange -> 0x00000000 = [-500, 500, step 0.076295109483482115][4]V
+getVoltageHoldTuner -> 0x00000000 = {0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V}
+getCompValueMatrix -> 0x00050000 = {}
+getVoltageHoldTunerFeatures -> 0x00000000 = {[-500, 500, step 0.076295109483482115][4]V}
+getCurrentHoldTunerFeatures -> 0x00050000 = {}
+setVCCurrentRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 66: 10=0008 11=0008 274=0400 275=0400 276=0400 277=0400 278=0400 279=0400 280=0400 281=0400 282=0400 283=0400 284=0400 285=0400 286=0400 287=0400 288=0400 289=0400 290=0400 291=0400 292=0400 293=0400 294=0400 295=0400 296=0400 297=0400 298=0400 299=0400 300=0400 301=0400 302=0400 303=0400 304=0400 305=0400 306=0000 307=0000 308=0000 309=0000 310=0000 311=0000 312=0000 313=0000 314=0000 315=0000 316=0000 317=0000 318=0000 319=0000 320=0000 321=0000 322=0000 323=0000 324=0000 325=0000 326=0000 327=0000 328=0000 329=0000 330=0000 331=0000 332=0000 333=0000 334=0000 335=0000 336=0000 337=0000
+getClampingModality -> 0x00000000 = 0
+getVCCurrentRangeIdx -> 0x00000000 = 0
+getVCVoltageRangeIdx -> 0x00000000 = 0
+getCCCurrentRangeIdx -> 0x00050000 = 0
+getCCVoltageRangeIdx -> 0x00050000 = 0
+getVoltageRange -> 0x00000000 = [-500, 500, step 0.076295109483482115][4]V
+getCurrentRange -> 0x00000000 = [-100, 100, step 0.0030518509475997192][2]A
+getSamplingRateIdx -> 0x00000000 = 0
+getSamplingRate -> 0x00000000 = 625[6]Hz
+getVCCurrentFilterIdx -> 0x00000000 = 1
+getCCVoltageFilterIdx -> 0x00050000 = 0
+getClockDividerIdx -> 0x00050000 = 4294967295
+getLiquidJunctionRange -> 0x00000000 = [-500, 500, step 0.076295109483482115][4]V
+getVoltageHoldTuner -> 0x00000000 = {0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V}
+getCompValueMatrix -> 0x00050000 = {}

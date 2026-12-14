@@ -1,0 +1,32 @@
+# stimulus block size 4
+setClampingModality(VOLTAGE_CLAMP) -> 0x00000000
+setVoltageHoldTuner(first block, distinct) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 258=1999 259=0000
+setVoltageHoldTuner({last of block}, step) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 258=0001 259=0000
+setVoltageHoldTuner({last of block, first of next}, min max) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 258=E667 259=1999
+setVCVoltageRange(0, true) -> 0x00000000
+  msg trigger 0 reset 0 words 26: 10=0008 11=0008 258=E667 259=0000 260=0000 261=0000 262=0000 263=0000 264=0000 265=0000 338=0400 339=0400 340=0400 341=0400 342=0400 343=0400 344=0400 345=0400 346=0000 347=0000 348=0000 349=0000 350=0000 351=0000 352=0000 353=0000
+setVoltageHalf(first block, distinct) -> 0x00050000
+setCalibVcVoltageGain(first block, distinct) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 338=04CD 339=0400
+setCalibVcVoltageOffset(first block, distinct) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 346=001A 347=0000
+setCalibVcVoltageGain({last of block, first of next}) -> 0x00000000
+  msg trigger 0 reset 0 words 2: 338=0466 339=079A
+getClampingModality -> 0x00000000 = 0
+getVCCurrentRangeIdx -> 0x00000000 = 0
+getVCVoltageRangeIdx -> 0x00000000 = 0
+getCCCurrentRangeIdx -> 0x00050000 = 0
+getCCVoltageRangeIdx -> 0x00050000 = 0
+getVoltageRange -> 0x00000000 = [-500, 500, step 0.076295109483482115][4]V
+getCurrentRange -> 0x00000000 = [-100, 100, step 0.0030518509475997192][2]A
+getSamplingRateIdx -> 0x00000000 = 0
+getSamplingRate -> 0x00000000 = 625[6]Hz
+getVCCurrentFilterIdx -> 0x00000000 = 1
+getCCVoltageFilterIdx -> 0x00050000 = 0
+getClockDividerIdx -> 0x00050000 = 4294967295
+getLiquidJunctionRange -> 0x00000000 = [-500, 500, step 0.076295109483482115][4]V
+getVoltageHoldTuner -> 0x00000000 = {-499.96185244525827[4]V,-166.70481422140841[4]V,166.62851911192493[4]V,-499.96185244525827[4]V,499.96185244525827[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V,0[4]V}
+getCompValueMatrix -> 0x00050000 = {}

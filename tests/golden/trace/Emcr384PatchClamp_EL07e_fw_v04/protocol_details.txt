@@ -1,0 +1,15 @@
+setClampingModality(VOLTAGE_CLAMP) -> 0x00000000
+setVoltageProtocolStructure(3, 2, 1, 0) -> 0x00000000
+  msg trigger 1 reset 0 words 2: 4=4000 5=0000
+setVoltageProtocolStep(0, digital {0,1,2,3,4,15}) -> 0x00000000
+setVoltageProtocolStep(0, digital {3}) -> 0x00000000
+setVoltageProtocolStep(0, digital {}) -> 0x00000000
+setVoltageProtocolSin(1, f0 smallest) -> 0x00050000
+[isolated] setVoltageProtocolSin(1, f0 above max) -> 0x00050000
+setVoltageProtocolSin(1, step at min) -> 0x00050000
+[isolated] setVoltageProtocolSin(1, step below min) -> 0x00050000
+setVoltageProtocolSin(1, negative step) -> 0x00050000
+setVoltageProtocolSin(1, f0 zero) -> 0x00050000
+startProtocol() -> 0x00000000
+  msg trigger 0 reset 0 words 16: 300=0003 301=0002 302=0001 303=0000 304=0000 305=0000 306=0000 307=0000 308=03E8 309=0000 310=0000 311=0000 312=0000 313=0001 314=0001 315=0000
+  msg trigger 0 reset 0 words 2: 4=0000 5=0000

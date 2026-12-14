@@ -1,6 +1,11 @@
 setClampingModality(VOLTAGE_CLAMP) -> 0x00000000
 setVCVoltageRange(0, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 0=001C 1=4000
+setVoltageHoldTuner({}, {}, true) -> 0x00040003
+setVoltageHoldTuner({}, {}, true) -> 0x00040003
+setVoltageHoldTuner({}, {}, true) -> 0x00040003
+setVoltageHoldTuner({}, {}, true) -> 0x00040003
+[isolated] setVoltageHoldTuner({}, {}, true) -> 0x00040003
 setVoltageHoldTuner({0}, {-1024[4]V}, true) -> 0x00000000
   msg trigger 0 reset 0 words 2: 0=001C 1=0000
 setVoltageHoldTuner({0}, {3071.9375[4]V}, true) -> 0x00000000
@@ -36,6 +41,11 @@ setVoltageHoldTuner({0}, {0.0625[4]V}, true) -> 0x00000000
 [isolated] setVoltageHoldTuner({1}, {0[4]V}, true) -> 0x00040003
 [isolated] setVoltageHoldTuner({1}, {0.0625[4]V}, true) -> 0x00040003
 [isolated] setVoltageHoldTuner({1}, {3082.9375[4]V}, true) -> 0x00040003
+setVoltageHalf({}, {}, true) -> 0x00050000
+setVoltageHalf({}, {}, true) -> 0x00050000
+setVoltageHalf({}, {}, true) -> 0x00050000
+setVoltageHalf({}, {}, true) -> 0x00050000
+[isolated] setVoltageHalf({}, {}, true) -> 0x00050000
 setVoltageHalf({0}, {-1024[4]V}, true) -> 0x00050000
 setVoltageHalf({0}, {3071.9375[4]V}, true) -> 0x00050000
 setVoltageHalf({0}, {0[4]V}, true) -> 0x00050000
@@ -56,6 +66,11 @@ setVoltageHalf({0}, {0.0625[4]V}, true) -> 0x00050000
 [isolated] setVoltageHalf({1}, {0[4]V}, true) -> 0x00050000
 [isolated] setVoltageHalf({1}, {0.0625[4]V}, true) -> 0x00050000
 [isolated] setVoltageHalf({1}, {3082.9375[4]V}, true) -> 0x00050000
+setLiquidJunctionVoltage({}, {}, true) -> 0x00050000
+setLiquidJunctionVoltage({}, {}, true) -> 0x00050000
+setLiquidJunctionVoltage({}, {}, true) -> 0x00050000
+setLiquidJunctionVoltage({}, {}, true) -> 0x00050000
+[isolated] setLiquidJunctionVoltage({}, {}, true) -> 0x00050000
 setLiquidJunctionVoltage({0}, {-1024[4]V}, true) -> 0x00050000
 setLiquidJunctionVoltage({0}, {3071.9375[4]V}, true) -> 0x00050000
 setLiquidJunctionVoltage({0}, {0[4]V}, true) -> 0x00050000
