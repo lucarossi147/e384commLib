@@ -18,3 +18,12 @@ Answers to questions raised during the refactor. Agents follow these; changing o
 How approved differences are applied: the fix commit changes the code, regenerates only the affected goldens,
 and adds an entry to `tests/golden/ALLOWED_DIFFS.md` naming the decision (D1, D3, D6), the devices and files.
 The `reviewer` checks that the golden diff contains nothing beyond what the entry describes.
+
+## 2026-12-14: after applying D1 and D3
+
+| # | Topic | Decision |
+|---|-------|----------|
+| D2 (revised) | `EmcrQc01aTB_V01`, `EmcrQc01aTB_ExtVcm_V01` | Root cause found (all-channels `setVCCurrentRange`, see D9): **compare them normally**, no exclusion list. |
+| D3a | D3 changing error codes of calls that already failed | **Keep the old error codes**: the index check runs after the existing checks; only former crashes change. |
+| D3b | `Emcr4PatchClamp_EL07c_artix7_PCBV00_1/2_fw_v01` (4 channels on the 8-channel constructor): compensation calls on channels 4-7 used to send commands | **Accepted**: they are rejected with `ErrorValueOutOfRange`. |
+| D10 | Regenerating goldens | Claude regenerates and commits them; Luca reviews. Each regeneration states which tests changed and why, and approved differences go into `tests/golden/ALLOWED_DIFFS.md`. |
