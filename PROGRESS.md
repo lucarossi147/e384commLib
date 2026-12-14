@@ -11,3 +11,5 @@ Declined review nits go here with the reason.
 - 2026-12-11 0.5: an attempt to skip trace comparison for the 4 devices with undefined behaviour was blocked (it is Luca's call, see 0.6); test-skeptic review running.
 - 2026-12-11 0.5: goldens committed. test-skeptic review: 3 of 3 data mutations outside coders went undetected (a coder-layout mutation was caught); 12 gaps listed in docs/research/phase0-oracle-review.md and PLAN.md 0.5b. ALLOWED_DIFFS.md not created yet (waits for the 0.6 decision). Next: 0.5b.
 - 2026-12-14 0.6: Luca decided D1-D8 (docs/decisions.md). Next: 0.5b (all 12 gaps), then 0.6a-c.
+- 2026-12-14 0.5b: all 12 gaps closed in code (47a1e32, 5eb523d, cf18dab): real Opal Kelly detection on fake boards, 27 more snapshot members, 10 new scenarios. Repeated mutation check: all 3 caught. Goldens NOT regenerated: blocked pending Luca's approval.
+- 2026-12-14 0.6b/c: D1 (1c14d9b) and D3 (536f9bc) applied. Found the root cause behind D2 (all-channels setVCCurrentRange reads past a 1-entry vector); fix proposed in 132e5fb, pending approval. With it the 4 devices run every scenario without aborting.

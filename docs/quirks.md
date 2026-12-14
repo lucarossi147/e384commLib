@@ -19,8 +19,10 @@ The traces record these as they are. Each one is a decision for Luca: keep (bit-
   bring-up (`deviceConfiguration` -> `setClampingModality` -> `setVCCurrentRange`); the QC01a PCBV02 bring-up throws
   `bad_alloc` from the corrupted heap. On Windows this is the same heap overflow, just with other symptoms.
   Traces: every scenario of the FET device ends in `<aborted>` at bring-up; `EmcrQc01aTB_PCBV02/connect`.
-- **`EmcrQc01aTB_V01` and `EmcrQc01aTB_ExtVcm_V01` abort in the `ranges` scenario.** Cause not analysed yet
-  (their defaults are sized correctly).
+- **`EmcrQc01aTB_V01` and `EmcrQc01aTB_ExtVcm_V01` abort in the `ranges` scenario.** Cause found 2026-12-14:
+  the all-channels `setVCCurrentRange(idx, apply)` passes a 1-entry index vector together with every channel
+  index; with independent per-channel ranges the loop reads `currentRangeIdx[idx]` past its end. Same cause
+  for the crashes left on the FET SB and QC01a PCBV02 devices after D1. Proposed fix in commit 132e5fb.
 - **No bounds checks** (calls with invalid input, recorded as `[isolated] ... <aborted>`):
   `enableCompensation` with a channel index past the end (224 cases), `setCompValues` with a value above the
   compensable range (1144 cases: crash or `bad_array_new_length`), `setStateArrayEnabled` past the last channel.
@@ -48,3 +50,12 @@ Recorded as `<uninitialized>` in the snapshots: `defaultRsCorrBwIdx` on 64 devic
   snapshots, e.g. 2100 on the 192 BLM fw_v06 family). To classify in Phase 1.1.
 - `Emcr192Blm_EL03c_Mb03_Mez05_fw_v07` presets command word 9 to `0x0A` in its constructor: preset words are part of
   the device description (snapshot `txStatus.word[...]`).
+
+## Found while closing the oracle gaps (2026-12-14)
+
+- `getVoltageProtocolRangeFeature(i)` and `getCurrentProtocolRangeFeature(i)` do not check `i` (crash past the
+  last range). The `features` scenario only asks valid indexes.
+- Mutation check repeated on the new scenarios: digital output count (snapshot), fan trimmer maximum
+  (fans_and_temperature, features) and protocol frequency minimum on a factory device (snapshot,
+  protocol_details) are now all caught. The first frequency mutation had hit `Emcr4x10MHz_PCBV01_V02`, a
+  class no factory creates (D5), which is why nothing could catch it.
