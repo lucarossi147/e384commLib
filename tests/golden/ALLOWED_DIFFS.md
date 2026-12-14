@@ -22,6 +22,8 @@ The baseline is commit "Goldens for the extended oracle, recorded on the origina
   with a channel past the end return `0x00040003` (ErrorValueOutOfRange) instead of `<aborted>`
   (52 lines per device). Calls that already failed for another reason keep their error code (D3a).
 - `compensations` traces of `Emcr4PatchClamp_EL07c_artix7_PCBV00_1_fw_v01` and `_PCBV00_2_fw_v01`: the calls on
-  channels 4-7 (coders exist, the device has 4 channels) now return `0x00040003` and send nothing (D3b).
+  channel 4 (and by the same check 5-7; coders exist, the device has 4 channels) now return `0x00040003` and send
+  nothing (D3b). **Open, waiting for Luca:** this includes 20 `setCompValues({4}, type 4/6/7/8/10, ...)` calls per
+  device that used to return `0x00050000` (not implemented) without sending anything, which D3a would keep.
 - `state_arrays` traces of `Emcr4x10MHzFake`, `Emcr4x10MHz_PCBV01_V03`, `Emcr4x10MHz_PCBV03_V04`,
   `EmcrOkLibLoadTestFake`: `setStateArrayEnabled(past the end)` returns `0x00040003` instead of `<aborted>`.
